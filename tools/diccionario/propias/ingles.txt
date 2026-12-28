@@ -1,0 +1,181 @@
+# Nombres propios en inglés que sí se aceptan (RF-38, sección 3.3): días de la
+# semana, meses, idiomas y nacionalidades. Nada más: países, ciudades, estados,
+# continentes y religiones quedan fuera. Lo que sigue a "#" es un comentario.
+
+# Días
+Monday Mondays Tuesday Tuesdays Wednesday Wednesdays Thursday Thursdays
+Friday Fridays Saturday Saturdays Sunday Sundays
+
+# Meses
+January February March April May June July August September October November
+December
+
+# Idiomas que no son también una nacionalidad
+Afrikaans Amharic Arabic Aramaic Basque Bengali Breton Cantonese Catalan
+Cornish Esperanto Farsi Flemish Frisian Gaelic Galician Guarani Gujarati Hausa
+Hebrew Hindi Hindustani Icelandic Javanese Kannada Khmer Kurdish Latin
+Malayalam Mandarin Maori Marathi Nahuatl Pashto Punjabi Quechua Sanskrit
+Sinhalese Swahili Tagalog Tamil Tatar Telugu Tibetan Urdu Xhosa Yiddish Yoruba
+Zulu
+
+# Nacionalidades, con su plural si lo tienen
+Afghan Afghans
+Albanian Albanians
+Algerian Algerians
+American Americans
+Andorran Andorrans
+Angolan Angolans
+Argentine Argentines Argentinian Argentinians
+Armenian Armenians
+Australian Australians
+Austrian Austrians
+Azerbaijani Azerbaijanis
+Bahamian Bahamians
+Bahraini Bahrainis
+Bangladeshi Bangladeshis
+Barbadian Barbadians
+Belarusian Belarusians
+Belgian Belgians
+Belizean Belizeans
+Beninese
+Bhutanese
+Bolivian Bolivians
+Bosnian Bosnians
+Brazilian Brazilians
+British Briton Britons
+Bulgarian Bulgarians
+Burmese
+Burundian Burundians
+Cambodian Cambodians
+Cameroonian Cameroonians
+Canadian Canadians
+Chadian Chadians
+Chilean Chileans
+Chinese
+Colombian Colombians
+Congolese
+Croat Croats Croatian Croatians
+Cuban Cubans
+Cypriot Cypriots
+Czech Czechs
+Dane Danes Danish
+Dominican Dominicans
+Dutch Dutchman Dutchmen Dutchwoman Dutchwomen
+Ecuadorian Ecuadorians
+Egyptian Egyptians
+English Englishman Englishmen Englishwoman Englishwomen
+Eritrean Eritreans
+Estonian Estonians
+Ethiopian Ethiopians
+Fijian Fijians
+Filipino Filipinos Filipina Filipinas
+Finn Finns Finnish
+French Frenchman Frenchmen Frenchwoman Frenchwomen
+Gabonese
+Gambian Gambians
+Georgian Georgians
+German Germans
+Ghanaian Ghanaians
+Greek Greeks
+Grenadian Grenadians
+Guatemalan Guatemalans
+Guinean Guineans
+Guyanese
+Haitian Haitians
+Honduran Hondurans
+Hungarian Hungarians
+Icelander Icelanders
+Indian Indians
+Indonesian Indonesians
+Iranian Iranians
+Iraqi Iraqis
+Irish Irishman Irishmen Irishwoman Irishwomen
+Israeli Israelis
+Italian Italians
+Ivorian Ivorians
+Jamaican Jamaicans
+Japanese
+Jordanian Jordanians
+Kazakh Kazakhs
+Kenyan Kenyans
+Korean Koreans
+Kosovar Kosovars
+Kuwaiti Kuwaitis
+Kyrgyz
+Lao Laotian Laotians
+Latvian Latvians
+Lebanese
+Liberian Liberians
+Libyan Libyans
+Lithuanian Lithuanians
+Luxembourger Luxembourgers
+Macedonian Macedonians
+Madagascan Madagascans Malagasy
+Malawian Malawians
+Malaysian Malaysians
+Maldivian Maldivians
+Malian Malians
+Maltese
+Mauritanian Mauritanians
+Mauritian Mauritians
+Mexican Mexicans
+Moldovan Moldovans
+Mongolian Mongolians
+Montenegrin Montenegrins
+Moroccan Moroccans
+Mozambican Mozambicans
+Namibian Namibians
+Nepalese Nepali Nepalis
+Nicaraguan Nicaraguans
+Nigerian Nigerians
+Nigerien Nigeriens
+Norwegian Norwegians
+Omani Omanis
+Pakistani Pakistanis
+Palestinian Palestinians
+Panamanian Panamanians
+Paraguayan Paraguayans
+Peruvian Peruvians
+Pole Poles Polish
+Portuguese
+Qatari Qataris
+Romanian Romanians
+Russian Russians
+Rwandan Rwandans
+Salvadoran Salvadorans Salvadorian Salvadorians
+Samoan Samoans
+Saudi Saudis
+Scot Scots Scottish Scotsman Scotsmen Scotswoman Scotswomen
+Senegalese
+Serb Serbs Serbian Serbians
+Singaporean Singaporeans
+Slovak Slovaks Slovakian Slovakians
+Slovene Slovenes Slovenian Slovenians
+Somali Somalis
+Spaniard Spaniards Spanish
+Sudanese
+Surinamese
+Swazi Swazis
+Swede Swedes Swedish
+Swiss
+Syrian Syrians
+Taiwanese
+Tajik Tajiks
+Tanzanian Tanzanians
+Thai Thais
+Togolese
+Tongan Tongans
+Trinidadian Trinidadians
+Tunisian Tunisians
+Turk Turks Turkish
+Turkmen
+Ugandan Ugandans
+Ukrainian Ukrainians
+Uruguayan Uruguayans
+Uzbek Uzbeks
+Venezuelan Venezuelans
+Vietnamese
+Welsh Welshman Welshmen Welshwoman Welshwomen
+Yemeni Yemenis
+Zambian Zambians
+Zimbabwean Zimbabweans

@@ -13,6 +13,9 @@ import 'package:xml/xml_events.dart';
 /// Español, como lengua de un lexema de Wikidata.
 const String _espanol = 'Q1321';
 
+/// Rasgo gramatical de los participios.
+const String _participio = 'Q814722';
+
 /// Categorías de Wikidata que no son palabras del idioma: nombres propios (los
 /// de pila vienen de otras fuentes y los demás no se admiten, sección 3.3),
 /// abreviaturas, partes de palabras y letras.
@@ -32,7 +35,9 @@ const Set<String> categoriasExcluidas = {
 };
 
 /// Las formas en español de un volcado de lexemas de Wikidata, línea por línea.
-Stream<String> leerWikidata(Stream<List<int>> json) async* {
+/// Reúne aparte los [participios], que Wikidata marca con un rasgo gramatical.
+Stream<String> leerWikidata(Stream<List<int>> json,
+    {Set<String>? participios}) async* {
   final lineas = json.transform(utf8.decoder).transform(const LineSplitter());
   await for (final linea in lineas) {
     // Descarta casi todas las líneas sin interpretar el JSON.
@@ -45,9 +50,14 @@ Stream<String> leerWikidata(Stream<List<int>> json) async* {
       continue;
     }
     yield* Stream.fromIterable(_enEspanol(lexema['lemmas']));
-    for (final forma in lexema['forms'] as List<dynamic>) {
-      yield* Stream.fromIterable(
-          _enEspanol((forma as Map<String, dynamic>)['representations']));
+    for (final forma
+        in (lexema['forms'] as List<dynamic>).cast<Map<String, dynamic>>()) {
+      final textos = _enEspanol(forma['representations']);
+      final rasgos = forma['grammaticalFeatures'];
+      if (rasgos is List && rasgos.contains(_participio)) {
+        participios?.addAll(textos);
+      }
+      yield* Stream.fromIterable(textos);
     }
   }
 }

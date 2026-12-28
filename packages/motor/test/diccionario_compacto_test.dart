@@ -12,7 +12,7 @@ void main() {
     'casas', 'ola', 'sol',
   ];
   Uint8List codificar([Iterable<String> lista = palabras]) =>
-      codificarDiccionario(lista, version: 7);
+      codificarDiccionario({for (final p in lista) p: nivelMinimo}, version: 7);
 
   group('DiccionarioCompacto', () {
     final diccionario = DiccionarioCompacto(codificar());
@@ -65,11 +65,47 @@ void main() {
     });
   });
 
+  group('JR-15 y JR-16: respaldo de la lista común', () {
+    final diccionario = DiccionarioCompacto(codificarDiccionario({
+      'zorra': nivelReservado, 'zafio': nivelMinimo, 'zorro': 90, //
+      'zona': 200, 'zapato': 200, 'zumo': 40, 'casa': nivelMaximo,
+      'xix': nivelReservado,
+    }, version: 7));
+
+    test('da el nivel de cada palabra', () {
+      expect(diccionario.nivelDe('casa'), nivelMaximo);
+      expect(diccionario.nivelDe('zorra'), nivelReservado);
+      expect(diccionario.nivelDe('perro'), isNull);
+    });
+
+    test('elige la más frecuente sin usar; en empate, la primera', () {
+      final usadas = <String>{};
+      final elegidas = <String>[];
+      for (var palabra = diccionario.masFrecuente('z', usadas);
+          palabra != null;
+          palabra = diccionario.masFrecuente('z', usadas)) {
+        elegidas.add(palabra);
+        usadas.add(palabra);
+      }
+      expect(elegidas, ['zapato', 'zona', 'zorro', 'zumo', 'zafio']);
+    });
+
+    test('nunca elige una palabra reservada', () {
+      expect(diccionario.masFrecuente('x', {}), isNull);
+    });
+  });
+
   group('codificarDiccionario rechaza', () {
-    test('palabras sin normalizar, cortas o repetidas', () {
+    test('palabras sin normalizar o cortas', () {
       expect(() => codificar(['Árbol']), throwsArgumentError);
       expect(() => codificar(['a' * (longitudMinima - 1)]), throwsArgumentError);
-      expect(() => codificar(['sol', 'sol']), throwsArgumentError);
+    });
+
+    test('niveles fuera de 0 a 255', () {
+      for (final nivel in [-1, 256]) {
+        expect(() => codificarDiccionario({'sol': nivel}, version: 1),
+            throwsArgumentError);
+      }
     });
   });
 

@@ -43,6 +43,33 @@ void main() {
         ['árbol', 'árboles', 'arbolitos']);
   });
 
+  test('Wikidata: reúne los participios por su rasgo gramatical', () async {
+    Map<String, Object> forma(String valor, List<String> rasgos) => {
+          'representations': {
+            'es': {'language': 'es', 'value': valor},
+          },
+          'grammaticalFeatures': rasgos,
+        };
+    final volcado = jsonEncode({
+      'language': 'Q1321',
+      'lexicalCategory': 'Q24905',
+      'lemmas': {
+        'es': {'language': 'es', 'value': 'romper'},
+      },
+      'forms': [
+        forma('roto', ['Q110786', 'Q499327', 'Q814722']),
+        forma('rompo', ['Q110786']),
+      ],
+    });
+    final participios = <String>{};
+    expect(
+        await leerWikidata(Stream.value(bytes(volcado)),
+                participios: participios)
+            .toList(),
+        ['romper', 'roto', 'rompo']);
+    expect(participios, {'roto'});
+  });
+
   test('SCOWL: solo palabras, hasta el tamaño pedido y en Latin-1', () {
     final tar = Archive();
     void agregar(String nombre, String contenido) => tar.addFile(

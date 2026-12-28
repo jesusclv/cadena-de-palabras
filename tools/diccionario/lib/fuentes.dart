@@ -17,6 +17,10 @@ class Fuente {
   /// Suma SHA-256 esperada, calculada con [sumaDe].
   final String sha256;
 
+  /// Las descargas de Google Books Ngram solo las lee `bin/ngram.dart`, que las
+  /// resume; `bin/preparar.dart` usa ese resumen.
+  bool get esNgram => id.startsWith('ngram_');
+
   const Fuente({required this.id, required this.ruta, required this.sha256});
 }
 

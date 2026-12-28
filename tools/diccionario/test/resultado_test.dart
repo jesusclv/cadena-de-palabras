@@ -77,11 +77,58 @@ void main() {
 
   test('no contiene insultos de odio (3.3)', () {
     expect(lista('exclusiones/odio.txt').where(diccionario.contiene), isEmpty);
+    expect(diccionario.contiene('kike'), isFalse);
+    expect(diccionario.contiene('quique'), isTrue);
   });
 
   test('el bot y las pistas no tienen groserías (3.3)', () {
-    expect(comunes.palabras.toSet().intersection(lista('exclusiones/groserias.txt')),
+    final groserias = {
+      ...lista('exclusiones/groserias.txt'),
+      ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
+    };
+    expect(comunes.palabras.toSet().intersection(groserias), isEmpty);
+    // Los jugadores sí pueden usarlas; el respaldo del bot, no.
+    expect(diccionario.contiene('mierda'), isTrue);
+    expect(
+        groserias
+            .where(diccionario.contiene)
+            .where((p) => diccionario.nivelDe(p) != nivelReservado),
         isEmpty);
+  });
+
+  test('el bot siempre tiene respaldo en una letra viable (JR-15, JR-16)', () {
+    // Una partida tiene como máximo 60 palabras (JR-14).
+    const maximo = 60;
+    final permitidas = <String, int>{};
+    for (final palabra in palabras) {
+      if (diccionario.nivelDe(palabra) != nivelReservado) {
+        permitidas.update(palabra[0], (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    for (final letra in alfabeto) {
+      expect(permitidas[letra], greaterThan(maximo), reason: letra);
+    }
+    expect(diccionario.masFrecuente('ñ', {}), isNotNull);
+  });
+
+  test('completa los participios, también los irregulares (3.3)', () {
+    for (final raiz in ['escrit', 'hech', 'rot', 'dich', 'puest', 'tocad']) {
+      for (final fin in ['o', 'a', 'os', 'as']) {
+        expect(diccionario.contiene('$raiz$fin'), isTrue, reason: '$raiz$fin');
+      }
+    }
+    // Las formas regulares inventadas siguen fuera.
+    for (final falsa in ['escribida', 'rompidos', 'ponida', 'decidos']) {
+      expect(diccionario.contiene(falsa), isFalse, reason: falsa);
+    }
+  });
+
+  test('en inglés acepta días, meses, idiomas y nacionalidades (3.3)', () {
+    expect(lista('propias/ingles.txt').where((p) => !diccionario.contiene(p)),
+        isEmpty);
+    for (final lugar in ['germany', 'australia', 'mexico', 'pakistan']) {
+      expect(diccionario.contiene(lugar), isFalse, reason: lugar);
+    }
   });
 
   test('cada letra tiene palabras para jugar (JR-07)', () {

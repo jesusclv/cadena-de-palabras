@@ -94,3 +94,19 @@ stupid
 # suicidio suicide
 # sexo sexos sex sexy sexual
 # nazi nazis
+
+# Agregadas al ampliar la lista común con Google Books Ngram
+cabronazo cabronazos
+coñazo coñazos
+gilipollez gilipolleces
+jodidamente
+meados
+puteros
+vergazo vergazos
+
+# Por decidir: vocabulario sexual que no es grosero. Quita el "#" inicial de
+# las líneas que quieras excluir.
+# orgasmo orgasmos semen eyaculación
+# masturbación pornografía pornográfico
+# prostituta prostitutas burdel burdeles
+# anal vaginal clítoris testículo testículos

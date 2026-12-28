@@ -1,6 +1,8 @@
 /// Unión, filtros y rangos: de las fuentes a los dos archivos de RF-38.
 library;
 
+import 'dart:math';
+
 import 'package:motor/motor.dart';
 
 /// Reúne palabras ya normalizadas y cuenta de dónde salieron.
@@ -107,6 +109,36 @@ Comunes clasificar(Iterable<String> frecuencias,
     for (final palabra in validas)
       palabra: posicion++ * rangosDeFrecuencia ~/ validas.length + 1,
   }, faltantes.toList());
+}
+
+/// El femenino y los plurales de cada participio masculino de [participios]:
+/// de *roto*, *rota*, *rotos* y *rotas*. Omite los que no terminan en o, que
+/// ya son femeninos o plurales.
+Set<String> completarParticipios(Iterable<String> participios) => {
+      for (final participio in participios)
+        if (participio.endsWith('o'))
+          for (final fin in ['a', 'os', 'as'])
+            '${participio.substring(0, participio.length - 1)}$fin',
+    };
+
+/// El nivel de frecuencia de cada palabra del [diccionario] para el respaldo
+/// del bot y las pistas (JR-15, JR-16).
+///
+/// La escala es logarítmica: entre un nivel y el siguiente, las [apariciones]
+/// crecen alrededor de un 8 %. Las [reservadas] nunca se eligen.
+Map<String, int> nivelesDeFrecuencia(Set<String> diccionario,
+    {required Map<String, int> apariciones, required Set<String> reservadas}) {
+  final tope = log(1 +
+      diccionario.fold(0, (mayor, p) => max(mayor, apariciones[p] ?? 0)));
+  return {
+    for (final palabra in diccionario)
+      palabra: switch (apariciones[palabra]) {
+        _ when reservadas.contains(palabra) => nivelReservado,
+        final int n when n > 0 => nivelMinimo +
+            (log(1 + n) / tope * (nivelMaximo - nivelMinimo)).round(),
+        _ => nivelMinimo,
+      },
+  };
 }
 
 /// Une los rangos de los dos idiomas. Si una palabra está en ambos, queda el

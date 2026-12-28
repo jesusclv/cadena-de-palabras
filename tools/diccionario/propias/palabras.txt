@@ -369,3 +369,30 @@ podrido podrida podridos podridas
 roer roo roes roe roemos roéis roen roía roían roí roíste roímos roeré roerá
 roerán roería roa roan royó royeron royera royeran royendo roído roída roídos
 roídas
+
+# Palabras en español que faltan en Wikidata y solo estaban en el diccionario
+# por las listas de inglés o de nombres. Aquí cuentan como españolas, así que
+# el bot puede usarlas.
+aorta aortas apnea apneas astral aurícula aurículas banal banales barman
+batuta batutas beige bíceps bóxer bóxers brandy bulimia cabaret cabarets
+camilla camping candor capón capones cérvix chicle codón cómoda cómodas
+comprador convulsión convulsiones corneal corrector croissant cubital cúter
+dádiva dádivas diafragma diapasón distensión dossier duodenal dúplex elixir
+embarcadero errata erratas ethos expositor extensor fascia fauces férula flash
+flexor fractal frugal galimatías galo gala galas garrote garrotes gendarme
+gendarmes genital germinal gigoló glamour gremial guaraní guaraníes gurú gurús
+hippie hippies hobby hobbies hockey ictus ídem impulsión incidental incógnito
+inductor infra ingle ingles intrigante jacuzzi jarrón jazmín jeep jeeps jovial
+judo karate karma kayak kayaks ketchup kilogramo kilogramos kiosco kioscos
+labia lar lares liana lianas lupus magistral máxime megalópolis melena milady
+milord mirador misericordia mitral morgue morgues multidimensional ninfa noria
+norias nuncio nuncios occipital ordinal orín orines paladín panacea panaceas
+panda pandas paisano paranormal parietal parquet paternal pelvis penumbra
+penumbras pérgola pérgolas póker póster pósters prenatal pretor primordial
+prole proles propulsión psoriasis quórum raqueta raquetas reggae repulsión
+rictus rococó rosario rotor rotunda rotundas samurái sauna saunas sedán sepsis
+sopor sublingual supernova supernovas tampón terrier tiara tiaras tofu torso
+torsos transfusión tríceps tutor ultrasonido ultrasonidos urdimbre urdimbres
+vértices vesical vestibular vetusto vetusta violeta virginal visceral vodka
+vodkas wifi xenofobia xenófobo xenófoba xenófobos xenófobas xenón xilema
+xilófono xilófonos yihad yoga yogui yoguis zombi zombis zoom

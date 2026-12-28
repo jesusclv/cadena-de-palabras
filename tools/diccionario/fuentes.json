@@ -39,12 +39,11 @@
     },
     {
       "id": "frecuencia_espanol",
-      "ruta": "orgtre/1grams_spanish.csv",
-      "url": "https://raw.githubusercontent.com/orgtre/google-books-ngram-frequency/e20471c15a758be3362b16d07870b34df4f7ccc3/ngrams/1grams_spanish.csv",
-      "version": "e20471c15a758be3362b16d07870b34df4f7ccc3",
+      "ruta": "ngram/resumen_espanol.tsv",
+      "version": "Resumen de ngram_0 a ngram_2, años 2010 a 2019, hecho con bin/ngram.dart",
       "descargado": "2026-12-27",
       "licencia": "CC BY 3.0",
-      "sha256": "99f46e7cb4b4e1a957750843e11db5459121f681ee649768f58be8d7f9d7a075"
+      "sha256": "de4384ef96b32c99e57eed06184d6c72b3348404f7535952e1c95e02bf4ed9b0"
     },
     {
       "id": "frecuencia_ingles",
@@ -54,6 +53,33 @@
       "descargado": "2026-12-27",
       "licencia": "CC BY 3.0",
       "sha256": "f7f63aa08f0bb2f7f654cddff3a7ced4968b27887b2c0e7cd4b4d108221e197d"
+    },
+    {
+      "id": "ngram_0",
+      "ruta": "ngram/1-00000-of-00003.gz",
+      "url": "https://storage.googleapis.com/books/ngrams/books/20200217/spa/1-00000-of-00003.gz",
+      "version": "20200217",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "c28dfa7f433317baf75429a57b1dab1d6ec016ad325feef0f30ab4f79d63f386"
+    },
+    {
+      "id": "ngram_1",
+      "ruta": "ngram/1-00001-of-00003.gz",
+      "url": "https://storage.googleapis.com/books/ngrams/books/20200217/spa/1-00001-of-00003.gz",
+      "version": "20200217",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "b6396078773aa299ea010d6cfdef437a97055532df7d65c0a90914141e7ef0f6"
+    },
+    {
+      "id": "ngram_2",
+      "ruta": "ngram/1-00002-of-00003.gz",
+      "url": "https://storage.googleapis.com/books/ngrams/books/20200217/spa/1-00002-of-00003.gz",
+      "version": "20200217",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "720b00fde16df0854dd8ccf1a37dcc021d37a568a9c71f063cd995124d001e3e"
     }
   ]
 }

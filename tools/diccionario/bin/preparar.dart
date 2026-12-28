@@ -13,6 +13,7 @@ import 'package:motor/motor.dart';
 import 'package:preparar_diccionario/conjugacion.dart';
 import 'package:preparar_diccionario/fuentes.dart';
 import 'package:preparar_diccionario/lectores.dart';
+import 'package:preparar_diccionario/ngram.dart';
 import 'package:preparar_diccionario/preparacion.dart';
 
 const String _descargas = 'fuentes';
@@ -21,6 +22,10 @@ const String _salida = '../../assets/diccionario';
 /// Decisiones de la sección 10 de `docs/fuentes_diccionario.md`.
 const int _tamanoScowl = 70;
 const int _minimoDePersonas = 1000;
+
+/// Palabras en español de la lista común. En inglés son las 10,000 de la lista
+/// de frecuencia.
+const int _comunesEnEspanol = 30000;
 
 Future<void> main(List<String> argumentos) async {
   final registro = RegistroDeFuentes.leer(File('fuentes.json'));
@@ -33,7 +38,7 @@ Future<void> main(List<String> argumentos) async {
 
   final rutas = <String, String>{};
   try {
-    for (final fuente in registro.fuentes) {
+    for (final fuente in registro.fuentes.where((f) => !f.esNgram)) {
       rutas[fuente.id] = await verificar(fuente, _descargas);
     }
   } on FuenteInvalida catch (error) {
@@ -45,13 +50,22 @@ Future<void> main(List<String> argumentos) async {
 
   final union = Union();
   final wikidata = File(rutas['wikidata']!).openRead().transform(gzip.decoder);
-  await for (final forma in leerWikidata(wikidata)) {
+  final participios = <String>{};
+  await for (final forma in leerWikidata(wikidata, participios: participios)) {
     union.agregarUna('wikidata', forma);
   }
+  union.agregar('participios', completarParticipios(participios));
+  union.agregar('palabras propias', normalizarLista(lista('propias/palabras.txt')));
+  union.agregar('verbos propios',
+      lista('propias/verbos.txt').expand(conjugarRegular));
+  final espanol = {...union.palabras};
+
   union.agregar(
       'scowl',
       leerScowl(File(rutas['scowl']!).readAsBytesSync(),
           tamanoMaximo: _tamanoScowl));
+
+  union.agregar('ingles propias', normalizarLista(lista('propias/ingles.txt')));
 
   final ssa = <String, int>{};
   for (final archivo in archivosDeTexto(Directory(rutas['ssa']!))) {
@@ -61,22 +75,32 @@ Future<void> main(List<String> argumentos) async {
   union.agregar(
       'nombres', nombresFrecuentes([ine, ssa], minimo: _minimoDePersonas));
 
-  union.agregar('palabras propias', normalizarLista(lista('propias/palabras.txt')));
-  union.agregar('verbos propios',
-      lista('propias/verbos.txt').expand(conjugarRegular));
   union.agregar('nombres propios', normalizarLista(lista('propias/nombres.txt')));
 
   final odio = normalizarLista(lista('exclusiones/odio.txt'));
-  final groserias = normalizarLista(lista('exclusiones/groserias.txt'));
+  final groserias = {
+    ...normalizarLista(lista('exclusiones/groserias.txt')),
+    ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
+  };
   final quitadas = union.excluir(odio);
 
+  final resumen =
+      leerResumen(File(rutas['frecuencia_espanol']!).readAsStringSync());
+  final excluidas = {...odio, ...groserias};
   final comunes = {
-    for (final idioma in ['espanol', 'ingles'])
-      idioma: clasificar(
-        leerFrecuencias(File(rutas['frecuencia_$idioma']!).readAsStringSync()),
-        diccionario: union.palabras,
-        excluidas: {...odio, ...groserias},
-      ),
+    'espanol': clasificar(
+      resumen
+          .map((f) => f.palabra)
+          .where((p) => espanol.contains(p) && !excluidas.contains(p))
+          .take(_comunesEnEspanol),
+      diccionario: union.palabras,
+      excluidas: excluidas,
+    ),
+    'ingles': clasificar(
+      leerFrecuencias(File(rutas['frecuencia_ingles']!).readAsStringSync()),
+      diccionario: union.palabras,
+      excluidas: excluidas,
+    ),
   };
   final rangos = unirRangos(comunes.values.map((c) => c.rangos));
 
@@ -87,7 +111,11 @@ Future<void> main(List<String> argumentos) async {
   }
 
   final version = registro.versionDiccionario;
-  final diccionario = codificarDiccionario(union.palabras, version: version);
+  final diccionario = codificarDiccionario(
+      nivelesDeFrecuencia(union.palabras,
+          apariciones: {for (final f in resumen) f.palabra: f.minusculas},
+          reservadas: groserias),
+      version: version);
   final listaComun = codificarListaComun(rangos, version: version);
   Directory(_salida).createSync(recursive: true);
   File('$_salida/diccionario.bin').writeAsBytesSync(diccionario);

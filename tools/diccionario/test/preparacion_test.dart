@@ -1,3 +1,4 @@
+import 'package:motor/motor.dart';
 import 'package:preparar_diccionario/preparacion.dart';
 import 'package:test/test.dart';
 
@@ -63,5 +64,28 @@ void main() {
         {'animal': 1, 'casa': 1, 'house': 3},
       );
     });
+  });
+
+  test('completa el femenino y los plurales de un participio, sin adivinarlo',
+      () {
+    expect(completarParticipios(['escrito', 'hecho', 'roto', 'dicho', 'puesto']), {
+      'escrita', 'escritos', 'escritas', 'hecha', 'hechos', 'hechas', //
+      'rota', 'rotos', 'rotas', 'dicha', 'dichos', 'dichas', //
+      'puesta', 'puestos', 'puestas',
+    });
+    expect(completarParticipios(['tocada', 'tocados']), isEmpty);
+  });
+
+  test('JR-15, JR-16: niveles por frecuencia, con las groserías reservadas', () {
+    final niveles = nivelesDeFrecuencia(
+        {'casa', 'zona', 'xifoides', 'xilema', 'mierda'},
+        apariciones: {'casa': 1000000, 'zona': 5000, 'xilema': 1, 'mierda': 900, 'fuera': 9000000},
+        reservadas: {'mierda'});
+    expect(niveles['casa'], nivelMaximo);
+    expect(niveles['zona'], inExclusiveRange(niveles['xilema']!, nivelMaximo));
+    expect(niveles['xilema'], greaterThan(nivelMinimo));
+    expect(niveles['xifoides'], nivelMinimo);
+    expect(niveles['mierda'], nivelReservado);
+    expect(niveles, hasLength(5));
   });
 }

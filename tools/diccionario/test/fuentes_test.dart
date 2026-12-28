@@ -41,7 +41,8 @@ void main() {
     expect(registro.versionDiccionario, greaterThan(0));
     expect(registro.fuentes.map((f) => f.id), {
       'wikidata', 'scowl', 'ine', 'ssa', //
-      'frecuencia_espanol', 'frecuencia_ingles',
+      'frecuencia_espanol', 'frecuencia_ingles', //
+      'ngram_0', 'ngram_1', 'ngram_2',
     });
     for (final fuente in registro.fuentes) {
       expect(fuente.sha256, matches(RegExp(r'^[0-9a-f]{64}$')),

@@ -12,7 +12,9 @@
 /// | 12           | Número de palabras, N                                   |
 /// | 16           | N + 1 posiciones: dónde empieza cada palabra            |
 /// | 16 + 4(N+1)  | Letras, un byte cada una (Latin-1: a–z y ñ = 0xF1)      |
-/// | al final     | Solo en la lista común: N bytes con el rango, de 1 a 3  |
+/// | al final     | N bytes: el nivel de frecuencia de cada palabra en el   |
+/// |              | diccionario (0 a 255), o su rango en la lista común     |
+/// |              | (1 a 3)                                                 |
 ///
 /// El orden es el de los bytes, así que la ñ va después de la z. Es el mismo en
 /// Dart y en TypeScript (RNF-19).
@@ -24,11 +26,22 @@ import 'diccionario.dart';
 import 'normalizacion.dart';
 
 /// Versión del formato que escriben y leen estas funciones.
-const int formatoCompacto = 1;
+const int formatoCompacto = 2;
 
 /// Rangos de frecuencia de la lista común, uno por nivel del bot (JR-16). El 1
 /// tiene las palabras más frecuentes.
 const int rangosDeFrecuencia = 3;
+
+/// Nivel de las palabras que el bot y las pistas nunca usan: las groserías
+/// (sección 3.3). Los jugadores sí pueden usarlas.
+const int nivelReservado = 0;
+
+/// Nivel de las palabras permitidas de las que no se conoce la frecuencia. El
+/// de las demás va de aquí a [nivelMaximo].
+const int nivelMinimo = 1;
+
+/// Nivel de la palabra más frecuente.
+const int nivelMaximo = 255;
 
 const String _firmaDiccionario = 'CDPD';
 const String _firmaComunes = 'CDPC';
@@ -52,6 +65,32 @@ class DiccionarioCompacto implements Diccionario {
   /// Todas las palabras, en el orden del archivo.
   Iterable<String> get palabras => _bloque.palabrasEntre(0, cantidad);
 
+  /// El nivel de frecuencia de [palabra], o `null` si no está.
+  int? nivelDe(String palabra) {
+    final indice = _bloque.indiceDe(palabra);
+    return indice == null ? null : _bloque.byteExtra(indice);
+  }
+
+  /// La palabra más frecuente que empieza con [letra] y no está en [usadas], o
+  /// `null` si no queda ninguna. Si varias empatan, la primera en orden
+  /// alfabético.
+  ///
+  /// Es el respaldo del bot y las pistas cuando se agota la lista común
+  /// (JR-15, JR-16). Nunca devuelve una palabra de [nivelReservado].
+  String? masFrecuente(String letra, Set<String> usadas) {
+    final (desde, hasta) = _bloque.rangoDeInicial(letra);
+    String? mejor;
+    var nivel = nivelReservado;
+    for (var i = desde; i < hasta; i++) {
+      if (_bloque.byteExtra(i) <= nivel) continue;
+      final palabra = _bloque.palabra(i);
+      if (usadas.contains(palabra)) continue;
+      mejor = palabra;
+      nivel = _bloque.byteExtra(i);
+    }
+    return mejor;
+  }
+
   @override
   bool contiene(String palabra) => _bloque.indiceDe(palabra) != null;
 
@@ -69,7 +108,7 @@ class ListaComun {
   /// Lee la lista sin copiar [bytes]. Lanza [FormatException] si no tienen el
   /// formato esperado.
   ListaComun(Uint8List bytes)
-      : _bloque = _Bloque(bytes, _firmaComunes, bytesExtraPorPalabra: 1);
+      : _bloque = _Bloque(bytes, _firmaComunes);
 
   /// Versión del diccionario con el que se generó.
   int get version => _bloque.version;
@@ -96,43 +135,43 @@ class ListaComun {
   }
 }
 
-/// Escribe el diccionario completo. Las palabras pueden venir en cualquier
-/// orden. Lanza [ArgumentError] si alguna está repetida o incumple lo que
-/// promete [Diccionario].
-Uint8List codificarDiccionario(Iterable<String> palabras,
-        {required int version}) =>
-    _codificar(_firmaDiccionario, palabras.toList(), version);
+/// Escribe el diccionario completo a partir del nivel de frecuencia de cada
+/// palabra. Lanza [ArgumentError] si un nivel no está entre [nivelReservado] y
+/// [nivelMaximo], o si una palabra incumple lo que promete [Diccionario].
+Uint8List codificarDiccionario(Map<String, int> niveles,
+    {required int version}) {
+  _comprobar(niveles, nivelReservado, nivelMaximo);
+  return _codificar(_firmaDiccionario, niveles, version);
+}
 
 /// Escribe la lista común a partir del rango de cada palabra. Lanza
 /// [ArgumentError] si un rango no está entre 1 y [rangosDeFrecuencia].
 Uint8List codificarListaComun(Map<String, int> rangos, {required int version}) {
-  for (final MapEntry(key: palabra, value: rango) in rangos.entries) {
-    if (rango < 1 || rango > rangosDeFrecuencia) {
-      throw ArgumentError.value(rango, palabra, 'rango de frecuencia inválido');
-    }
-  }
-  return _codificar(_firmaComunes, rangos.keys.toList(), version,
-      extra: (palabra) => rangos[palabra]!);
+  _comprobar(rangos, 1, rangosDeFrecuencia);
+  return _codificar(_firmaComunes, rangos, version);
 }
 
-Uint8List _codificar(String firma, List<String> palabras, int version,
-    {int Function(String palabra)? extra}) {
-  palabras.sort();
+void _comprobar(Map<String, int> valores, int minimo, int maximo) {
+  for (final MapEntry(key: palabra, value: valor) in valores.entries) {
+    if (valor < minimo || valor > maximo) {
+      throw ArgumentError.value(valor, palabra, 'frecuencia inválida');
+    }
+  }
+}
+
+Uint8List _codificar(String firma, Map<String, int> valores, int version) {
+  final palabras = valores.keys.toList()..sort();
   var letras = 0;
   for (var i = 0; i < palabras.length; i++) {
     final palabra = palabras[i];
     if (normalizar(palabra) != palabra || palabra.length < longitudMinima) {
       throw ArgumentError.value(palabra, 'palabras', 'no cabe en el diccionario');
     }
-    if (i > 0 && palabras[i - 1] == palabra) {
-      throw ArgumentError.value(palabra, 'palabras', 'está repetida');
-    }
     letras += palabra.length;
   }
 
   final inicioLetras = _tamanoCabecera + 4 * (palabras.length + 1);
-  final bytes = Uint8List(
-      inicioLetras + letras + (extra == null ? 0 : palabras.length));
+  final bytes = Uint8List(inicioLetras + letras + palabras.length);
   final datos = ByteData.sublistView(bytes);
   bytes.setAll(0, firma.codeUnits);
   datos.setUint32(4, formatoCompacto, Endian.little);
@@ -144,9 +183,7 @@ Uint8List _codificar(String firma, List<String> palabras, int version,
     datos.setUint32(_tamanoCabecera + 4 * i, posicion, Endian.little);
     bytes.setAll(inicioLetras + posicion, palabras[i].codeUnits);
     posicion += palabras[i].length;
-    if (extra != null) {
-      bytes[inicioLetras + letras + i] = extra(palabras[i]);
-    }
+    bytes[inicioLetras + letras + i] = valores[palabras[i]]!;
   }
   datos.setUint32(
       _tamanoCabecera + 4 * palabras.length, posicion, Endian.little);
@@ -165,8 +202,7 @@ class _Bloque {
   _Bloque._(this._bytes, this._datos, this.version, this.cantidad,
       this._inicioLetras, this._finLetras);
 
-  factory _Bloque(Uint8List bytes, String firma,
-      {int bytesExtraPorPalabra = 0}) {
+  factory _Bloque(Uint8List bytes, String firma) {
     if (bytes.length < _tamanoCabecera + 4 ||
         String.fromCharCodes(bytes, 0, 4) != firma) {
       throw FormatException('No es un archivo $firma');
@@ -183,7 +219,7 @@ class _Bloque {
     }
     final finLetras = inicioLetras +
         datos.getUint32(_tamanoCabecera + 4 * cantidad, Endian.little);
-    if (finLetras + bytesExtraPorPalabra * cantidad != bytes.length) {
+    if (finLetras + cantidad != bytes.length) {
       throw const FormatException('El tamaño del archivo no coincide');
     }
     return _Bloque._(bytes, datos, datos.getUint32(8, Endian.little), cantidad,

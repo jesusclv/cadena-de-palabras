@@ -1,0 +1,7 @@
+# Verbos groseros que no usan el bot ni las pistas (RF-38, sección 3.3).
+#
+# Complementa exclusiones/groserias.txt: la herramienta reserva todas las
+# formas simples de cada verbo (cagar, cagaba, cagando…). Los jugadores sí
+# pueden usarlas. Lo que sigue a "#" es un comentario.
+
+cagar chingar encabronar follar joder mear putear

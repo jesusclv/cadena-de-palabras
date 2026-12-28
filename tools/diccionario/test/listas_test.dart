@@ -15,7 +15,9 @@ void main() {
       'propias/nombres.txt',
       'propias/palabras.txt',
       'propias/verbos.txt',
+      'propias/ingles.txt',
       'exclusiones/groserias.txt',
+      'exclusiones/groserias_verbos.txt',
       'exclusiones/odio.txt',
     ])
       ruta: entradas(ruta),
@@ -29,7 +31,7 @@ void main() {
 
   test('ninguna lista propia agrega un insulto de odio', () {
     final odio = normalizarLista(listas['exclusiones/odio.txt']!);
-    for (final ruta in ['propias/nombres.txt', 'propias/palabras.txt']) {
+    for (final ruta in listas.keys.where((r) => r.startsWith('propias/'))) {
       expect(normalizarLista(listas[ruta]!).intersection(odio), isEmpty,
           reason: ruta);
     }
