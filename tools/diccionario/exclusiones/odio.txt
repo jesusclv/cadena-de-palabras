@@ -1,0 +1,73 @@
+# Insultos de odio que nadie puede jugar (RF-38, sección 3.3).
+#
+# Se quitan del diccionario completo y, por eso, también de la lista común.
+# Solo van palabras cuyo uso principal es insultar a un grupo por su origen,
+# religión, orientación, identidad de género o discapacidad. Cada forma va
+# escrita: no se excluye por raíz, para no quitar palabras inocentes.
+
+# Español: origen
+sudaca sudacas
+negrata negratas
+moraco moraca moracos moracas
+charnego charnega charnegos charnegas
+veneco veneca venecos venecas
+judiada judiadas
+
+# Español: orientación e identidad de género
+maricón maricona maricones mariconas mariconada mariconadas mariconazo
+mariconazos mariconear mariconeo
+marica maricas
+joto jotos jotería joterías
+bollera bolleras
+trolo trolos
+travelo travelos
+
+# Español: discapacidad y enfermedad
+sidoso sidosa sidosos sidosas
+
+# Inglés: origen y religión
+nigger niggers nigga niggas niggaz niggerhead niggerheads
+negress negresses
+pickaninny pickaninnies piccaninny piccaninnies
+jigaboo jigaboos
+darky darkies darkie darkey darkeys
+kaffir kaffirs
+gook gooks
+jap japs
+chinaman chinamen
+paki pakis
+raghead ragheads towelhead towelheads
+wog wogs
+spic spics spick spicks
+wetback wetbacks
+beaner beaners
+kike kikes          # en español también es apodo de Enrique; queda Quique
+yid yids
+sheeny sheenies
+dago dagos dagoes
+wop wops
+polack polacks
+injun injuns
+redskin redskins
+squaw squaws
+halfbreed halfbreeds
+golliwog golliwogs
+
+# Inglés: orientación e identidad de género
+faggot faggots faggoty
+fag fags
+poof poofs poofter poofters
+lesbo lesbos
+shemale shemales
+tranny trannies trannie
+
+# Inglés: discapacidad
+retarded
+mongoloid mongoloids
+
+# Decidido el 28 de diciembre de 2026: no están aquí, así que se pueden jugar,
+# las palabras con otro significado común o uso no ofensivo.
+# - El bot y las pistas no las usan: ver "Insultos con otro significado" en
+#   groserias.txt (puñal, mariquita, queer, homo…).
+# - El bot y las pistas sí las usan: negro, indio, gitano y gringo, con todas
+#   sus formas.

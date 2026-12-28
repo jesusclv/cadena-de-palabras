@@ -1,0 +1,497 @@
+# Palabras candidatas: frecuentes en Google Books Ngram (libros en español de
+# 2010 a 2019, CC BY 3.0) y ausentes del diccionario (RF-38).
+#
+# NINGUNA está en el diccionario: la herramienta no lee este archivo.
+# Cómo revisarlo: borra las palabras que no quieras. Lo que quede sin "#" al
+# terminar se pasará a propias/palabras.txt, con sus plurales y femeninos.
+# En cada sección van de la más frecuente a la menos.
+
+# 0. Verbos dudosos (41). Son verbos reales, pero sus formas casi no aparecen en
+# los libros, o tienen otro problema, que se indica. Borra los que no quieras:
+# los demás entran con todas sus formas. Los seguros ya están en
+# propias/verbos.txt y propias/palabras.txt.
+autodeterminar callejear deshabilitar diluviar edulcorar emplatar encriptar
+expectorar golpetear inervar intubar llamear malvender mercadear obliterar
+operacionalizar opositar piafar reaprender recodar reencauzar reenfocar
+repiquetear sestear surfear tornear
+ministrar    # suministrar o administrar; también puede ser una palabra cortada
+ciar         # remar hacia atrás; casi todo su conteo es ruido
+escusar      # variante antigua de excusar
+trasportar   # variante de transportar
+garantir     # variante antigua de garantizar
+pechar       # regional
+desflorar    # puede tener sentido sexual
+pochar       # cocina; regional
+inaplicar    # jurídico
+leudar       # fermentar la masa; en algunos países dice "lieuda"
+autogobernar # irregular: autogobierno
+balbucir     # irregular; lo usual es balbucear
+raer         # irregular: raigo, rayo
+rever        # volver a ver; irregular: reveo
+reestablecer # lo recomendado es restablecer
+
+# 1. Parecen válidas (1625)
+inmortal pensadores priori veloz tiranía ignorante risita cabida mediador
+tremendamente camaradas tirano atuendo portador guardaespaldas lejanía burlona
+matiz ceguera mesilla ídolos subconsciente pecadores omiso descendente ganglios
+camarada telón polos demandante rubor jovencita oyentes genitales estimulante
+encimera sinfín neutro regañadientes burlón pensador biopsia recepcionista
+excitante autocontrol portadores infiel expectante primogénito idóneo
+cardinales sabiendas deslumbrante doscientas víveres ventanal triunfante ídolo
+bajito desinterés pecador dispersos biliar ventanales tajante séquito fielmente
+golpecitos ignorantes tenencia irrelevante moribundo contratista incrédulo
+obediente moradores predicador pavor cuidador reconfortante craneal cuidadores
+bocanada gentío cafetera solvencia añicos remos intruso mediadores cajita
+cuclillas excepcionalmente coñac transeúntes musculoso oyente tenaz porcentual
+fariseos humillante eslabón concursal desdichado estridente pelotón todoterreno
+infieles humeante señorito aórtica hermanita maravedís majestuosa vinculante
+calabozo neutra vibrante asesoría revelador pertinencia paramilitares confesor
+derredor copos colgante incrédula flamante tensos pasarela quinientas sobrio
+salita urbe padrastro inmortales majestuoso mellitus errante porcentuales
+picardía monotonía encrucijada críos vagos chillido avatares discordia pondrán
+tentador devoto hermanito lugareños corregidor plexo desván devotos
+materialista peronista gradiente idónea parabrisas estatutario gélido sofocante
+cuadrante ensordecedor sancionador cabelludo trescientas relajante ponencia
+gratificante dolorido perito cafeína cuasi concurrentes desleal portezuela
+ruegos indefensión masones rubro fumadores reproductor prometedor
+condicionantes supino monótona posteriori extracelular peritos tocante vesícula
+monótono biliares estimulantes arritmias enésima huestes indulgencia
+malhumorado impíos gélida desdichada complaciente broche crucifijo horcajadas
+turquesa antoja lacayo prodigiosa presumiblemente esteroides ratito casona
+matones deferencia veloces jeque decenios jovencito antojaba tesorero dolorida
+jadeos algarabía lavanda decenio tentadora tetera hueca tiranos perseguidores
+ferviente individualista frustrante risueña reclusos trocitos psicópata dique
+conversos inventos sagital contestador traste chillidos remanente bellísima
+callejuelas insolvencia hechicera aztecas tiroidea populista distraídamente
+quejido preludio bañador cohorte fugazmente recurrencia pulsos verbalmente
+electorado suspicacia picaporte recodo sistólica motín statu subalternos impío
+espectral predicadores hurtadillas tumbos racista estresante platillos
+coleccionista contrincante póquer glúteos pondremos periplo anglosajón patronal
+mugre proverbio quienquiera neutrófilos risueño rezos llana púas moho trastos
+golpecito diabólica bolsita comentaristas laudo estribillo visir desafortunado
+temerario conspiradores medallón transmisor partidista remitente narcisista
+devota carretilla vestidor mohín inmanente vilo reses decreciente portadora
+doliente registral inferencia craneales electrólitos congruente intencionada
+azteca venideros penicilina referencial cariz escalofriante desorbitados matón
+contratistas intrusos primordialmente consorte demandantes racionalista
+secuaces bulbo godos sobria intracraneal muestral autoconciencia portafolio
+clienta sicarios profe desamor incrédulos reveladora negociador sepulcral
+ascuas modus envolvente diabólico estresantes coincidentes lactato austero
+sinnúmero trastienda tapadera lugarteniente cuerdo indolencia desprevenido
+ávido gutural expectantes prodigioso sudoroso braquial sediento indulgente
+sobrevivencia reacio textualmente niñita novato flagrante cohortes mapuche
+autoayuda jovencitas superfluo sexenio divisoria consonantes caldero gueto
+tribales griterío temeraria joyero intencionalmente vesículas evangelista maese
+hijita ejecutor subsecretario irrelevantes ingrato austera angiotensina
+visionario institutriz celtas esfínter sinusal excedencia chakra exultante
+patronales ganglio racistas casaca corpiño pueblecito sobornos macabro sanador
+resoplido demasía bolitas carmín reumatoide diadema cabizbajo concisa tutoría
+colgantes semental moribundos ávidos consonante ingrata intervinientes metralla
+floreciente maltrecho cabezota colegial ejidos ramitas marcapasos ensayista
+barracón comunicador vidriosos mismísima mercadeo grandísimo carótida celta
+derroteros coincidente vivaz congéneres arnés trocito tintero comuneros
+posadero tersa inspirador servicial pervivencia intra vocecita demacrado
+ejecutante risitas autoconocimiento idóneos barracones incompetente
+progesterona pedacitos augurio reticente golpeteo miocárdica mimos
+autosuficiente ahorita espuelas metódica fumador guapísima tesón pue arrendador
+arcón sarampión sancionadora macabra trapecio inminencia morbo mísero suspicaz
+desinfectante liado indigencia axones fólico inferencias rubros ébano
+transicional guapísimo oportunista guardarropa prepotencia chorrito manitas
+glucocorticoides letanía vinculantes oportunistas presagios tuerto provocador
+distales vanguardista eunuco lacayos endoteliales bandoleros moluscos bajita
+anglosajona minorista sonrisita islotes tendentes elitista hueste cuatrocientas
+peludo ideológicamente anglosajones tendientes veneciano bronquial prestadores
+tendero pajarito pendón perseguidor poemario claxon nucleótidos silicona
+humeantes pensante fluorescentes pedacito simplista errantes chiquito coronario
+intranquilo burda mirilla obedientes jornal compresor limitante islote
+nubarrones intencionado pertrechos puntapié kantiana gravilla prometedora ávida
+duodeno sánscrito tamaña tua embates visitador moribunda superiora populistas
+cayado bosquecillo avaro sórdido concubina artimañas encíclica desafortunada
+sucinta durmiente injustificada cauto diastólica funcionalmente sedante
+endotelial balbució conteo minoristas váter tambaleante sindicalistas
+esterlinas sudorosa triunfador grandísima retahíla pecadora musculosos
+dirigencia bermellón bloqueantes corsarios sensacional desolador lívido
+peronistas terraplén maña gotitas oidor escollos hombrecito cegadora colegiales
+gananciales tortitas metódico jubón santiamén embolia remeros limitantes
+insultante venecianos descubridor receloso coleccionistas cualitativamente
+descansillo chelines pulpar motivacional espesos embriagador lejía tiroideas
+calabozos sarta mujercita trajín receso tesitura comentarista ramita atuendos
+evangelistas límbico paternalista callejuela penosamente partidistas saltitos
+eunucos erario vellón sedientos guisos quejidos tortuoso aymara fluorescente
+voladores autocuidado recelosa tinha indigentes augurios pluralista mediadora
+inexperto prepotente papelito metaanálisis ojillos nórdicos conciso borrón
+novatos patíbulo neutros moralista desdichados cucharilla canje prusiano
+desprevenida bocanadas reformadores ponencias malhumorada autoconcepto
+espartanos onírica sedantes fieros parafernalia idílico larguísimo negociadores
+transeúnte idóneas portafolios cabecero repiqueteo evaluador reacia tibetano
+aqueos onírico vírica fiador concéntricos corredera maravedíes reacios grupa
+bayoneta sicario morral itinerante saloncito muñón artilleros paramilitar
+hijito cuidadora reservorio arcano sacrilegio exponencialmente gerencial
+serbios trípode prestador ondulante doloridos transportador revisor biombo
+masónica arcén inusualmente endoprótesis patitas examinador opresores miopía
+titubeante bolita autosómica cuartito esporádicamente volador aórtico sinovial
+colchoneta artillero prono coyuntural efusivamente decimonónico concurrente
+renuencia calmante exasperante mísera estridentes asiduo venidero portadoras
+muchachito burdo diáfana inhóspito deslumbrantes bramido guantera entreguerras
+urbes especuladores aneurismas mexicas rímel madeja diques cadetes penitente
+suboficial patrio indiscutiblemente provocadora chasis radiador moderador
+declarante azur tajantemente intolerante neumotórax estatutaria decimonónica
+cuadrantes larguísima repartidor vespertino volandas salmista desencuentros
+contrincantes terrena bledo resonante cedente maltrecha ejecutores motivador
+reformador tumbona cabrito fiduciario treta terminante corteses aprendían
+clientas malhumor acetilsalicílico sinsabores excitantes cólico osito cadete
+burlonamente empedernido trigémino saltones oscilante sopera automotriz
+concursales manita juzgador muchachita fibroblastos atronador cuádriceps
+magistralmente jergón evaluadores sonrosadas sedienta opresor huecas diáfano
+esclavista animalito inmunoglobulinas humareda supersticioso francotirador
+psicópatas autoinmune bellísimo plaquetaria impersonales cadalso situacional
+chakras oidores adenosina locuaz concubinas glúteo inmanencia malecón
+interdependientes faltos trasto hilillo endorfinas censores espinos regordeta
+autogestión titubeos inmunoglobulina traicionero inacabado autoconfianza
+desvalido congruentes usurpador grupito cabezal seiscientas derrotero
+prometedores proximales camada bebedor desbandada apósito exigua venideras
+redentora cónica chacra amiguito deshidrogenasa denunciante financieramente
+convite porteador columnista inacabada plenaria riquísimo voluptuosa
+indocumentados embate grasiento sexista sajones penalmente rencillas
+registradora minimalista asirios miope sopetón subunidades sórdida chaparrón
+faldones miocardiopatía relectura litigantes kantiano exiguo gestante
+crustáceos despreocupadamente moretones inconclusa constructivista renina
+reproductores orcos desencuentro florero cado liras contrayentes oclusal
+viajera biopsias graznido frontalmente mortecina parejo transmisores druida
+vocero coyunturales libertario idílica barquero carestía pecaminosa recluso
+censal peluda atardeceres desengaños gestual intranquila salvaguardia plazuela
+azorado suplementario granel leños bitácora superestructura guiños
+vanguardistas paráfrasis tendente indigente suculento globalidad calesa
+materialistas chaquetón pasador mundillo bayonetas também manicura moralistas
+reduccionista entrambos prendado descendentes priorización silente mágicamente
+endotraqueal jeringuilla sureño injustificado nahuas pecaminoso púbico tirosina
+habitus autoinmunes viandantes timonel tormentosa nailon desgarbado vibrantes
+regordete restaurador mexica mirra secador crecientemente insinuante censales
+negociadora cautivadora animalitos tradicionalistas envés cosacos provinciano
+prostaglandinas entrecortadamente minusvalía inspiradora deshonor magistrales
+parentela contramaestre extenuante gravísimo palpebral raído germinales
+rumoreaba patán transportadora camionero contraluz carretillas reveladores
+tamiz moratones vivaces precozmente relajantes plaguicidas resecos pajarillo
+provinciana veintitantos mímica dolientes tradicionalista guinda pajaritos
+lingüistas nórdico numerito subunidad motines velador ornato vasito sanadora
+mocasines siclos socarrona embustero sindicalista copita trovador tictac
+lingüista mutantes centígrados sudorosos francotiradores pagador psico tétrico
+prioritariamente normandos subteniente cosita rectoría cesionario mamario
+pareceres detallista altanero mutante pasarelas caldeos nucleicos sedentaria
+disensiones arcanos bebedores motivacionales ribetes desvergonzada piruetas
+mañas libertos apostasía grafito indiano rumiando vericuetos nobiliarios
+sistólico membrete druidas mesentérica golpistas inexperta colegiala calmantes
+embriagadora estafador galletitas terrones atolladero anteroposterior
+pericárdico pregrado terruño eosinófilos milésima discipulado clasista
+recaudador monada reescritura remanentes fosforilación solaz terna parco
+lacónico perfeccionista azorada suboficiales sensacionalista tutorías
+inconcluso sillita rajatabla vocecilla esfínteres tormentoso bandolero
+bocajarro condicionante esperanzador constitucionalistas constitucionalista
+inerme vándalos hermosísima destiempo empréstito cegador lanzador serrín
+inteligentemente sita escuálido lívida tortuosa samaritano incompetentes
+discordante subjetivamente carísimo amiguita bautismal comunicadores barítono
+deltoides pueblito superflua reconfiguración salivales sepelio intrusa leerá
+tratante reverencial primor torniquete autoeficacia cantinela educandos
+espartano encefálico prolactina secano ministrar cansino psicoterapeuta
+porteadores pipí warfarina fluctuante descalabro indulgencias fariseo tibetanos
+retinopatía desinfectantes desvaríos estigmatización impertérrito indiscreta
+grandullón masónico margarina cuitas estasis fervientes altanera traspiés
+significancia costumbrista quirúrgicamente individualistas glas mantuviese
+dominicales espectacularmente pusilánime imitadores jovencitos empréstitos
+conspirador fosfatasa desvalida ficticiamente bolsitas múltiplo actora víricas
+revascularización genoveses ondulantes nica episódica transportadores gravable
+veneciana dócilmente mastocitos soperas empujoncito nistagmo cinturilla
+leninista fílmica organista durmientes diáconos jerarcas corregidores
+condenadamente paracaidistas candidiasis estatutarias visionarios sonámbulo
+paseantes trovadores qualquier teorización cesante puritanos esparadrapo
+renuente miríada traicionera cólicos fascículo recatada follón discordias
+probador numerador coqueto jerséis cositas formalista asiduos subnacionales
+viejito duramadre rupestre salvadores encapuchado gerenciales sobrios
+superfluos maternales estatinas ilegítimos cambiario ánforas óbice geranios
+preeminente suspicacias inexpertos nihilista tul elipsis bulbos tuits féminas
+juntillas explotadores desprevenidos cauta reveladoras sufriente enriquecedor
+renovador ristre gestantes sacarosa somnolienta bocio ovárica tramposo
+respirador melodiosa suculenta innoble desventurado demacrada sorpresivamente
+tumbaga torturador corticoesteroides revolcón sufí semivida personalista
+inspiradores genovés puritana amiloide miau bles chiquitos vespertina
+superhombre desleales estancos ínfulas forajidos artimaña deslealmente
+nacionalsocialista colorrectal neutras autodisciplina estatuilla tiroideo
+planilla vancomicina dador boliche selectivamente ventero isquiotibiales
+inmunodeprimidos triunfadores solutos peludos confesores parca sonrosada antoje
+humillantes retrospectivamente subjetivación apósitos bemol deshonesto serbio
+previsiblemente categorial soñolienta depravado niñito gritito pedradas
+ochocientas majestuosos enriquecedora huesuda indiscreto autoimagen subidón
+brazada soportales señoritos limpiaparabrisas bidones pretorianos aserto
+llevadero arneses setecientas cuidadoras puntitos racionalistas visillos vudú
+gratificantes impoluto duermevela excursionistas maltratador sureña
+microempresas despavoridos refulgente saqueadores nórdica novohispana llevadera
+refilón ferocísimo espectrales cuartucho risilla sanadores susurrante banano
+fascículos revoltosos primogénitos paredón termostato cuerpecito prusiana
+arteriolas chacras mosquitera mudéjar pretendidamente indiscretas exigibilidad
+múltiplos negociantes voladora buñuelos ardea encapuchados pajarillos anomia
+monopolista garete princesita miosina monesterio peroneo noviciado tridente
+casucha atisbos reposabrazos simulador registrales impía bellaco postrer
+supersticiosa voluptuoso pregón consistentemente cabizbaja condecorado
+numerario cotilla lisiado mortuoria insomne piquete linealmente pérfida
+puritano muestrario esclavistas recaptación malsana huesudo somnoliento
+desvalidos orfebre dinerarias brevísimo pedículo leería sureños risueños
+enfants encrucijadas inmisericorde unificador viejita temporomandibular cautos
+negociante salteadores rencoroso riquísima evangelizadora godo autosómico
+tenaces terso cónico angelitos sedentarios cantarina desafortunados
+franquiciado cortafuegos burbujeante tendiente carboncillo pacotilla atronadora
+impulsivamente intrafamiliar despampanante detonador fílmico comediante
+majestuosas biopolítica mirones torturadores tecno soplido límpido ralo
+pleitesía grandote criadores etílico sajón tomista decrecientes desalentador
+quemarropa devorador cascarrabias barbitúricos triunfantes berrinche parienta
+comunicantes marras astutamente bonachón lloros voceros porcino obsta megáfono
+muestrales rupestres relé tratadistas linóleo
+
+# 1 bis. Formas que completan palabras ya aceptadas (69)
+astrales boicot camillas campings chicles codones compradora compradores
+compradoras correctora correctores correctoras elixires embarcaderos expositora
+expositores expositoras extensores férulas flexores fractales frugales galos
+gremiales impulsiones incidentales intrigantes jacuzzis jarrones jazmines
+joviales melenas miradores misericordias ninfas ordinales paladines paisana
+paisanos paisanas paranormales parietales paternales pléyade pretores
+primordiales rosarios rotores rotundo rotundos samuráis sedanes tampones
+transfusiones tutora tutores tutoras vértice vikingo vikinga vikingos vikingas
+violetas virginales viscerales leeré leerás leerán leerían
+
+# 1 ter. Temas delicados que faltan en el diccionario (15). Hoy nadie puede
+# jugarlas. Si las aceptas, el jugador podrá usarlas y el bot no
+# (exclusiones/sensibles.txt). Usan mucho menos que las de la sección 1.
+esvástica esvásticas svástica feminicidio feminicidios feminicida femicidio
+femicidios etnocidio torturadora maltratadora maltratadores supremacista
+supremacistas linchador
+
+# 2. Necesitan tu criterio (47): groserías, posibles insultos, regionalismos
+# y coloquialismos. Quita el "#" inicial de las que quieras aceptar.
+# moros mismísimo impotente puto moriscos braguitas coqueta usté estadunidense
+# ramera impotentes bastardos estadunidenses guay falo bragueta peli puñetera
+# mijo glande morisco leprosos puñetero sarracenos leproso putos escroto burra
+# priista masoquista mulo duchado morisca mamita malnacido profesionistas
+# gentuza beis mulos pajita fulana exmujer tarado pija cutre sarraceno
+
+# 3. Parecen ruido (356): otros idiomas, español antiguo, abreviaturas y
+# palabras cortadas por el escaneo. Quita el "#" para rescatar alguna.
+# etc cit sae pág vol núm págs dela der und com est qui pre pos dans esp vols
+# qual ración adj amb quando nes ang enla cfr eds alos fol mos seu mga tur kaj
+# ost mais sua dem exp tra dels cho ras dby cuv ciones lat dir gda ter bilis
+# havia var bbe cas vous quatro cum det mesmo als loc nas ansí slo trans
+# quanto ses dixo coloq vitro dellos ius bla através ist ich assí cio aux tas
+# nin avec các asió rus sig kar bre estava delle spp vul swe quales fazer kou
+# nal nhe igd ylt delas comme itr seus dhe usté zur har sui pyr www aquesta
+# meu tro lhe skal nicht oct auf dho muger cación sich seva mmol quel fra ikke
+# faire ble sont sempre sunt alle dello disse elb jeg nói aprox leur vis dic
+# homme lsg quae mortis foi vna trong ils mrs fait gli coord generis aus
+# dellas núms alo lla cinasa degli uns uando dezir fols cer desus iuris suo
+# omnes dize vel bía mortem sigs dades politique tado seg deux att nov muito
+# vaig lle onde abr operandi quier quem tem cial nie apud vnto pneumoniae delo
+# sensu nem vezes prínci aquest bene sein alii mesma coña adv mientos ppm quam
+# tous pel cette bir quia vers iure nach autem suis sirope gra díjole ili tant
+# clon lidad també desto prnl eius einer raída escribiente yla fuer ipso aut
+# altres tante intr tros nen fos rec ner incl aking aos commo nga iyong cios
+# mediastino tación ciente isso nales vor bem desa voi mugeres inte rls suas
+# ont lege sito habeas yndios minha leurs contre autre princeps anys skall
+# pois oder guerre ral espe priesa quarenta cua teu hrs gue omnia ste tura
+# distan sei enim hom wie ainda segund nec ihr dores cui beis anak mentos
+# perso elfa wir influenzae autres avant aqueste mación icke altra était aussi
+# llo vua homem chos aber questo org altre recogiminto acaudillargentes
+# anticipiación generoisad tudo trai nobis judeo jour avait soluto lor només
+# coachee yel meus diz estu fora elhierro veure peut nues deve haben
+
+# 4. Verbos con pronombres pegados: no se aceptan por decisión del 27 de
+# diciembre de 2026 (especificación, sección 3.3), salvo el infinitivo con -se,
+# que ya está en el diccionario. Los más frecuentes, solo como referencia:
+# hacerlo darle decirle verlo hacerle darme decirlo saberlo haberlo verme
+# hacerme decirme serlo dándole decirte pedirle haberle quedarme preguntarle
+# mirarlo dejarlo haberme mirarla darte hacerte darles contarle mirándola
+# pensarlo hacerla ponerme evitarlo haberla darnos dejarla mirándolo verlos
+# acercándose dirigiéndose llevarla besarla haberte ayudarte intentarlo
+# conseguirlo llevarlo diciéndole tenerlo vernos hacernos sentirme ponerle
+# ayudarme
+
+# 5. Mexicanismos y regionalismos del Caribe y Centroamérica (1187). Escritos
+# a mano el 28 de diciembre de 2026, sin copiar ningún diccionario publicado.
+# Ninguno está en el diccionario del juego. Borra los que no quieras: los
+# demás entran con los plurales y femeninos que ya están escritos. De los
+# verbos solo va el infinitivo, y entran con todas sus formas.
+
+## México: personas y carácter (154)
+chaparrito chaparrita chaparritos chaparritas chismosear fresota fresotas
+argüendero argüendera argüenderos argüenderas mitotero mitotera mitoteros
+mitoteras gorrón gorrona gorrones gorronas rajón rajona rajones rajonas chípil
+chípiles encimoso encimosa encimosos encimosas sangrón sangrona sangrones
+sangronas gandalla gandallas chacharero chacharera chachareras chambeador
+chambeadora chambeadores chambeadoras carnala carnalas compadrito compadritos
+comadrita comadritas manito manitos güerito güerita güeritos güeritas flaquito
+flaquita flaquitos flaquitas viejitos viejitas chamaquito chamaquita
+chamaquitos chamaquitas chavito chavitos chavitas chavorruco chavorruca
+chavorrucos chavorrucas rucos chipocludo chipocluda chipocludos chipocludas
+apantallador apantalladora apantalladores apantalladoras borlotero borlotera
+borloteros borloteras relajiento relajienta relajientos relajientas desmañanado
+desmañanada desmañanados desmañanadas mexiquense mexiquenses jalisciense
+jaliscienses sinaloense sinaloenses sonorense sonorenses chihuahuense
+chihuahuenses coahuilense coahuilenses oaxaqueño oaxaqueña oaxaqueños
+oaxaqueñas poblano poblana poblanos poblanas veracruzano veracruzana
+veracruzanos veracruzanas chiapaneco chiapaneca chiapanecos chiapanecas
+guanajuatense guanajuatenses queretano queretana queretanos queretanas
+duranguense duranguenses tamaulipeco tamaulipeca tamaulipecos tamaulipecas
+tabasqueño tabasqueña tabasqueños tabasqueñas morelense morelenses nayarita
+nayaritas colimense colimenses potosino potosina potosinos potosinas
+guerrerense guerrerenses quintanarroense quintanarroenses tijuanense
+tijuanenses vaquerito vaqueritos
+
+## México: vida diaria (222)
+caguama caguamas borlote borlotes chambelán chambelanes mañanitas moche moches
+coperacha coperachas cooperacha cooperachas vaquita vaquitas morralla morrallas
+tendajón tendajones estanquillo estanquillos tiendita tienditas vulcanizadora
+vulcanizadoras talachero talachera talacheros talacheras chacharitas tiradero
+tiraderos tilichero tilicheros jacales combi combis pesero peseros metrobús
+metrobuses llantera llanteras gasolinería gasolinerías checador checadores
+lonchera loncheras fondita fonditas cremería cremerías tiangüista tianguistas
+tlachiquero tlachiqueros trajinero trajineros ejido ejidatario ejidataria
+ejidatarios ejidatarias temascal temascales temazcal temazcales nahual nahuales
+chaneque chaneques calaverita calaveritas piñatería piñaterías balero baleros
+avioncito avioncitos escondidillas trusa trusas brasieres chamarrita
+chamarritas paliacate paliacates quexquémetl huarachazo huarachazos sombrerudo
+sombreruda sombrerudos sombrerudas plumón plumones bacinica bacinicas recogedor
+recogedores escobeta escobetas huacal huacales guacal guacales morrales
+chiquihuite chiquihuites tompeate tompeates tortillero tortilleros tejolote
+tejolotes jarrito jarritos chaquira chaquiras moretón chinguiña chinguiñas
+lagaña lagañas chimuelo chimuela chimuelos chimuelas soponcio soponcios sobador
+sobadora sobadores sobadoras huesero huesera hueseros hueseras cachetada
+cachetadas cachetón cachetona cachetones cachetonas guamazo guamazos moquete
+moquetes sopetones trastada trastadas apapachador apapachadora apapachadores
+apapachadoras apachurrón apachurrones chiripada chiripadas chilazo chilazos
+chipichipi chipichipis temblorina temblorinas ventarrón ventarrones calorón
+calorones fregadera fregaderas tambo tambos patrullero patrullera patrulleros
+patrulleras mordelón mordelona mordelones mordelonas huachicol huachicoles
+huachicolero huachicolera huachicoleros huachicoleras grilla grillas porrista
+porristas fayuquero fayuquera fayuqueros fayuqueras pollero pollera polleros
+polleras corridista corridistas cumbiero cumbiera cumbieros cumbieras sonidero
+sonidera sonideros sonideras jaranera jaraneras tambora tamboras tamborazo
+tamborazos quebradita quebraditas guitarrón guitarrones requinto requintos
+
+## México: interjecciones y adverbios (10)
+újule épale úchala íjole quihubo ahoritita tantito tantitos nadita ajúa
+
+## México: comida y bebida (160)
+botanero botanera botaneros botaneras birriería birrierías burrita burritas
+chamoy chamoys chamorro chamorros chilate chilpayate chilpayates chilpayata
+chilpayatas chiltepín chiltepines chilito chilitos chimichanga chimichangas
+chimole chintextle choriqueso choriquesos chocoflan chocoflanes chicatana
+chicatanas chilacayote chilacayotes chinicuil chinicuiles cocol cocoles cuerito
+cueritos dobladita dobladitas elotero elotera eloteros eloteras entomatada
+entomatadas enmolada enmoladas esquitero esquiteros gorditería gorditerías
+guayabate guayabates jericalla jericallas memela memelas menudería menuderías
+molote molotes morisqueta morisquetas muégano muéganos nopalitos palanqueta
+palanquetas pambazo pambazos pancita pancitas pibipollo pibipollos pipianes
+pozolero pozolera pozoleros pozoleras pozolería pozolerías quesillo quesillos
+salsero salsera suadero suaderos tamalero tamalera tamaleros tamaleras
+tascalate tascalates tinga tingas tlapique tlapiques tlaxcal tlaxcales tortero
+tortera torteros torteras uchepo uchepos corunda corundas charanda charandas
+tequilero tequilera tequileros tequileras mezcalero mezcalera mezcaleros
+mezcaleras colonche colonches charape charapes verdolaga verdolagas pápalo
+papaloquelite papaloquelites chayas chipilín chipilines pasilla pasillas piquín
+piquines chilhuacle chilhuacles chilcostle chilcostles cacahuatero cacahuatera
+cacahuateros cacahuateras camotero camotera camoteros camoteras jocote jocotes
+capulín capulines garambullo garambullos pitayo pitayos amaranto amarantos chía
+chías chocolatero
+
+## México: animales y plantas (99)
+cacomixtle cacomixtles cacomiztle cacomiztles cuija cuijas cuinique cuiniques
+chichicuilote chichicuilotes güilota güilotas huilota huilotas tepezcuintle
+tepezcuintles tepescuintle tepescuintles teporingo teporingos tuza tuzas
+pinacate pinacates azotador azotadores jején jejenes catarinas campamocha
+campamochas vinagrillo vinagrillos nauyaca nauyacas mazacuata mazacuatas
+cincuate cincuates guajolota guajolotas guajolotero guajolotera guajoloteros
+guajoloteras cócono cóconos pípila pípilas jolote jolotes xoloescuincle
+xoloescuincles huisache huisaches mezquital mezquitales nopalera nopaleras
+nopalero nopaleros magueyera magueyeras peyotes toloache toloaches pirul
+pirules colorín colorines tabachín tabachines flamboyán flamboyanes framboyán
+framboyanes amate amates oyamel oyameles ayacahuite ayacahuites copales
+cazahuate cazahuates tzompantle tzompantles otate otates tule tules carrizal
+carrizales tepetate tepetates tezontle tezontles tepalcate tepalcates
+
+## México: verbos (36)
+agüitar chacharear arrejuntar cantinflear chafear chipotear chotear cuerear
+desmañanar encuerar enfiestar engentar enlodar enmugrar entacuchar fayuquear
+grillar huarachear mitotear nixtamalizar noviar parrandear requintar sancochar
+balconear cabulear carrerear cascarear destrampar encajuelar bolear alebrestar
+cuatrapear mancuernar ponchar talachear
+
+## Caribe (Cuba, República Dominicana, Puerto Rico y Venezuela) (256)
+guagüero guagüera guagüeros guagüeras borincano borincana borincanos borincanas
+quisqueyano quisqueyana quisqueyanos quisqueyanas jíbaro jíbara jíbaros jíbaras
+batey bateyes bohío bohíos conuquero conuqueros colmadero colmaderos bodeguero
+bodeguera bodegueros bodegueras bodeguita bodeguitas motoconcho motoconchos
+concho conchos almendrón almendrones bicitaxi bicitaxis chévere chéveres bembé
+bembés guarachero guarachera guaracheros guaracheras guaguancó guaguancós
+guajeo guajeos sonero sonera soneros soneras timbalero timbalera timbaleros
+timbaleras bongosero bongosera bongoseros bongoseras conguero conguera
+congueros congueras tumbadora tumbadoras güiro güiros cuatrista cuatristas
+plenero plenera pleneros pleneras reguetonero reguetonera reguetoneros
+reguetoneras babalao babalaos babalawo babalawos orisha orishas vejigante
+vejigantes coquí coquíes coquís malanga malangas mofongo mofongos mangú mangús
+tostón tostones bacalaíto bacalaítos arepera areperas arepero areperos cachapa
+cachapas quipe quipes pastelito pastelitos pastelillo pastelillos pastelón
+pastelones asopao asopaos congrí congrís ropavieja lechonera lechoneras pitorro
+pitorros mabí mabíes mabís mamajuana mamajuanas guarapero guarapera guaraperos
+guaraperas melcocha melcochas tembleque tembleques piragüero piragüera
+piragüeros piragüeras quenepa quenepas guineo guineos anones caimito caimitos
+mamoncillo mamoncillos guayabal guayabales cafetal cafetales platanutre
+platanutres chicharrita chicharritas auyama auyamas papelón papelones
+liquiliqui liquiliquis llanero llanera llaneros llaneras chamos panita panitas
+asere aseres fajazón fajazones pachanguero pachanguera pachangueros
+pachangueras rumbero rumbera rumberos rumberas rumbón rumbones parrandero
+parrandera parranderos parranderas tíguere tígueres tigueraje embullos
+sabrosura sabrosuras sabrosón sabrosona sabrosones sabrosonas bochinche
+bochinches bochinchero bochinchera bochincheros bochincheras bululú bululús
+revolú revolús sínsoras mahón mahones espejuelos chancleta chancletas
+chancletazo chancletazos chancletero chancletera chancleteros chancleteras
+lengüilargo lengüilarga sato sata satos satas jutía jutías manjuarí manjuaríes
+tocororo tocororos bejucal bejucales güije güijes malecones ventolera
+ventoleras cafecito cafecitos cortadito cortaditos machetero machetera
+macheteros macheteras macuto macutos jaba jabas jabita jabitas fosforera
+fosforeras
+
+## Caribe: verbos (12)
+bochinchar rumbear parquear janguear enchismar engalletar fuetear ñangotar
+chancletear machetear fildear pichar
+
+## Centroamérica (Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica y Panamá) (227)
+chapín chapina chapines chapinas guanaca guanacas nicas pinolero pinolera
+pinoleros pinoleras canalero canalera canaleros canaleras cipota cipotas patojo
+patoja patojos patojas güila güilas chigüín chigüina chigüines chigüinas chele
+cheles canche canches colocho colocha colochos colochas maes chero chera cheros
+cheras tuanis macanudo macanuda macanudos macanudas gallopinto gallopintos
+pupusa pupusas pupusero pupusera pupuseros pupuseras baleada baleadas nacatamal
+nacatamales vigorón vigorones güirila güirilas rondón rondones chifrijo
+chifrijos patacón patacones carimañola carimañolas tajadita tajaditas loroco
+lorocos ayote ayotes güicoy güicoyes pacaya pacayas pepián pepianes jocón
+jocones chuchitos paches tamalito tamalitos tayuyo tayuyos rellenito rellenitos
+atolito atolitos shuco shucos pinolillo pinolillos tiste tistes chicheme
+chichemes marañón marañones nances pijibay pijibayes guapinol guapinoles
+cuajiniquil cuajiniquiles guaba guabas marquesote marquesotes chompipe
+chompipes chumpe chumpes garrobo garrobos guatusa guatusas guardabarranco
+guardabarrancos torogoz torogoces clarinero clarineros quetzalteco quetzalteca
+quetzaltecos quetzaltecas caite caites champita champitas chamarro chamarros
+chumpa chumpas matate matates comidería comiderías tuctuc tuctucs chunche
+chunches chereque chereques guaros guarero guareros birra birras chilero
+chilera chileros chileras chilillo chilillos chilillazo chilillazos berrinchudo
+berrinchuda berrinchudos berrinchudas chambón chambona chambones chambonas
+bayunco bayunca bayuncos bayuncas diay púchica idiay piscucha piscuchas
+capirucho capiruchos tilapias guanacasteco guanacasteca guanacastecos
+guanacastecas garífuna garífunas misquito misquita misquitos misquitas miskito
+miskita miskitos miskitas lenca lencas cachiquel cachiqueles tamborito
+tamboritos finquero finquera finqueros finqueras cafetalero cafetalera
+cafetaleros cafetaleras bananero bananera bananeros bananeras mandador
+mandadora mandadores mandadoras chimadura chimaduras chichote chichotes charral
+charrales tabanco tabancos
+
+## Centroamérica: verbos (7)
+pistear socar somatar chapiar encuetar pulsear encolochar
+
+## Si las aceptas, el jugador podrá usarlas y el bot no (4)
+nalgada nalgadas jodedera pucha

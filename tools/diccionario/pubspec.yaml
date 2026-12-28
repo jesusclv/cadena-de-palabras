@@ -1,0 +1,18 @@
+name: preparar_diccionario
+description: Prepara el diccionario compacto y la lista común de Cadena de Palabras (RF-38).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  archive: ^4.0.0
+  crypto: ^3.0.0
+  motor:
+    path: ../../packages/motor
+  xml: ^7.0.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

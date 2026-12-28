@@ -1,0 +1,14 @@
+# Verbos de temas delicados que no usan el bot ni las pistas (RF-38, sección
+# 3.3). La herramienta reserva todas sus formas simples. Los jugadores sí
+# pueden usarlas. Complementa sensibles.txt.
+#
+# Algunas formas tienen otro sentido y también quedan fuera del bot: viola
+# (instrumento), masacre. Las formas con diéresis de degollar (degüella) están
+# en sensibles.txt, porque la herramienta solo conjuga verbos regulares.
+
+violar estuprar suicidar autolesionar ahorcar
+asesinar masacrar exterminar torturar decapitar degollar descuartizar mutilar
+linchar secuestrar maltratar acosar esclavizar
+abortar drogar mariguanear enmarihuanar
+apuñalar acuchillar estrangular
+balacear

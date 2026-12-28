@@ -2,6 +2,7 @@
 library;
 
 export 'src/diccionario.dart';
+export 'src/diccionario_compacto.dart';
 export 'src/jr18.dart';
 export 'src/normalizacion.dart';
 export 'src/partida.dart';

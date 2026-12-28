@@ -6,7 +6,7 @@ Un solo desarrollador. Primero Android; iOS después (I5).
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.6) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.7) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -29,6 +29,8 @@ Todo vive en este repositorio. La raíz es la app Flutter.
 - `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el resultado final.
 - `assets/diccionario/`: resultado de la herramienta: el diccionario completo compacto y la lista común del bot y las pistas.
   No se edita a mano.
+- `tools/diccionario/candidatas.txt`: palabras frecuentes que faltan, para que las revise el desarrollador. La herramienta no lo lee:
+  **ninguna palabra de Google Books Ngram entra al diccionario sin su revisión.**
 - `docs/especificacion.md`: la especificación.
 - `docs/fuentes_diccionario.md`: fuentes elegidas para el diccionario y sus motivos.
 - `docs/licencias_diccionario.md`: licencias y textos de atribución (RNF-12). La app los muestra con `LicenseRegistry`.
@@ -45,8 +47,17 @@ cd packages/motor && dart pub get && dart analyze --fatal-infos && dart test
 # Código compartido (TypeScript)
 cd functions && npm install && npm test
 
+# Herramienta del diccionario (Dart)
+cd tools/diccionario && dart pub get && dart analyze --fatal-infos && dart test
+
 # App (Flutter), desde la raíz
 flutter pub get && flutter analyze && flutter test
+
+# Regenerar el diccionario (si cambian las listas o las fuentes; necesita las descargas de tools/diccionario/fuentes/)
+(cd tools/diccionario && dart run bin/preparar.dart)
+
+# Resumir de nuevo Google Books Ngram (solo si cambia esa descarga) y listar palabras candidatas para revisión
+(cd tools/diccionario && dart run bin/ngram.dart && dart run bin/candidatas.dart)
 
 # Regenerar vectores de JR-18 (solo si cambia el algoritmo, en Dart y TS a la vez)
 (cd functions && npm run build) && node tools/generar_vectores_jr18.mjs
@@ -62,6 +73,8 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
   validación y la herramienta de RF-38, que filtra el diccionario con ella. Si cambia la decisión de la sección 3.3, hay que regenerar el diccionario.
 - **JR-18:** `packages/motor/lib/src/jr18.dart` y `functions/src/shared/jr18.ts` deben dar resultados
   idénticos. Si cambias uno, cambias el otro y regeneras `test_vectors/jr18.json`. Nunca edites ese JSON a mano.
+- **Formato del diccionario (RNF-19):** `packages/motor/lib/src/diccionario_compacto.dart` y `functions/src/shared/diccionario.ts` deben leer
+  lo mismo. Si cambias uno, cambias el otro y regeneras el diccionario, que también escribe `test_vectors/diccionario.json`. Nunca edites ese JSON a mano.
 - **Enteros de 32 bits en Dart:** reduce con `& 0xFFFFFFFF` y multiplica con `imul32`. Nunca uses `Random` de `dart:math` para nada que deba coincidir con el servidor.
 - **Hora del servidor:** milisegundos truncados hacia abajo. En TypeScript, `Math.floor(ts.toMillis())`.
 - **Firestore:** cada escritura sube `seq` en 1 y guarda `ultimaEscritura == request.time` (JR-17, RF-36).
@@ -88,21 +101,24 @@ Hecho:
 - Normalización JR-03 con 45 casos (`test_vectors/normalizacion.json`). Solo acepta acento agudo y diéresis; el grave y el circunflejo se rechazan.
 - Algoritmo JR-18 en Dart y TypeScript con 17 vectores compartidos.
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
-  `Diccionario`; por ahora solo la implementa uno falso en memoria, en `packages/motor/test/apoyo/`.
-- Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  `dart test` 133 de 133 (cobertura del motor: 100 %) y `npm test` 20 de 20.
+  `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
+- Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
+- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 649,244 palabras (9.8 MB, con su frecuencia) y lista común
+  de 39,215 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). El desarrollador revisó
+  las listas de exclusión el 28 de diciembre de 2026 (PR #5). Falta que revise `tools/diccionario/candidatas.txt`.
 - Partida local (JR-09 a JR-14, RF-12) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
   acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s en local).
+- Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
+  motor 148 de 148 (cobertura: 100 %), herramienta 68 de 68 y `npm test` 24 de 24.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
-- `.github/workflows/ci.yml`: trabajo `app` con `flutter pub get`, `flutter analyze` y `flutter test`. También instala las
-  dependencias de `packages/motor`, porque `flutter analyze` en la raíz revisa ese paquete.
+- `.github/workflows/ci.yml`: trabajo `app` con `flutter pub get`, `flutter analyze` y `flutter test`. El análisis de la raíz
+  excluye `packages/**` y `tools/**`: cada paquete tiene su propio trabajo.
 - Todos los comandos de la sección Comandos pasan sin errores ni advertencias.
 
 Siguiente, en este orden:
-1. Diccionario compacto (RNF-02, RNF-03), que implementa `Diccionario`, y herramienta de preparación (RF-38). Las listas y
-   licencias ya están confirmadas en `docs/fuentes_diccionario.md`.
+1. Cerrar los pendientes del diccionario: candidatas y mexicanismos (sección 11 de `docs/fuentes_diccionario.md`).
 2. Bot con 3 niveles (JR-16, RF-14).
 3. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
 

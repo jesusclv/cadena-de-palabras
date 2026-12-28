@@ -4,7 +4,7 @@ Registro de RNF-12: qué fuentes usa el diccionario, con qué licencia y qué te
 Los motivos de cada elección están en [fuentes_diccionario.md](fuentes_diccionario.md).
 
 La app mostrará estos textos en su pantalla de licencias, con `LicenseRegistry` de Flutter.
-La versión, la fecha y la suma de verificación de cada descarga irán en `tools/diccionario/fuentes.json`.
+La versión, la fecha y la suma de verificación de cada descarga están en `tools/diccionario/fuentes.json`.
 
 **No agregues una fuente al diccionario sin registrarla aquí y sin que el desarrollador confirme su licencia (R-03).**
 
@@ -14,7 +14,8 @@ La versión, la fecha y la suma de verificación de cada descarga irán en `tool
 | SCOWL, tamaño 70 | Palabras en inglés | Permisiva, tipo MIT | [Copyright de la versión 2020.12.07](https://github.com/en-wl/wordlist/blob/rel-2020.12.07/scowl/Copyright) | **Obligatoria** |
 | INE, nombres de residentes en España | Nombres en español | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | [Aviso legal del INE](https://ine.es/dyngs/AYU/es/index.htm?cid=125) | **Obligatoria** |
 | SSA, nombres de EE. UU. | Nombres en inglés | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Ficha en data.gov](https://catalog.data.gov/dataset/baby-names-from-social-security-card-applications-national-data) | Por cortesía |
-| `orgtre/google-books-ngram-frequency` | Frecuencia en ambos idiomas | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Último párrafo del README](https://github.com/orgtre/google-books-ngram-frequency/blob/e20471c15a758be3362b16d07870b34df4f7ccc3/README.md#limitations-and-known-problems) | **Obligatoria** |
+| Google Books Ngram v3, español (2020-02-17) | Frecuencia en español y palabras candidatas | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Página de descarga](http://storage.googleapis.com/books/ngrams/books/20200217/spa/spa-1-ngrams_exports.html) | **Obligatoria** |
+| `orgtre/google-books-ngram-frequency` | Frecuencia en inglés | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [Último párrafo del README](https://github.com/orgtre/google-books-ngram-frequency/blob/e20471c15a758be3362b16d07870b34df4f7ccc3/README.md#limitations-and-known-problems) | **Obligatoria** |
 | Lista propia | Palabras y nombres faltantes | Del proyecto | Este repositorio | No aplica |
 
 El repositorio de `orgtre` no tiene un archivo LICENSE separado: la licencia solo consta en ese párrafo. El enlace
@@ -22,24 +23,23 @@ apunta a un commit fijo para que la declaración siga visible aunque el README c
 
 ## Textos para la app
 
-Lo que está entre `<>` se completa al descargar cada fuente.
-
 ### SCOWL
 
 Copiar **completo** el archivo `Copyright` incluido en la versión descargada, sin traducirlo ni resumirlo.
 
 ### INE
 
-> Nombres: elaboración propia con datos extraídos del sitio web del INE: www.ine.es. Datos a `<fecha de los datos>`.
+> Nombres: elaboración propia con datos extraídos del sitio web del INE: www.ine.es. Datos al 1 de enero de 2025.
 > Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 > Se seleccionaron los nombres más frecuentes y se unieron a otras listas. El INE no participa en esta app ni la respalda.
 
 ### Frecuencia de palabras
 
-> Basado en "Google Books n-gram frequency lists", de orgtre
-> (https://github.com/orgtre/google-books-ngram-frequency), con datos de Google Books Ngram Viewer
-> (http://books.google.com/ngrams). Licencia CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
-> La lista se filtró y se dividió en niveles.
+> Español: basado en Google Books Ngram Viewer (http://books.google.com/ngrams), versión 20200217, años 2010 a 2019.
+> Inglés: basado en "Google Books n-gram frequency lists", de orgtre
+> (https://github.com/orgtre/google-books-ngram-frequency), con datos de Google Books Ngram Viewer.
+> Licencia de ambos, CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+> Las listas se filtraron y se dividieron en niveles.
 
 ### Por cortesía
 

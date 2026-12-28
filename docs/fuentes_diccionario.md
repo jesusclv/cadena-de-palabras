@@ -12,7 +12,7 @@ licencias, en [licencias_diccionario.md](licencias_diccionario.md).
 | Palabras en inglés | SCOWL / ESDB, tamaño 70 | Permisiva, tipo MIT | No | Incluir el aviso de copyright |
 | Nombres en español | INE (España) | CC BY 4.0 | No | Citar la fuente y la fecha |
 | Nombres en inglés | SSA (EE. UU.) | CC0 1.0 | No | Ninguna |
-| Frecuencia, ambos idiomas | Google Books Ngram v3, en las listas limpias de `orgtre` | CC BY 3.0 | No | Atribución, licencia e indicar los cambios |
+| Frecuencia | Google Books Ngram v3: en español, los datos originales; en inglés, la lista limpia de `orgtre` | CC BY 3.0 | No | Atribución, licencia e indicar los cambios |
 
 Con esta combinación, la app puede llevar anuncios y ser de código cerrado, y no hay que publicar el diccionario.
 Basta con mostrar las licencias en la app (`LicenseRegistry` de Flutter) y registrarlas en el repositorio.
@@ -119,7 +119,9 @@ acumuladas en el INE, con datos al 1 de enero de 2025:
 | Lupita | 28 | No |
 | Xóchitl | 27 | No |
 
-La SSA puede sumar personas a estos nombres, pero no se pudo comprobar: su sitio rechaza las descargas automáticas.
+**Con la SSA, los cinco pasan el mínimo.** Solo en la SSA (nacimientos de 1880 a 2025), *Lupita* suma 5,770 personas; *Guadalupe*, 91,997;
+*Itzel*, 21,431; *Xóchitl*, 6,116, y *Ximena*, 39,669. La lista propia sigue haciendo falta: de los nombres nahuas y mayas
+revisados, la mayoría no llega (*Eréndira*, 817), y casi ningún diminutivo (*Lalo*, *Beto*, *Memo*).
 
 **Bajar el mínimo no lo resuelve:**
 
@@ -177,7 +179,7 @@ Están en [licencias_diccionario.md](licencias_diccionario.md). La app los mostr
 - **Leipzig:** su servidor no respondió. La licencia CC BY-NC viene del extracto de su página de condiciones en un buscador.
 - **SSA:** el CC0 consta en data.gov, el catálogo oficial del gobierno. El sitio de la SSA rechaza las descargas automáticas,
   así que hay que bajar el archivo desde un navegador. La cifra de nombres sale de un análisis de terceros.
-- **Tamaño final:** estimo menos de un millón de palabras en total. La memoria y el peso (RNF-02, RNF-03) se miden con el diccionario real.
+- **Memoria y carga en un teléfono (RNF-02, RNF-03):** el archivo pesa 8.7 MB, pero falta medirlo en un teléfono real (H0).
 
 ## 10. Decisiones
 
@@ -194,6 +196,68 @@ Tomadas el 27 de diciembre de 2026:
 | Resultado | `assets/diccionario/`, con el diccionario completo y la lista común. La CI prueba esos archivos |
 | Groserías | El jugador puede usarlas; el bot y las pistas no. Una lista de exclusión las quita de la lista común |
 | Insultos de odio | Una lista de exclusión los quita del diccionario completo |
+| Frecuencia en español | Los datos originales de Google Books Ngram v3 sustituyen a la lista de 10,000 palabras de `orgtre`. Ordenan el diccionario completo y amplían la lista común a 30,000 palabras en español |
+| Palabras candidatas | Las que Ngram usa mucho y faltan en el diccionario van a `tools/diccionario/candidatas.txt`. Ninguna entra sin la revisión del desarrollador |
+| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías, vocabulario sexual ni temas delicados (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
+| Vocabulario sexual no grosero | Igual que las groserías: el jugador puede usarlo; el bot y las pistas no (`exclusiones/sexual.txt` y `sexual_verbos.txt`) |
+| Temas delicados (*violación*, *suicidio*, *nazi*) | Igual que el vocabulario sexual: el jugador puede usarlos; el bot y las pistas no (`exclusiones/sensibles.txt` y `sensibles_verbos.txt`) |
+| Infinitivos con -se | Son la excepción a la regla de pronombres pegados: valen *acurrucar* y *acurrucarse*. Se aplica a los verbos que Wikidata registra con -se y a los verbos ya aceptados cuya forma con -se tiene 1,000 usos o más en Ngram |
+| Participios | El femenino y los plurales se completan solo a partir de participios que ya están en Wikidata |
+| Nombres propios en inglés | Días, meses, idiomas y nacionalidades (`propias/ingles.txt`). Países y ciudades siguen fuera |
+| *Kike* y *Quique* | *Kike* queda excluido por ser un insulto antisemita en inglés; *Quique* se acepta |
 | Licencias | `docs/licencias_diccionario.md` y `LicenseRegistry` en la app |
 
-La lista propia y las dos de exclusión empiezan como borradores, que revisa el desarrollador.
+El desarrollador revisó las listas propias y de exclusión el 28 de diciembre de 2026.
+
+## 11. Resultado de la versión 1
+
+Generada el 28 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
+
+| Aporte | Palabras nuevas |
+| --- | --- |
+| Wikidata | 497,309 |
+| Participios completados: femenino y plurales | 6,431 |
+| Lista propia: palabras y verbos irregulares | 1,543 |
+| Lista propia: verbos regulares, ya conjugados | 18,824 |
+| Infinitivos con -se de verbos ya aceptados | 1,679 |
+| SCOWL | 111,535 |
+| Lista propia: días, meses, idiomas y nacionalidades en inglés | 374 |
+| Nombres del INE y la SSA | 11,415 |
+| Lista propia: nombres | 199 |
+| Quitadas por odio | −65 |
+| **Diccionario** | **649,244** |
+
+Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.8 MB. Incluye el nivel de frecuencia de cada
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,215 palabras y pesa 0.5 MB.
+
+Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
+
+| Medida | Resultado | Límite |
+| --- | --- | --- |
+| Tamaño de los dos archivos | 10.3 MB; 3.0 MB comprimidos | 40 MB en memoria (RNF-03); 8 MB comprimidos (sección 2.4) |
+| Carga de los dos archivos, Dart compilado | 2 ms | 2 s (RNF-02) |
+| Carga del diccionario completo en TypeScript | 2 ms | — |
+| Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
+
+Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 649,244 palabras (RNF-19).
+
+### Cobertura
+
+- **A Wikidata le falta vocabulario corriente.** De 3,159 palabras cotidianas probadas faltaban unas 180, entre el 5 y el 6 %
+  (*nadar*, *lavar*, *payaso*). Ya están en la lista propia.
+- **Candidatas:** con 10,000 apariciones o más en Ngram faltan 1,625 palabras que parecen válidas (*ignorante*, *tirano*, *ventanal*).
+  Por debajo de ese mínimo hay decenas de miles más, con mucho ruido. `dart run bin/candidatas.dart <mínimo>` genera otra tanda.
+- **Letras escasas:** la lista común no tiene palabras con ñ ni con x, y tiene 41 con z y 57 con y. El respaldo de JR-15 y JR-16
+  cubre esos casos: una prueba comprueba que cada letra tiene más de 60 palabras utilizables, el máximo de una partida (JR-14).
+
+- **Verbos ausentes:** Wikidata no tiene algunos verbos, pronominales o no (*suicidar*, *supervisar*, *sonrojar*). De los que suman 1,000 usos
+  o más en Ngram se agregaron 354 regulares y 11 irregulares. Otros 41 dudosos esperan revisión en `candidatas.txt`.
+- **Pronombres separados:** de las 17,513 formas de Wikidata rechazadas por caracteres inválidos, 60 empiezan con *me*, *te*, *se*, *nos* u *os*:
+  56 son de *endrogarse* (*me endrogo*) y 4, de refranes. Por eso *endrogar* va en la lista propia y no hay una regla para las demás.
+
+### Pendiente
+
+1. **Palabras candidatas:** las de `candidatas.txt` se revisan y se agregan en un PR posterior.
+   - **Mexicanismos y regionalismos** del Caribe y Centroamérica: 1,187 en la sección 5 de ese archivo, escritos a mano. Una prueba
+     comprueba una lista mínima de 63 mexicanismos, que ya están en el diccionario.
+2. **Medición en un teléfono real** de la memoria y el tiempo de carga (H0).

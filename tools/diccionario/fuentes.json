@@ -1,0 +1,85 @@
+{
+  "versionDiccionario": 1,
+  "fuentes": [
+    {
+      "id": "wikidata",
+      "ruta": "wikidata/wikidata-20261223-lexemes.json.gz",
+      "url": "https://dumps.wikimedia.org/wikidatawiki/entities/20261223/wikidata-20261223-lexemes.json.gz",
+      "version": "20261223",
+      "descargado": "2026-12-27",
+      "licencia": "CC0 1.0",
+      "sha256": "4742dc0c6a68e21a0ab06bc1950d14481ef51d94bc8ae304e13fd498aa607e91"
+    },
+    {
+      "id": "scowl",
+      "ruta": "scowl/scowl-2020.12.07.tar.gz",
+      "url": "https://downloads.sourceforge.net/project/wordlist/SCOWL/2020.12.07/scowl-2020.12.07.tar.gz",
+      "version": "2020.12.07",
+      "descargado": "2026-12-27",
+      "licencia": "Permisiva, tipo MIT (archivo Copyright)",
+      "sha256": "5587667caa20c4891390c2d42dbb4d5c4c3f41bee77af1457ece3ba23fb859cc"
+    },
+    {
+      "id": "ine",
+      "ruta": "ine/nombres_por_edad_media.xlsx",
+      "url": "https://www.ine.es/daco/daco42/nombyapel/nombres_por_edad_media.xlsx",
+      "version": "Datos al 1 de enero de 2025",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 4.0",
+      "sha256": "1edb4e05f9ba539efb19205c94d5c1c0d97124f4e99fa5a30163d7b67bab7305"
+    },
+    {
+      "id": "ssa",
+      "ruta": "ssa/names",
+      "url": "https://www.ssa.gov/oact/babynames/names.zip",
+      "version": "Nacimientos de 1880 a 2025",
+      "descargado": "2026-12-27",
+      "licencia": "CC0 1.0",
+      "sha256": "5d542baa4764e2d9d7b9ce69aa5ad1baca8f804d35bdc483a95223a602456e94"
+    },
+    {
+      "id": "frecuencia_espanol",
+      "ruta": "ngram/resumen_espanol.tsv",
+      "version": "Resumen de ngram_0 a ngram_2, años 2010 a 2019, hecho con bin/ngram.dart",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "de4384ef96b32c99e57eed06184d6c72b3348404f7535952e1c95e02bf4ed9b0"
+    },
+    {
+      "id": "frecuencia_ingles",
+      "ruta": "orgtre/1grams_english.csv",
+      "url": "https://raw.githubusercontent.com/orgtre/google-books-ngram-frequency/e20471c15a758be3362b16d07870b34df4f7ccc3/ngrams/1grams_english.csv",
+      "version": "e20471c15a758be3362b16d07870b34df4f7ccc3",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "f7f63aa08f0bb2f7f654cddff3a7ced4968b27887b2c0e7cd4b4d108221e197d"
+    },
+    {
+      "id": "ngram_0",
+      "ruta": "ngram/1-00000-of-00003.gz",
+      "url": "https://storage.googleapis.com/books/ngrams/books/20200217/spa/1-00000-of-00003.gz",
+      "version": "20200217",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "c28dfa7f433317baf75429a57b1dab1d6ec016ad325feef0f30ab4f79d63f386"
+    },
+    {
+      "id": "ngram_1",
+      "ruta": "ngram/1-00001-of-00003.gz",
+      "url": "https://storage.googleapis.com/books/ngrams/books/20200217/spa/1-00001-of-00003.gz",
+      "version": "20200217",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "b6396078773aa299ea010d6cfdef437a97055532df7d65c0a90914141e7ef0f6"
+    },
+    {
+      "id": "ngram_2",
+      "ruta": "ngram/1-00002-of-00003.gz",
+      "url": "https://storage.googleapis.com/books/ngrams/books/20200217/spa/1-00002-of-00003.gz",
+      "version": "20200217",
+      "descargado": "2026-12-27",
+      "licencia": "CC BY 3.0",
+      "sha256": "720b00fde16df0854dd8ccf1a37dcc021d37a568a9c71f063cd995124d001e3e"
+    }
+  ]
+}

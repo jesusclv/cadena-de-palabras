@@ -1,0 +1,176 @@
+# Groserías que no usan el bot ni las pistas (RF-38, sección 3.3, JR-16).
+#
+# Solo se quitan de la lista común: los jugadores sí pueden usarlas. Por eso
+# incluye palabras con otro significado (concha, dick), que nadie extrañará en
+# el bot. Cada forma va escrita: no se excluye por raíz.
+# Los insultos de exclusiones/odio.txt ya quedan fuera y no se repiten aquí.
+
+# Español
+cabrón cabrona cabrones cabronas cabronada cabronadas
+cagada cagadas cagado cagar cagón cagona
+carajo carajos
+chichi chichis
+chinga chingada chingadas chingadera chingaderas chingado chingados chingar
+chingón chingona chingones chingonas
+cojón cojones cojonudo
+coño coños
+culero culera culeros culeras
+culo culos
+encabronado encabronar
+follar follada follando
+gilipollas
+güey güeyes
+hijoputa
+huevón huevona huevones huevonas
+jodan joda jode joder jodida jodidas jodido jodidos jodiendo
+mamada mamadas mamón mamona mamones mamonas
+mear meada meado
+mierda mierdas
+nalga nalgas
+ojete ojetes
+panocha panochas
+pedo pedos
+pendeja pendejada pendejadas pendejas pendejo pendejos
+pene penes
+pinche pinches
+pito pitos
+polla pollas
+puta putas putada putadas putero puto putos
+ramera rameras
+teta tetas
+verga vergas
+zorra zorras
+bastarda bastardas bastardo bastardos
+estúpida estúpidas estúpido estúpidos
+idiota idiotas
+imbécil imbéciles
+perra perras
+
+# Inglés
+arse arses arsehole arseholes
+ass asses asshole assholes
+bastard bastards
+bitch bitches bitchy
+bollocks
+boob boobs
+bullshit
+clit
+cock cocks cocksucker cocksuckers
+crap crappy
+cum
+cunt cunts
+damn damned damnit
+dick dicks dickhead dickheads
+dildo dildos
+dumbass
+fart farts farted
+fuck fucked fucker fuckers fucking fucks
+goddam goddamn goddamned
+horny
+jerk jerks
+motherfucker motherfuckers motherfucking
+penis penises
+piss pissed pissing
+porn porno
+prick pricks
+pussy pussies
+screw screwed screwing
+shit shits shitty shitting
+slut sluts slutty
+suck sucked sucker suckers sucking sucks
+tit tits titties
+turd turds
+twat twats
+vagina vaginas
+wank wanker wankers
+whore whores
+idiot idiots
+stupid
+
+# Agregadas en la revisión del 28 de diciembre de 2026
+concha conchas
+bicho bichos
+pinga pingas
+puñetero puñetera puñeteros puñeteras puñetería puñeterías
+malparido malparida malparidos malparidas
+madrazo madrazos
+chingadazo chingadazos chingonería chingonerías
+capullo capullos
+hostia hostias
+soplapollas
+chocho chochos
+jackass jackasses
+douche douches douched douching
+boner boners
+blowjob blowjobs
+hoe hoes hoed hoeing
+# Formas de coger con j. Las demás salen de groserias_verbos.txt.
+cojo coja cojas cojan cojamos cojáis
+
+# Insultos con otro significado (decidido el 28 de diciembre de 2026). Vienen de
+# odio.txt: los jugadores pueden usarlas; el bot y las pistas, no.
+puñal puñales                                   # arma
+mayate mayates                                  # insecto
+mariquita mariquitas                            # insecto, diminutivo de María
+gabacho gabacha gabachos gabachas               # gentilicio informal
+subnormal subnormales subnormalidad subnormalidades # término técnico
+queer queers queered queerer queerest queering queerly queerness # reivindicado
+dyke dykes dyked                                # dique
+fagot fagots fagoting faggoting                 # instrumento; haz de leña; bordado
+kafir kafirs                                    # término religioso árabe
+homo homos                                      # género biológico
+coon coons                                      # mapache
+chink chinks                                    # grieta
+nip nips nipped nipping                         # pellizco
+retard retards                                  # retrasar
+spastic spastics                                # término médico
+coolie coolies                                  # término histórico
+kraut krauts                                    # col agria
+honky honkies                                   # insulto a personas blancas
+
+# Agregadas al ampliar la lista común con Google Books Ngram
+cabronazo cabronazos
+coñazo coñazos
+gilipollez gilipolleces
+jodidamente
+meados
+puteros
+vergazo vergazos
+
+# Agregadas al diccionario y excluidas del bot el 28 de diciembre de 2026
+naco naca nacos nacas                           # insulto clasista
+prieto prieta prietos prietas                   # color oscuro, apretado
+tortillera tortilleras                          # quien hace tortillas
+conchudo conchuda conchudos conchudas
+chucha chuchas
+puñeta puñetas
+gonorrea gonorreas
+desmadre desmadres
+desmadroso desmadrosa desmadrosos desmadrosas
+valemadrista valemadristas
+chingazo chingazos
+putazo putazos
+putiza putizas
+güevón güevona güevones güevonas
+tetón tetona tetones tetonas
+tetudo tetuda tetudos tetudas
+culón culona culones culonas
+pedorro pedorra pedorros pedorras
+meón meona meones meonas
+pajero pajera pajeros pajeras
+
+# Ya estaban en el diccionario; excluidas del bot el 28 de diciembre de 2026
+valemadrismo valemadrismos
+pedorrero pedorrera pedorreros pedorreras
+pedorriento pedorrienta pedorrientos pedorrientas
+# Emputecer es irregular: cada forma va escrita, sin acentos.
+emputece emputeced emputeceis emputecemos emputecen emputecer emputecera
+emputeceran emputeceras emputecere emputecereis emputeceremos emputeceria
+emputeceriais emputeceriamos emputecerian emputecerias emputeces emputeci
+emputecia emputeciais emputeciamos emputecian emputecias emputecida emputecidas
+emputecido emputecidos emputeciendo emputeciera emputecierais emputecieramos
+emputecieran emputecieras emputeciere emputeciereis emputecieremos emputecieren
+emputecieres emputecieron emputeciese emputecieseis emputeciesemos emputeciesen
+emputecieses emputecimiento emputecimientos emputecimos emputecio emputeciste
+emputecisteis emputezca emputezcais emputezcamos emputezcan emputezcas
+emputezco
