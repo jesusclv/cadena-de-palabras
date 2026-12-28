@@ -41,10 +41,8 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       diccionario: widget.diccionario,
       primerTurno: widget.primerTurno,
     )..addListener(_cerrarConfirmacion);
-    _cicloDeVida = AppLifecycleListener(
-      onHide: _controlador.alSalir,
-      onShow: _controlador.alVolver,
-    );
+    // En segundo plano o con la pantalla apagada (RF-14).
+    _cicloDeVida = AppLifecycleListener(onHide: _controlador.pausar);
   }
 
   @override
@@ -64,7 +62,11 @@ class _PantallaPartidaState extends State<PantallaPartida> {
         final textos = Textos.of(context);
         return AlertDialog(
           title: Text(textos.rendirsePregunta),
-          content: Text(textos.rendirseDetalle),
+          content: Text(
+            _controlador.enPausa
+                ? textos.rendirseDetallePausa
+                : textos.rendirseDetalle,
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
@@ -82,9 +84,10 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     if (mounted && (seRinde ?? false)) _controlador.rendirse();
   }
 
-  /// Si la partida termina con la pregunta abierta, ya no tiene sentido.
+  /// Si la partida termina o se pausa con la pregunta abierta, ya no tiene
+  /// sentido. En pausa se puede volver a preguntar.
   void _cerrarConfirmacion() {
-    if (_confirmando && _controlador.terminada) {
+    if (_confirmando && (_controlador.terminada || _controlador.enPausa)) {
       _confirmando = false;
       Navigator.of(context).pop(false);
     }
@@ -96,6 +99,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     builder: (context, _) {
       final textos = Textos.of(context);
       final terminada = _controlador.terminada;
+      final enPausa = _controlador.enPausa;
       return PopScope<bool>(
         canPop: terminada,
         onPopInvokedWithResult: (salio, _) {
@@ -107,6 +111,8 @@ class _PantallaPartidaState extends State<PantallaPartida> {
             title: Text(
               terminada
                   ? textos.partidaTerminada
+                  : enPausa
+                  ? textos.partidaEnPausa
                   : _controlador.activo == persona
                   ? textos.tuTurno
                   : textos.turnoDelBot,
@@ -134,15 +140,17 @@ class _PantallaPartidaState extends State<PantallaPartida> {
                 ),
                 const SizedBox(height: 16),
                 ...switch (_controlador.partida.estado) {
+                  _ when enPausa => _pausa(textos),
                   EstadoPartida.eligiendoLetra => _eleccion(context, textos),
                   EstadoPartida.jugando => _turno(context, textos),
                   EstadoPartida.terminada => _resultado(context, textos),
                 },
-                // Mientras actúa el bot el campo no se ve, pero mantiene
-                // abierto el teclado para el turno siguiente.
+                // Mientras actúa el bot, o en pausa, el campo no se ve, pero mantiene
+                // abierto el teclado para el turno siguiente, o lo escrito.
                 if (!terminada && !_controlador.eligeLaPersona) _campo(),
-                if (_controlador.partida.estado !=
-                    EstadoPartida.eligiendoLetra) ...[
+                if (!enPausa &&
+                    _controlador.partida.estado !=
+                        EstadoPartida.eligiendoLetra) ...[
                   const SizedBox(height: 24),
                   ..._palabras(context, textos),
                 ],
@@ -153,6 +161,20 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       );
     },
   );
+
+  /// La letra y las palabras no se ven, para que la pausa no dé tiempo de
+  /// pensar la jugada.
+  List<Widget> _pausa(Textos textos) => [
+    Semantics(
+      liveRegion: true,
+      child: Text(textos.pausaDetalle, textAlign: .center),
+    ),
+    const SizedBox(height: 24),
+    FilledButton(
+      onPressed: _controlador.continuar,
+      child: Text(textos.continuar),
+    ),
+  ];
 
   List<Widget> _eleccion(BuildContext context, Textos textos) {
     final partida = _controlador.partida;
@@ -236,7 +258,8 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     final partida = _controlador.partida;
     return CampoPalabra(
       key: const ValueKey(CampoPalabra),
-      listo: _controlador.respondeLaPersona,
+      listo: _controlador.respondeLaPersona && !_controlador.enPausa,
+      enPausa: _controlador.enPausa,
       turno: partida.seq,
       letra: partida.letraObjetivo,
       rechazo: _controlador.rechazo,

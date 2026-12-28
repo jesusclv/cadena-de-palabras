@@ -6,7 +6,7 @@ Un solo desarrollador. Primero Android; iOS después (I5).
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.9) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.10) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -122,10 +122,11 @@ Hecho:
   los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms. Falta medirlo en un teléfono (H0).
 - Licencias (RNF-12) en `lib/licencias/licencias.dart`, con `LicenseRegistry`; se abren desde la pantalla de inicio.
 - Partida contra el bot (RF-14, RF-15, RF-16, RF-10, JR-16) en `lib/partida/`: `ControladorPartida` une el motor y el bot con el
-  reloj; `RelojPartida` suma lo que el teléfono haya dormido, así que apagar la pantalla no pausa la partida. El teclado se queda
-  abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
+  reloj. Al pasar a segundo plano o apagar la pantalla se detiene `RelojPartida`, y la partida sigue con «Continuar»; en línea no
+  habrá pausa (JR-12). El teclado se queda abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
+- El último nivel elegido se guarda con `shared_preferences` (`NivelGuardado`, en `lib/partida/nivel.dart`).
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 161 de 161 (cobertura: 100 %), herramienta 72 de 72, `npm test` 24 de 24 y app 57 de 57.
+  motor 161 de 161 (cobertura: 100 %), herramienta 73 de 73, `npm test` 24 de 24 y app 65 de 65.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

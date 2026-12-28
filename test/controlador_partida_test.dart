@@ -138,37 +138,131 @@ void main() {
     }
   });
 
-  test('volver después de un rato da lo mismo que haberse quedado (JR-12)', () {
-    fakeAsync((_) {
-      for (var semilla = 0; semilla < 20; semilla++) {
-        ControladorPartida crear(_RelojManual reloj) => ControladorPartida(
-          bot: botDePrueba(semilla: semilla, fallo: 0.3),
-          diccionario: diccionarioDePartida(),
-          primerTurno: Jugador.values[semilla % 2],
-          reloj: reloj,
-        );
-        final relojAbierta = _RelojManual();
-        final abierta = crear(relojAbierta);
-        for (var i = 0; i < 600; i++) {
-          relojAbierta.ahoraMs += 100;
-          abierta.alVolver();
-        }
-        final relojDormida = _RelojManual();
-        final dormida = crear(relojDormida);
-        relojDormida.ahoraMs += 60000;
-        dormida.alVolver();
+  test('un temporizador atrasado da lo mismo que uno puntual', () {
+    Partida trasUnMinuto(int semilla, void Function(FakeAsync) esperar) =>
+        fakeAsync((tiempo) {
+          final c = ControladorPartida(
+            bot: botDePrueba(semilla: semilla, fallo: 0.3),
+            diccionario: diccionarioDePartida(),
+            primerTurno: Jugador.values[semilla % 2],
+          );
+          esperar(tiempo);
+          c.dispose();
+          return c.partida;
+        }, initialTime: DateTime(2026, 12, 28, 12));
 
-        expect(dormida.partida.seq, greaterThan(3));
-        expect(dormida.partida.seq, abierta.partida.seq);
-        expect(dormida.partida.vidas, abierta.partida.vidas);
-        expect(dormida.partida.deadlineMs, abierta.partida.deadlineMs);
-        expect(
-          dormida.partida.palabras.map((j) => j.palabra),
-          abierta.partida.palabras.map((j) => j.palabra),
+    for (var semilla = 0; semilla < 20; semilla++) {
+      final puntual = trasUnMinuto(
+        semilla,
+        (tiempo) => tiempo.elapse(const Duration(minutes: 1)),
+      );
+      final atrasada = trasUnMinuto(
+        semilla,
+        (tiempo) => tiempo
+          ..elapseBlocking(const Duration(minutes: 1))
+          ..elapse(Duration.zero),
+      );
+      expect(atrasada.seq, greaterThan(3));
+      expect(atrasada.seq, puntual.seq);
+      expect(atrasada.vidas, puntual.vidas);
+      expect(atrasada.deadlineMs, puntual.deadlineMs);
+      expect(
+        atrasada.palabras.map((j) => j.palabra),
+        puntual.palabras.map((j) => j.palabra),
+      );
+    }
+  });
+
+  group('pausa (RF-14)', () {
+    const unaHora = Duration(hours: 1);
+
+    test('el turno sigue con el tiempo que le quedaba', () {
+      conPartida(primerTurno: persona, (tiempo, c) {
+        esperar(tiempo, () => c.respondeLaPersona);
+        tiempo.elapse(const Duration(seconds: 5));
+        final segundos = c.segundos;
+        final letra = c.partida.letraObjetivo!;
+
+        c.pausar();
+        expect(c.enPausa, isTrue);
+        expect(tiempo.pendingTimers, isEmpty);
+        tiempo.elapse(unaHora);
+        expect(c.segundos, segundos);
+        expect(c.partida.vidas[persona], 3);
+        // En pausa no se juega.
+        expect(c.jugar('${letra}maa'), isFalse);
+
+        c.continuar();
+        expect(c.enPausa, isFalse);
+        expect(c.segundos, segundos);
+        tiempo.elapse(const Duration(seconds: 1));
+        expect(c.segundos, segundos - 1);
+        expect(c.jugar('${letra}maa'), isTrue);
+      });
+    });
+
+    test('también se detienen el bot y la elección de letra', () {
+      conPartida((tiempo, c) {
+        c.pausar();
+        tiempo.elapse(unaHora);
+        c.elegirLetra('c');
+        expect(c.eligeLaPersona, isTrue);
+        expect(c.segundos, 8);
+        c.continuar();
+
+        c.elegirLetra('c');
+        tiempo.elapse(const Duration(seconds: 1));
+        c.pausar();
+        tiempo.elapse(unaHora);
+        expect(c.partida.palabras, isEmpty);
+        expect(c.segundos, 19);
+        c.continuar();
+        esperar(tiempo, () => c.respondeLaPersona);
+        expect(c.partida.palabras, hasLength(1));
+      });
+    });
+
+    test('pausar muchas veces no cambia la partida', () {
+      Partida jugar({required bool conPausas}) => fakeAsync((tiempo) {
+        final c = ControladorPartida(
+          bot: botDePrueba(fallo: 0.3),
+          diccionario: diccionarioDePartida(),
+          primerTurno: persona,
         );
-        abierta.dispose();
-        dormida.dispose();
-      }
+        for (var i = 0; i < 600; i++) {
+          tiempo.elapse(const Duration(milliseconds: 100));
+          if (conPausas && i % 7 == 0) {
+            c
+              ..pausar()
+              ..pausar(); // La segunda no hace nada.
+            tiempo.elapse(const Duration(milliseconds: 12345));
+            c
+              ..continuar()
+              ..continuar();
+          }
+        }
+        c.dispose();
+        return c.partida;
+      }, initialTime: DateTime(2026, 12, 28, 12));
+
+      final seguida = jugar(conPausas: false);
+      final pausada = jugar(conPausas: true);
+      expect(pausada.seq, greaterThan(3));
+      expect(pausada.seq, seguida.seq);
+      expect(pausada.vidas, seguida.vidas);
+      expect(pausada.deadlineMs, seguida.deadlineMs);
+    });
+
+    test('en pausa se puede rendir, y al terminar ya no hay pausa', () {
+      conPartida((tiempo, c) {
+        c.pausar();
+        c.rendirse();
+        expect(c.terminada, isTrue);
+        expect(c.enPausa, isFalse);
+        c.pausar();
+        expect(c.enPausa, isFalse);
+        expect(tiempo.pendingTimers, isEmpty);
+      });
     });
   });
 
@@ -208,28 +302,6 @@ void main() {
         expect(reloj.ahoraMs - inicio, 5000);
       });
     });
-
-    test('apagar la pantalla no pausa el turno (JR-12)', () {
-      var hora = DateTime(2026, 12, 28, 12);
-      withClock(Clock(() => hora), () {
-        final cronometro = _Cronometro();
-        final reloj = RelojPartida(cronometro: cronometro);
-        final inicio = reloj.ahoraMs;
-        reloj.alSalir();
-        // Pasan 60 s, pero el cronómetro solo cuenta 4: el teléfono durmió 56.
-        hora = hora.add(const Duration(seconds: 60));
-        cronometro.elapsedMilliseconds = 4000;
-        reloj.alVolver();
-        expect(reloj.ahoraMs - inicio, 60000);
-
-        // Atrasar la hora mientras tanto no devuelve tiempo.
-        reloj.alSalir();
-        hora = hora.subtract(const Duration(hours: 1));
-        cronometro.elapsedMilliseconds = 5000;
-        reloj.alVolver();
-        expect(reloj.ahoraMs - inicio, 61000);
-      });
-    });
   });
 
   test('responde en menos de 100 ms con el diccionario real (RF-16)', () {
@@ -260,15 +332,6 @@ void main() {
       c.dispose();
     });
   });
-}
-
-/// Un reloj que avanza a mano.
-class _RelojManual extends Fake implements RelojPartida {
-  @override
-  int ahoraMs = 1800000000000;
-
-  @override
-  void alVolver() {}
 }
 
 /// Un cronómetro que avanza a mano.

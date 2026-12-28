@@ -12,6 +12,10 @@ class CampoPalabra extends StatefulWidget {
   /// segundo del turno.
   final bool listo;
 
+  /// Si la partida está en pausa (RF-14). El teclado se cierra y lo escrito se
+  /// conserva; al continuar se abre otra vez.
+  final bool enPausa;
+
   /// Cambia con cada turno, y entonces el campo se vacía.
   final int turno;
 
@@ -25,6 +29,7 @@ class CampoPalabra extends StatefulWidget {
   const CampoPalabra({
     super.key,
     required this.listo,
+    required this.enPausa,
     required this.turno,
     required this.letra,
     required this.rechazo,
@@ -43,6 +48,9 @@ class _CampoPalabraState extends State<CampoPalabra> {
   void didUpdateWidget(CampoPalabra anterior) {
     super.didUpdateWidget(anterior);
     if (widget.turno != anterior.turno) _texto.clear();
+    if (widget.enPausa != anterior.enPausa) {
+      widget.enPausa ? _foco.unfocus() : _foco.requestFocus();
+    }
   }
 
   @override
