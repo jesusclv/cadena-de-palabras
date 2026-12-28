@@ -165,8 +165,8 @@ anorexic anorexics bulimic bulimics
 
 # Drogas y sobredosis (decidido el 27 de diciembre de 2026)
 # Fuera a propósito: droguería y drugstore (tiendas), estupefacto (asombrado),
-# éxtasis y ecstasy (emoción), adicto y adicción (también a otras cosas),
-# opioides y morfina (también se recetan). Varias están en "Por decidir".
+# éxtasis y ecstasy (emoción), adicto y adicción (también a otras cosas) y
+# narcolepsia (enfermedad del sueño).
 droga drogas drogata drogatas drogota drogotas
 drogadicto drogadicta drogadictos drogadictas drogadicción drogadicciones
 drogodependencia drogodependencias drogodependiente drogodependientes
@@ -189,18 +189,28 @@ amphetamine amphetamines
 fentanilo fentanilos fentanyl
 yonqui yonquis junkie junkies
 toxicómano toxicómana toxicómanos toxicómanas toxicomanía toxicomanías
+marihuana marihuanas marihuanero marihuanera marihuaneros marihuaneras
+mariguana mariguanas mariguanero mariguanera mariguaneros mariguaneras
+mariguanza mariguanzas marijuana
+opio opios opiáceo opiácea opiáceos opiáceas opium opiumism
+morfina morfinas morfinismo morfinismos morfinomanía morfinomanías
+morfinómano morfinómana morfinómanos morfinómanas morphine morphinism morphia
+narco narcos narcotráfico narcotráficos narcotraficante narcotraficantes
+narcopolítica narcopolíticas narcosubmarino narcosubmarinos
+narcoterrorismo narcoterrorista narcoterroristas narcotrafficking
 
-# Por decidir: también son temas serios, pero de uso común, así que por ahora el
-# bot SÍ puede usarlas. Quita el "#" inicial de las que quieras excluir.
-# eutanasia eutanasias eutanásico eutanásica euthanasia euthanize euthanized
-# opio opios opiáceo opiáceos opioide opioides opium opiate opiates
-# morfina morfinas morphine metadona methadone oxicodona
-# marihuana marihuanas mariguana mariguanas marijuana cannabis hachís hashish
+# Eutanasia (decidido el 27 de diciembre de 2026)
+eutanasia eutanasias eutanásico eutanásica eutanásicos eutanásicas
+euthanasia euthanasias euthanize euthanized euthanizes euthanizing
+
+# Sin decidir: el bot SÍ puede usarlas. Quita el "#" inicial de las que quieras
+# excluir.
+# cannabis hachís hashish opioide opioides opiato opiatos opiate opiates
+# metadona methadone oxicodona narcótico narcóticos narcotic narcotics
 # éxtasis ecstasy ecstasies alucinógeno alucinógenos estupefaciente estupefacientes
-# adicto adicta adictos adictas adicción addict addicts addiction addictions
-# narco narcos narcotráfico narcotraficante narcotraficantes narcótico narcóticos
 # segregación segregar segregation supremacía supremacías supremacy
 # franquismo franquista franquistas falangismo falangista falangistas
 
 # Decidido el 27 de diciembre de 2026: el bot SÍ puede usar muerte, morir,
-# matar, cadáver, violencia, violento, guerra, kill y violence, con sus formas.
+# matar, cadáver, violencia, violento, guerra, kill, violence, adicto y adicción,
+# con sus formas.
