@@ -226,7 +226,7 @@ Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | **Diccionario** | **630,448** |
 
 Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.5 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,218 palabras y pesa 0.5 MB.
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,212 palabras y pesa 0.5 MB.
 
 Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 
@@ -250,5 +250,6 @@ Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript 
 
 ### Pendiente
 
-1. **Revisión de los borradores:** `exclusiones/`, `propias/` y `candidatas.txt`, en `tools/diccionario/`.
+1. **Revisión de los borradores:** `exclusiones/` y `propias/`, en `tools/diccionario/`. Las palabras de `candidatas.txt` se revisan y
+   se agregan en un PR posterior.
 2. **Medición en un teléfono real** de la memoria y el tiempo de carga (H0).
