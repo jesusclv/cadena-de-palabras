@@ -51,6 +51,8 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 
 - **Normalización (JR-03):** existe una sola función, `normalizar()` en
   `packages/motor/lib/src/normalizacion.dart`. La app y la herramienta de diccionarios la usan. No escribas otra.
+- **Longitud mínima (JR-04 a):** el valor vive solo en `longitudMinima` (`packages/motor/lib/src/diccionario.dart`). La usan la
+  validación y la herramienta de RF-38, que filtra el diccionario con ella. Si cambia la decisión de la sección 3.3, hay que regenerar el diccionario.
 - **JR-18:** `packages/motor/lib/src/jr18.dart` y `functions/src/shared/jr18.ts` deben dar resultados
   idénticos. Si cambias uno, cambias el otro y regeneras `test_vectors/jr18.json`. Nunca edites ese JSON a mano.
 - **Enteros de 32 bits en Dart:** reduce con `& 0xFFFFFFFF` y multiplica con `imul32`. Nunca uses `Random` de `dart:math` para nada que deba coincidir con el servidor.
