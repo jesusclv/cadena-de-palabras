@@ -101,7 +101,7 @@ void main() {
       final elegidas = jugadas(NivelBot.dificil, partida, veces: 50).keys;
       int quedan(String p) {
         final despues = aceptada(
-            partida.jugar(p, ahoraMs: partida.inicioTurnoMs! + 2000));
+            partida.jugar(p, ahoraMs: partida.ultimaEscrituraMs + 2000));
         return palabrasSinUsar(despues.letraObjetivo!, diccionario, {p});
       }
 
@@ -255,11 +255,6 @@ void main() {
       final conOcho = esperas(
           const ConfiguracionPartida(tiempoInicial: Duration(seconds: 8)));
       expect(conOcho, everyElement(inInclusiveRange(2000, 4800)));
-    });
-
-    test('la transición no cuenta como tiempo del turno', () {
-      expect(esperas(ConfiguracionPartida.dosPersonas),
-          everyElement(inInclusiveRange(2000, 12000)));
     });
 
     test('en un turno muy corto el 60 % manda sobre los 2 s', () {

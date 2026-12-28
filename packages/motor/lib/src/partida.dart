@@ -90,10 +90,6 @@ final class ConfiguracionPartida {
   /// Margen de JR-10 para absorber la latencia. En una partida local es cero.
   final Duration margen;
 
-  /// Pausa antes de cada turno, para pasar el teléfono (RF-12): después de
-  /// cada palabra aceptada y de cada elección de letra.
-  final Duration transicion;
-
   final int vidasIniciales;
   final int limiteDePalabras;
 
@@ -106,7 +102,6 @@ final class ConfiguracionPartida {
     this.palabrasPorBaja = 5,
     this.tiempoParaElegir = const Duration(seconds: 8),
     this.margen = Duration.zero,
-    this.transicion = Duration.zero,
     this.vidasIniciales = 3,
     this.limiteDePalabras = 60,
     this.umbralViable = umbralViablePredeterminado,
@@ -115,11 +110,8 @@ final class ConfiguracionPartida {
         assert(limiteDePalabras > 0),
         assert(umbralViable > 0);
 
-  /// Dos personas en un mismo teléfono (RF-12).
-  static const dosPersonas =
-      ConfiguracionPartida(transicion: Duration(seconds: 3));
-
-  /// Una persona contra el bot (RF-14): no hay teléfono que pasar.
+  /// Una persona contra el bot (RF-14), sin servidor y por eso sin margen
+  /// (JR-10).
   static const contraBot = ConfiguracionPartida();
 
   /// Tiempo del turno cuando ya hay [aceptadas] palabras entre los dos (JR-09).
@@ -182,10 +174,8 @@ final class Partida {
   /// `null` si no hay un turno en curso.
   final String? letraObjetivo;
 
-  /// Cuándo arranca el reloj del turno: después de la transición (RF-12).
-  final int? inicioTurnoMs;
-
-  /// Cuándo llega a cero el reloj del turno (JR-10).
+  /// Cuándo llega a cero el reloj del turno, que arranca en
+  /// [ultimaEscrituraMs] (JR-10).
   final int? deadlineMs;
 
   /// Letras entre las que escoge [eligeLetra]. Está vacía fuera de
@@ -216,7 +206,6 @@ final class Partida {
     required Map<Jugador, int> puntos,
     required List<Jugada> palabras,
     this.letraObjetivo,
-    this.inicioTurnoMs,
     this.deadlineMs,
     List<String> opciones = const [],
     this.pickDeadlineMs,
@@ -236,7 +225,7 @@ final class Partida {
     required Diccionario diccionario,
     required Jugador primerTurno,
     required int ahoraMs,
-    ConfiguracionPartida configuracion = ConfiguracionPartida.dosPersonas,
+    ConfiguracionPartida configuracion = ConfiguracionPartida.contraBot,
   }) =>
       Partida._(
         diccionario: diccionario,
@@ -268,13 +257,8 @@ final class Partida {
   }
 
   /// Registra lo que escribió [turnoDe] (JR-04 a JR-08, JR-13).
-  ///
-  /// Lanza [StateError] durante la transición: el turno aún no empieza (RF-12).
   ResultadoAccion jugar(String entrada, {required int ahoraMs}) {
     _exigir(EstadoPartida.jugando, ahoraMs);
-    if (ahoraMs < inicioTurnoMs!) {
-      throw StateError('El turno empieza en $inicioTurnoMs (RF-12).');
-    }
     if (_vencido(ahoraMs)) return const AccionFueraDeTiempo();
 
     final usadas = {for (final jugada in palabras) jugada.palabra};
@@ -435,9 +419,6 @@ final class Partida {
     Desenlace? desenlace,
   }) {
     final jugadas = palabras ?? this.palabras;
-    final inicioTurnoMs = estado == EstadoPartida.jugando
-        ? ahoraMs + configuracion.transicion.inMilliseconds
-        : null;
     return Partida._(
       diccionario: _diccionario,
       configuracion: configuracion,
@@ -447,11 +428,9 @@ final class Partida {
       semilla: semilla ?? this.semilla,
       turnoDe: turnoDe ?? this.turnoDe,
       letraObjetivo: letraObjetivo,
-      inicioTurnoMs: inicioTurnoMs,
-      deadlineMs: inicioTurnoMs == null
-          ? null
-          : inicioTurnoMs +
-              configuracion.tiempoDeTurno(jugadas.length).inMilliseconds,
+      deadlineMs: estado == EstadoPartida.jugando
+          ? ahoraMs + configuracion.tiempoDeTurno(jugadas.length).inMilliseconds
+          : null,
       opciones: opciones,
       pickDeadlineMs: estado == EstadoPartida.eligiendoLetra
           ? ahoraMs + configuracion.tiempoParaElegir.inMilliseconds
