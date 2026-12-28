@@ -7,7 +7,7 @@ El nombre es definitivo. Identificador en Android e iOS: `com.jesuscalva.cadenad
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.12) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.13) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -25,7 +25,7 @@ Todo vive en este repositorio. La raíz es la app Flutter.
 - `functions/`: Cloud Functions en TypeScript. `src/shared/` contiene lógica que debe coincidir con el motor.
 - `test_vectors/`: casos de prueba compartidos entre Dart y TypeScript (RNF-19, RNF-20).
 - `tools/`: herramientas de desarrollo (generador de vectores).
-- `tools/diccionario/`: preparación del diccionario (RF-38): la herramienta, la lista propia de palabras y nombres, las listas
+- `tools/diccionario/`: preparación del diccionario (RF-38): la herramienta, las listas propias de palabras y nombres, las listas
   de exclusión y `fuentes.json`, con la versión y la suma de verificación de cada descarga.
 - `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el resultado final.
 - `assets/diccionario/`: resultado de la herramienta: el diccionario completo compacto y la lista común del bot y las pistas.
@@ -62,8 +62,8 @@ flutter pub get && flutter analyze && flutter test
 # Resumir de nuevo Google Books Ngram (solo si cambia esa descarga) y listar palabras candidatas para revisión
 (cd tools/diccionario && dart run bin/ngram.dart && dart run bin/candidatas.dart)
 
-# Simular partidas contra el bot (solo si cambian sus tasas de fallo o la lista común)
-(cd tools/diccionario && dart run bin/simular_bot.dart)
+# Simular partidas contra el bot, y el truco de dejarle siempre la misma letra (solo si cambian sus tasas de fallo o la lista común)
+(cd tools/diccionario && dart run bin/simular_bot.dart && dart run bin/simular_bot.dart truco 400)
 
 # Regenerar vectores de JR-18 (solo si cambia el algoritmo, en Dart y TS a la vez)
 (cd functions && npm run build) && node tools/generar_vectores_jr18.mjs
@@ -75,8 +75,11 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 
 - **Normalización (JR-03):** existe una sola función, `normalizar()` en
   `packages/motor/lib/src/normalizacion.dart`. La app y la herramienta de diccionarios la usan. No escribas otra.
-- **Longitud mínima (JR-04 a):** el valor vive solo en `longitudMinima` (`packages/motor/lib/src/diccionario.dart`). La usan la
-  validación y la herramienta de RF-38, que filtra el diccionario con ella. Si cambia la decisión de la sección 3.3, hay que regenerar el diccionario.
+- **Longitud mínima (JR-04 a):** el valor vive solo en `longitudMinima` (`packages/motor/lib/src/diccionario.dart`), y es 1. La usan la
+  validación y la herramienta de RF-38. Una palabra de 1 o 2 letras solo entra al diccionario si está en `tools/diccionario/propias/cortas.txt`,
+  revisada por el desarrollador. El bot y las pistas usan palabras de `longitudMinimaComun` letras o más: 3.
+- **Bot y pistas (JR-15, JR-16):** solo usan la lista común, nunca el diccionario completo. Ninguna palabra nueva entra a la lista común sin
+  revisar que no le moleste a un niño (`exclusiones/infantiles.txt`), y cada letra conserva 60 o más, salvo la ñ.
 - **JR-18:** `packages/motor/lib/src/jr18.dart` y `functions/src/shared/jr18.ts` deben dar resultados
   idénticos. Si cambias uno, cambias el otro y regeneras `test_vectors/jr18.json`. Nunca edites ese JSON a mano.
 - **Formato del diccionario (RNF-19):** `packages/motor/lib/src/diccionario_compacto.dart` y `functions/src/shared/diccionario.ts` deben leer
@@ -107,17 +110,19 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 Hecho:
 - Normalización JR-03 con 45 casos (`test_vectors/normalizacion.json`). Solo acepta acento agudo y diéresis; el grave y el circunflejo se rechazan.
 - Algoritmo JR-18 en Dart y TypeScript con 17 vectores compartidos.
+- Sin puntos ni límite de palabras desde la versión 0.13 (JR-13 eliminada, JR-14): gana quien conserve vidas.
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
   `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
-- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 649,248 palabras (9.8 MB, con su frecuencia) y lista común
-  de 39,223 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). El desarrollador revisó
+- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 649,360 palabras (9.1 MB) y lista común
+  de 38,597 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). El desarrollador revisó
   las listas de exclusión el 28 de diciembre de 2026 (PR #5). Falta que revise `tools/diccionario/candidatas.txt`; su
   sección 5 bis (Caribe y Centroamérica) no entra al diccionario hasta que la confirmen testers de esas regiones.
-- Partida local (JR-09 a JR-14, RF-14) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
+- Partida local (JR-09 a JR-12, JR-14, RF-14) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
   acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s contra el bot).
 - Bot con 3 niveles (JR-16, RF-14) en `packages/motor/lib/src/bot.dart`: decide la jugada y cuánto esperar; la app pone el
-  temporizador. Sus tasas de fallo están en `ConfiguracionBot` (RF-34) y se comprueban con `tools/diccionario/bin/simular_bot.dart`.
+  temporizador. Sus tasas de fallo están en `ConfiguracionBot` (RF-34) y se comprueban con `tools/diccionario/bin/simular_bot.dart`:
+  un jugador promedio le gana el 71, 51 y 27 % de las veces, y la partida dura de 34 a 51 palabras (5 a 6.5 minutos).
 - Base de la app: idioma según el teléfono (RF-28, RF-30) en `lib/idioma.dart`, textos en ARB (RNF-15) y Android 8.0 como mínimo (RNF-16).
 - Carga del diccionario (RF-25) en `lib/diccionario/carga_diccionario.dart`, después del primer cuadro y con reintento. El APK guarda
   los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms.
@@ -132,7 +137,7 @@ Hecho:
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 161 de 161 (cobertura: 100 %), herramienta 75 de 75, `npm test` 24 de 24 y app 66 de 66.
+  motor 156 de 156 (cobertura: 100 %), herramienta 81 de 81, `npm test` 24 de 24 y app 66 de 66.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

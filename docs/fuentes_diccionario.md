@@ -196,9 +196,12 @@ Tomadas el 27 de diciembre de 2026:
 | Resultado | `assets/diccionario/`, con el diccionario completo y la lista común. La CI prueba esos archivos |
 | Groserías | El jugador puede usarlas; el bot y las pistas no. Una lista de exclusión las quita de la lista común |
 | Insultos de odio | Una lista de exclusión los quita del diccionario completo |
-| Frecuencia en español | Los datos originales de Google Books Ngram v3 sustituyen a la lista de 10,000 palabras de `orgtre`. Ordenan el diccionario completo y amplían la lista común a 30,000 palabras en español |
+| Frecuencia en español | Los datos originales de Google Books Ngram v3 sustituyen a la lista de 10,000 palabras de `orgtre`. Amplían la lista común a 30,000 palabras en español |
 | Palabras candidatas | Las que Ngram usa mucho y faltan en el diccionario van a `tools/diccionario/candidatas.txt`. Ninguna entra sin la revisión del desarrollador |
-| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías, vocabulario sexual, temas delicados ni palabras raras (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
+| Bot y pistas sin palabras | Usan solo la lista común. Si se agota para una letra, al bot se le acaba el tiempo y la pista no se puede usar (JR-15, JR-16). Decidido el 28 de diciembre de 2026; antes usaban la palabra más frecuente del diccionario completo |
+| Mínimo por letra | La lista común tiene al menos 60 palabras con cada letra, salvo la ñ. Lo que falta se agrega a mano en `propias/comunes.txt`. Cifra propuesta el 28 de diciembre de 2026 |
+| Palabras de 1 y 2 letras | Solo las 112 de `propias/cortas.txt`, revisadas una por una. Decidido el 28 de diciembre de 2026 |
+| Palabras que podrían molestarle a un niño (*muerte*, *guerra*, *cerveza*) | El jugador puede usarlas; el bot y las pistas no (`exclusiones/infantiles.txt`). Salieron de revisar la lista común completa. Decidido el 28 de diciembre de 2026 |
 | Vocabulario sexual no grosero | Igual que las groserías: el jugador puede usarlo; el bot y las pistas no (`exclusiones/sexual.txt` y `sexual_verbos.txt`) |
 | Temas delicados (*violación*, *suicidio*, *nazi*) | Igual que el vocabulario sexual: el jugador puede usarlos; el bot y las pistas no (`exclusiones/sensibles.txt` y `sensibles_verbos.txt`) |
 | Palabras raras (*ños*, *ñor*, *ñas*) | El jugador puede usarlas; el bot y las pistas no (`exclusiones/raras.txt`). Decidido el 28 de diciembre de 2026 |
@@ -210,37 +213,36 @@ Tomadas el 27 de diciembre de 2026:
 
 El desarrollador revisó las listas propias y de exclusión el 28 de diciembre de 2026.
 
-## 11. Resultado de la versión 1
+## 11. Resultado
 
 Generada el 28 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 
 | Aporte | Palabras nuevas |
 | --- | --- |
-| Wikidata | 497,309 |
+| Wikidata | 497,374 |
 | Participios completados: femenino y plurales | 6,431 |
 | Lista propia: palabras y verbos irregulares | 1,547 |
 | Lista propia: verbos regulares, ya conjugados | 18,824 |
 | Infinitivos con -se de verbos ya aceptados | 1,679 |
-| SCOWL | 111,535 |
+| SCOWL | 111,572 |
 | Lista propia: días, meses, idiomas y nacionalidades en inglés | 374 |
-| Nombres del INE y la SSA | 11,415 |
+| Nombres del INE y la SSA | 11,425 |
 | Lista propia: nombres | 199 |
 | Quitadas por odio | −65 |
-| **Diccionario** | **649,248** |
+| **Diccionario** | **649,360** |
 
-Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.8 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,223 palabras y pesa 0.5 MB.
+Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.1 MB: 0.7 MB menos que antes, porque ya no
+guarda la frecuencia de cada palabra. La lista común tiene 38,597 palabras y pesa 0.5 MB.
 
-Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
+Medido el 27 de diciembre de 2026 en la computadora del desarrollador. Los tiempos son del formato anterior:
 
 | Medida | Resultado | Límite |
 | --- | --- | --- |
-| Tamaño de los dos archivos | 10.3 MB; 3.0 MB comprimidos | 40 MB en memoria (RNF-03); 8 MB comprimidos (sección 2.4) |
+| Tamaño de los dos archivos | 9.6 MB; 2.7 MB comprimidos (con el formato actual) | 40 MB en memoria (RNF-03); 8 MB comprimidos (sección 2.4) |
 | Carga de los dos archivos, Dart compilado | 2 ms | 2 s (RNF-02) |
 | Carga del diccionario completo en TypeScript | 2 ms | — |
-| Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
 
-En un Samsung Galaxy A17 la carga tardó 0.9 ms en 5 de 6 arranques y 71 ms en el otro (28 de diciembre de 2026). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 649,248 palabras (RNF-19).
+En un Samsung Galaxy A17 la carga tardó 0.9 ms en 5 de 6 arranques y 71 ms en el otro (28 de diciembre de 2026), también con el formato anterior. Los lectores de Dart y de TypeScript dieron el mismo resultado en las 649,248 palabras (RNF-19).
 
 ### Cobertura
 
@@ -248,9 +250,9 @@ En un Samsung Galaxy A17 la carga tardó 0.9 ms en 5 de 6 arranques y 71 ms en e
   (*nadar*, *lavar*, *payaso*). Ya están en la lista propia.
 - **Candidatas:** con 10,000 apariciones o más en Ngram faltan 1,625 palabras que parecen válidas (*ignorante*, *tirano*, *ventanal*).
   Por debajo de ese mínimo hay decenas de miles más, con mucho ruido. `dart run bin/candidatas.dart <mínimo>` genera otra tanda.
-- **Letras escasas:** la lista común no tiene palabras con x, y tiene 41 con z, 57 con y y 8 con ñ. Las de ñ se agregan a mano
-  (`propias/comunes.txt`), porque ninguna alcanza la frecuencia necesaria. El respaldo de JR-15 y JR-16
-  cubre esos casos: una prueba comprueba que cada letra tiene más de 60 palabras utilizables, el máximo de una partida (JR-14).
+- **Letras escasas:** por frecuencia, la lista común no tenía palabras con x, y tenía 57 con y y 41 con z. Se completaron a mano hasta pasar de
+  60: hoy tiene 62 con k, 63 con y, 65 con x y 65 con z. Con ñ tiene 8, y basta: ninguna palabra del diccionario termina en ñ.
+  La herramienta falla si otra letra baja de 60. `dart run bin/simular_bot.dart truco` simula dejarle siempre la misma letra al bot.
 
 - **Verbos ausentes:** Wikidata no tiene algunos verbos, pronominales o no (*suicidar*, *supervisar*, *sonrojar*). De los que suman 1,000 usos
   o más en Ngram se agregaron 354 regulares y 11 irregulares. Otros 41 dudosos esperan revisión en `candidatas.txt`.
