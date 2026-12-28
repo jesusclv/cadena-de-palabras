@@ -16,15 +16,16 @@ import 'apoyo/diccionarios.dart';
 void main() {
   final enlace = TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<Map<String, String>> leer(Locale idioma) async {
+  Future<List<(String, String)>> leer(Locale idioma) async {
     enlace.platformDispatcher.localesTestValue = [idioma];
     addTearDown(enlace.platformDispatcher.clearLocalesTestValue);
-    return {
+    return [
       await for (final licencia in licenciasDelDiccionario(rootBundle))
-        licencia.packages.single: licencia.paragraphs
-            .map((parrafo) => parrafo.text)
-            .join('\n'),
-    };
+        (
+          licencia.packages.single,
+          licencia.paragraphs.map((parrafo) => parrafo.text).join('\n'),
+        ),
+    ];
   }
 
   test('el texto de SCOWL es el original completo', () {
@@ -37,11 +38,22 @@ void main() {
     );
   });
 
-  for (final idioma in const [Locale('es', 'MX'), Locale('en', 'US')]) {
+  for (final (idioma, avisoScowl) in const [
+    (Locale('es', 'MX'), 'Esta app usa una versión modificada de SCOWL'),
+    (Locale('en', 'US'), 'This app uses a modified version of SCOWL'),
+  ]) {
     test('están todas las fuentes en $idioma', () async {
       final licencias = await leer(idioma);
-      expect(licencias, hasLength(4));
-      final todo = licencias.values.join('\n');
+      expect(licencias, hasLength(5));
+
+      // El aviso y el texto original van juntos en la lista, pero separados.
+      final [(tituloAviso, aviso), (tituloOriginal, original), ...] = licencias;
+      expect(tituloAviso, tituloOriginal);
+      expect(aviso, startsWith(avisoScowl));
+      expect(original, startsWith('The collective work is Copyright'));
+      expect(original, isNot(contains(avisoScowl)));
+
+      final todo = licencias.map((licencia) => licencia.$2).join('\n');
       for (final obligatorio in [
         'Copyright 2000-2018 by Kevin Atkinson',
         'WordNet 1.6 Copyright 1997 by Princeton University',
@@ -69,9 +81,10 @@ void main() {
           .join(' '),
     );
     final licencias = await leer(const Locale('es', 'MX'));
+    // Todos menos el original de SCOWL, que se comprueba completo arriba.
     final mostrados = [
-      for (final MapEntry(:key, :value) in licencias.entries)
-        if (!key.startsWith('SCOWL')) value,
+      for (final (_, texto) in licencias)
+        if (!texto.startsWith('The collective work')) texto,
     ];
     expect(plano(mostrados.join(' ')), aprobados);
   });

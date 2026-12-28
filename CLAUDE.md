@@ -138,5 +138,9 @@ Siguiente, en este orden:
      de texto que la inserta en la posición del cursor, con prueba de widget.
    - Partida contra el bot (RF-14, JR-16).
 
+Decisión pendiente del desarrollador, antes de la primera subida a Play Console:
+- El identificador de la app sigue siendo `com.example.cadena_de_palabras`, y Play Console lo rechaza. Lo elige el desarrollador;
+  no lo cambies por tu cuenta.
+
 Criterio para cerrar I0 (hito H0): partida local y contra el bot completas en un teléfono real,
 diccionario medido (memoria y tiempo de carga), licencias registradas.

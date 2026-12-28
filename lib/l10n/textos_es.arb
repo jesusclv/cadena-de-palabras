@@ -28,6 +28,10 @@
   "@licenciaScowlTitulo": {
     "description": "Pantalla de licencias. El texto completo está en assets/licencias/scowl.txt y no se traduce."
   },
+  "licenciaScowlAviso": "Esta app usa una versión modificada de SCOWL: la lista se filtró y se unió a otras fuentes.",
+  "@licenciaScowlAviso": {
+    "description": "Aviso de versión modificada que pide la licencia de Geoff Kuenning. Va separado del texto original. El texto aprobado está en docs/licencias_diccionario.md."
+  },
   "licenciaIneTitulo": "INE (nombres en español)",
   "@licenciaIneTitulo": {
     "description": "Pantalla de licencias."

@@ -19,9 +19,11 @@ Stream<LicenseEntry> licenciasDelDiccionario(AssetBundle paquete) async* {
   final textos = lookupTextos(
     idiomaDeInterfaz(WidgetsBinding.instance.platformDispatcher.locales),
   );
-  // El texto de SCOWL se muestra completo y sin traducir.
+  // El texto de SCOWL se muestra completo y sin traducir. El aviso de versión
+  // modificada va aparte, bajo el mismo título.
   final scowl = await paquete.loadString(_rutaScowl, cache: false);
   for (final (titulo, texto) in [
+    (textos.licenciaScowlTitulo, textos.licenciaScowlAviso),
     (textos.licenciaScowlTitulo, scowl),
     (textos.licenciaIneTitulo, textos.licenciaIne),
     (textos.licenciaFrecuenciaTitulo, textos.licenciaFrecuencia),
