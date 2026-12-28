@@ -4,7 +4,7 @@
 
 ## 1. Introducción
 
-*Cadena de Palabras* (nombre provisional) es un juego móvil de palabras, multijugador, por turnos y contra reloj, hecho en Flutter. Acepta palabras en español e inglés y su interfaz sigue el idioma del teléfono. Sale primero en Android y llega a iOS cuando los ingresos paguen la cuenta de Apple.
+*Cadena de Palabras* es un juego móvil de palabras, multijugador, por turnos y contra reloj, hecho en Flutter. Acepta palabras en español e inglés y su interfaz sigue el idioma del teléfono. Sale primero en Android y llega a iOS cuando los ingresos paguen la cuenta de Apple.
 
 ### 1.1 Propósito
 
@@ -80,6 +80,7 @@ El producto es una app Flutter que valida las palabras en el propio teléfono y 
 - **Plataforma:** Flutter y Dart; todo paquete elegido debe funcionar en Android e iOS.
 - **Servidor:** Firebase. Cloud Functions exige el plan Blaze (pago por uso con cuota gratuita), así que se configura una alerta de presupuesto desde el primer día.
 - **Publicación:** la cuenta personal nueva de Google Play exige una prueba cerrada con al menos 12 testers durante 14 días seguidos antes de producción.
+- **Identificador:** `com.jesuscalva.cadenadepalabras`, el mismo en Android y en iOS. Google Play no permite cambiarlo después de publicar, y Firebase registra la app con él.
 - **Público:** general, 13 años o más. El juego no se dirige a niños, para no quedar sujeto a las reglas de anuncios de la categoría familiar.
 - **iOS:** requiere la cuenta de Apple (USD 99 al año) y compilar en macOS (Mac propia o un servicio de compilación en la nube).
 
@@ -527,6 +528,7 @@ Lo siguiente es cerrar las decisiones abiertas y empezar I0 con el registro de h
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 0.12 | 28 de diciembre de 2026 | *Cadena de Palabras* es el nombre definitivo (1); identificador de la app: `com.jesuscalva.cadenadepalabras` (2.3) |
 | 0.11 | 28 de diciembre de 2026 | COCOMO recalibrado con las 9 horas reales de I0: de 4,381 a 36 horas del desarrollador, porque el código lo escribe un asistente de IA (7, 7.7); suscripción de Claude, MXN 350 al mes (2.3, 7.6); *ñor* y *ñas* fuera del bot (3.3) |
 | 0.10 | 28 de diciembre de 2026 | La partida contra el bot se pausa en segundo plano o con la pantalla apagada, y la app recuerda el último nivel (RF-14, JR-12); el bot y las pistas no usan palabras raras como *ños* (3.3) |
 | 0.9 | 28 de diciembre de 2026 | Se elimina la partida entre dos personas en un mismo teléfono (RF-12) y su transición de 3 s; la pantalla de inicio queda con dos opciones (RF-08); I0 y H0 se cumplen con la partida contra el bot |

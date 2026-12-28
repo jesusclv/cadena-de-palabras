@@ -2,7 +2,7 @@
   "@@locale": "es",
   "nombreApp": "Cadena de Palabras",
   "@nombreApp": {
-    "description": "Nombre de la app. Es provisional (sección 1 de la especificación)."
+    "description": "Nombre de la app (sección 1 de la especificación). No se traduce."
   },
   "idiomasDePalabras": "Puedes jugar palabras en español y en inglés.",
   "@idiomasDePalabras": {
