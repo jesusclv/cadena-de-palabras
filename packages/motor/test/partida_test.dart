@@ -216,14 +216,37 @@ void main() {
           isA<AccionAceptada>());
     });
 
+    test('después de elegir la letra, también', () {
+      expect(turno.inicioTurnoMs, inicio + 3000);
+      expect(turno.deadlineMs, inicio + 23000);
+      expect(() => turno.jugar('${turno.letraObjetivo}aa', ahoraMs: inicio + 2999),
+          throwsStateError);
+    });
+
+    test('después de la elección automática, también', () {
+      final eleccion = iniciar(configuracion: ConfiguracionPartida.dosPersonas);
+      final automatica = eleccion.vencerTiempo(ahoraMs: inicio + 8000);
+      expect(automatica.inicioTurnoMs, inicio + 11000);
+      expect(automatica.deadlineMs, inicio + 31000);
+    });
+
+    test('perder una vida no la provoca: elige quien tiene el teléfono', () {
+      final eleccion = turno.vencerTiempo(ahoraMs: turno.deadlineMs!);
+      expect(eleccion.pickDeadlineMs, turno.deadlineMs! + 8000);
+    });
+
     test('una palabra rechazada no la provoca', () {
-      expect(turno.jugar('zzz', ahoraMs: inicio + 100), isA<JugadaRechazada>());
-      expect(turno.inicioTurnoMs, inicio);
+      final inicioTurnoMs = turno.inicioTurnoMs!;
+      expect(turno.jugar('zzz', ahoraMs: inicioTurnoMs), isA<JugadaRechazada>());
+      expect(
+          turno.jugar('${turno.letraObjetivo}aa', ahoraMs: inicioTurnoMs + 1),
+          isA<AccionAceptada>());
     });
 
     test('contra el bot no hay transición', () {
       final partida = elegir(iniciar());
       final siguiente = jugar(partida, '${partida.letraObjetivo}aa');
+      expect(partida.inicioTurnoMs, inicio);
       expect(siguiente.inicioTurnoMs, siguiente.ultimaEscrituraMs);
     });
   });

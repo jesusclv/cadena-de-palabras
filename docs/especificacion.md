@@ -201,7 +201,7 @@ Son 39 requerimientos: 26 Must, 11 Should y 2 Could. Los 26 Must son el mínimo 
 | RF-09 | Un jugador solo puede estar en una partida en vivo a la vez. | Should | I1 |
 | RF-10 | El jugador puede rendirse en cualquier momento de la partida (JR-12). | Must | I1 |
 | RF-11 | Al terminar, cualquiera de los dos puede proponer la revancha con el mismo rival. | Should | I2 |
-| RF-12 | Dos personas pueden jugar en un mismo teléfono, pasándoselo, sin internet. Después de cada palabra aceptada hay una transición fija de 3 s ("Pasa el teléfono a…") que no se puede alargar; al terminar arranca el reloj del turno. Contra el bot (RF-14) no hay transición. | Should | I0 |
+| RF-12 | Dos personas pueden jugar en un mismo teléfono, pasándoselo, sin internet. Después de cada palabra aceptada y de cada elección de letra, también la automática (JR-02), hay una transición fija de 3 s ("Pasa el teléfono a…") que no se puede alargar; al terminar arranca el reloj del turno. Contra el bot (RF-14) no hay transición. | Should | I0 |
 | RF-13 | "Jugar ahora" busca un rival al azar; si no aparece en 15 s, ofrece jugar contra el bot. | Should | I2 |
 | RF-14 | El jugador puede jugar contra el bot (JR-16) en tres niveles, también sin internet. | Must | I0 |
 

@@ -90,7 +90,8 @@ final class ConfiguracionPartida {
   /// Margen de JR-10 para absorber la latencia. En una partida local es cero.
   final Duration margen;
 
-  /// Pausa después de cada palabra aceptada, para pasar el teléfono (RF-12).
+  /// Pausa antes de cada turno, para pasar el teléfono (RF-12): después de
+  /// cada palabra aceptada y de cada elección de letra.
   final Duration transicion;
 
   final int vidasIniciales;
@@ -346,7 +347,6 @@ final class Partida {
       estado: EstadoPartida.jugando,
       turnoDe: turnoDe.rival,
       letraObjetivo: letra,
-      inicioTurnoMs: ahoraMs + configuracion.transicion.inMilliseconds,
       // Solo cambia si hizo falta la letra de respaldo (JR-07).
       semilla: palabra.endsWith(letra) ? semilla : semillaNueva,
       puntos: marcador,
@@ -358,7 +358,6 @@ final class Partida {
         ahoraMs,
         estado: EstadoPartida.jugando,
         letraObjetivo: letra,
-        inicioTurnoMs: ahoraMs,
       );
 
   /// Ofrece letras nuevas (JR-02), o termina si no queda ninguna (JR-14).
@@ -429,7 +428,6 @@ final class Partida {
     Jugador? turnoDe,
     Semilla? semilla,
     String? letraObjetivo,
-    int? inicioTurnoMs,
     List<String> opciones = const [],
     Map<Jugador, int>? vidas,
     Map<Jugador, int>? puntos,
@@ -437,6 +435,9 @@ final class Partida {
     Desenlace? desenlace,
   }) {
     final jugadas = palabras ?? this.palabras;
+    final inicioTurnoMs = estado == EstadoPartida.jugando
+        ? ahoraMs + configuracion.transicion.inMilliseconds
+        : null;
     return Partida._(
       diccionario: _diccionario,
       configuracion: configuracion,

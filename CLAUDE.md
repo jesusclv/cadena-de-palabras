@@ -90,7 +90,7 @@ Hecho:
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
   `Diccionario`; por ahora solo la implementa uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  `dart test` 130 de 130 (cobertura del motor: 100 %) y `npm test` 20 de 20.
+  `dart test` 133 de 133 (cobertura del motor: 100 %) y `npm test` 20 de 20.
 - Partida local (JR-09 a JR-14, RF-12) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
   acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s en local).
 
