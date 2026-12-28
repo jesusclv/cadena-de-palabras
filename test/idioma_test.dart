@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
+import 'apoyo/diccionarios.dart';
+
 const _enEspanol = 'Puedes jugar palabras en español y en inglés.';
 const _enIngles = 'You can play words in Spanish and English.';
 
@@ -32,7 +34,7 @@ void main() {
     Future<void> abrir(WidgetTester tester, List<Locale> idiomas) async {
       tester.platformDispatcher.localesTestValue = idiomas;
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-      await tester.pumpWidget(const CadenaDePalabras());
+      await tester.pumpWidget(CadenaDePalabras(carga: await cargaLista()));
       await tester.pumpAndSettle();
     }
 

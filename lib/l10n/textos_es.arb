@@ -7,5 +7,53 @@
   "idiomasDePalabras": "Puedes jugar palabras en español y en inglés.",
   "@idiomasDePalabras": {
     "description": "Pantalla de inicio: el idioma de la interfaz no limita las palabras (RF-30)."
+  },
+  "cargandoDiccionario": "Preparando el diccionario…",
+  "@cargandoDiccionario": {
+    "description": "Pantalla de inicio, mientras se carga el diccionario (RF-25)."
+  },
+  "errorDiccionario": "No se pudo abrir el diccionario.",
+  "@errorDiccionario": {
+    "description": "Pantalla de inicio, si falla la carga del diccionario (RF-25)."
+  },
+  "reintentar": "Reintentar",
+  "@reintentar": {
+    "description": "Botón para volver a cargar el diccionario."
+  },
+  "licencias": "Licencias",
+  "@licencias": {
+    "description": "Botón que abre la pantalla de licencias (RNF-12)."
+  },
+  "licenciaScowlTitulo": "SCOWL (palabras en inglés)",
+  "@licenciaScowlTitulo": {
+    "description": "Pantalla de licencias. El texto completo está en assets/licencias/scowl.txt y no se traduce."
+  },
+  "licenciaScowlAviso": "Esta app usa una versión modificada de SCOWL: la lista se filtró y se unió a otras fuentes.",
+  "@licenciaScowlAviso": {
+    "description": "Aviso de versión modificada que pide la licencia de Geoff Kuenning. Va separado del texto original. El texto aprobado está en docs/licencias_diccionario.md."
+  },
+  "licenciaIneTitulo": "INE (nombres en español)",
+  "@licenciaIneTitulo": {
+    "description": "Pantalla de licencias."
+  },
+  "licenciaIne": "Nombres: elaboración propia con datos extraídos del sitio web del INE: www.ine.es. Datos al 1 de enero de 2025.\n\nLicencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\n\nSe seleccionaron los nombres más frecuentes y se unieron a otras listas. El INE no participa en esta app ni la respalda.",
+  "@licenciaIne": {
+    "description": "Atribución obligatoria. El texto aprobado está en docs/licencias_diccionario.md."
+  },
+  "licenciaFrecuenciaTitulo": "Google Books Ngram (frecuencia de palabras)",
+  "@licenciaFrecuenciaTitulo": {
+    "description": "Pantalla de licencias."
+  },
+  "licenciaFrecuencia": "Español: basado en Google Books Ngram Viewer (http://books.google.com/ngrams), versión 20200217, años 2010 a 2019.\n\nInglés: basado en \"Google Books n-gram frequency lists\", de orgtre (https://github.com/orgtre/google-books-ngram-frequency), con datos de Google Books Ngram Viewer.\n\nLicencia de ambos, CC BY 3.0: https://creativecommons.org/licenses/by/3.0/\n\nLas listas se filtraron y se dividieron en niveles.",
+  "@licenciaFrecuencia": {
+    "description": "Atribución obligatoria. El texto aprobado está en docs/licencias_diccionario.md."
+  },
+  "licenciaCortesiaTitulo": "Wikidata y SSA (palabras y nombres)",
+  "@licenciaCortesiaTitulo": {
+    "description": "Pantalla de licencias."
+  },
+  "licenciaCortesia": "Palabras en español: Wikidata (https://www.wikidata.org), CC0 1.0.\n\nNombres en inglés: Social Security Administration de EE. UU. (https://www.ssa.gov/oact/babynames/), CC0 1.0.",
+  "@licenciaCortesia": {
+    "description": "Atribución por cortesía. El texto aprobado está en docs/licencias_diccionario.md."
   }
 }

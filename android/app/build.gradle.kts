@@ -29,6 +29,11 @@ android {
         versionName = flutter.versionName
     }
 
+    androidResources {
+        // El diccionario va sin comprimir: descomprimirlo congela la interfaz al cargarlo (RF-25).
+        noCompress += "bin"
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

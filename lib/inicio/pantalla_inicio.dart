@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../diccionario/carga_diccionario.dart';
 import '../l10n/textos.dart';
 
 /// Primera pantalla. Los modos de juego llegan con RF-12 y RF-14.
 class PantallaInicio extends StatelessWidget {
-  const PantallaInicio({super.key});
+  final CargaDiccionario carga;
+
+  const PantallaInicio({super.key, required this.carga});
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +32,61 @@ class PantallaInicio extends StatelessWidget {
                   style: estilos.bodyLarge,
                   textAlign: .center,
                 ),
+                const SizedBox(height: 32),
+                _AvisoDeCarga(carga),
+                TextButton(
+                  onPressed: () => showLicensePage(
+                    context: context,
+                    applicationName: textos.nombreApp,
+                  ),
+                  child: Text(textos.licencias),
+                ),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Dice en qué va el diccionario y permite reintentar si falló (RF-25). Cuando
+/// está listo no muestra nada.
+class _AvisoDeCarga extends StatelessWidget {
+  final CargaDiccionario carga;
+
+  const _AvisoDeCarga(this.carga);
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Textos.of(context);
+    return ListenableBuilder(
+      listenable: carga,
+      builder: (context, _) {
+        final contenido = switch (carga.estado) {
+          CargaLista() => const <Widget>[],
+          CargaEnCurso() => [
+            const CircularProgressIndicator(),
+            const SizedBox(height: 16),
+            Text(textos.cargandoDiccionario, textAlign: .center),
+            const SizedBox(height: 24),
+          ],
+          CargaFallida() => [
+            Text(textos.errorDiccionario, textAlign: .center),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: carga.iniciar,
+              child: Text(textos.reintentar),
+            ),
+            const SizedBox(height: 24),
+          ],
+        };
+        // TalkBack lee el cambio de estado sin que haya que buscarlo.
+        return Semantics(
+          liveRegion: true,
+          child: Column(mainAxisSize: .min, children: contenido),
+        );
+      },
     );
   }
 }

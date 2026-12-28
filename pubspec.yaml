@@ -19,6 +19,7 @@ dependencies:
 dev_dependencies:
   # Para la prueba que busca textos escritos en el código (RNF-15).
   analyzer: ^14.8.0
+  crypto: ^3.0.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
@@ -27,3 +28,6 @@ flutter:
   # Genera lib/l10n/textos*.dart a partir de los archivos ARB (RNF-15).
   generate: true
   uses-material-design: true
+  assets:
+    - assets/diccionario/
+    - assets/licencias/
