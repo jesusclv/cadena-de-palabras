@@ -80,8 +80,10 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 Hecho:
 - Normalización JR-03 con 45 casos (`test_vectors/normalizacion.json`). Solo acepta acento agudo y diéresis; el grave y el circunflejo se rechazan.
 - Algoritmo JR-18 en Dart y TypeScript con 17 vectores compartidos.
+- Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
+  `Diccionario`; por ahora solo la implementa uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  `dart test` 68 de 68 y `npm test` 20 de 20.
+  `dart test` 95 de 95 (cobertura del motor: 100 %) y `npm test` 20 de 20.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -90,12 +92,11 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 - Todos los comandos de la sección Comandos pasan sin errores ni advertencias.
 
 Siguiente, en este orden:
-1. Validación de palabra JR-04 y JR-05, y cálculo de la siguiente letra JR-06 y JR-07, en el motor.
-   El diccionario aún no existe: define una interfaz para consultarlo y usa una implementación falsa en memoria en las pruebas.
-2. Diccionario compacto (RNF-02, RNF-03) y herramienta de preparación (RF-38), cuando el usuario confirme las listas y sus licencias.
-3. Motor de partida local: vidas, puntos, tiempo decreciente, fin por 60 palabras (JR-09 a JR-14).
-4. Bot con 3 niveles (JR-16, RF-14).
-5. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
+1. Diccionario compacto (RNF-02, RNF-03), que implementa `Diccionario`, y herramienta de preparación (RF-38), cuando el usuario
+   confirme las listas y sus licencias.
+2. Motor de partida local: vidas, puntos, tiempo decreciente, fin por 60 palabras (JR-09 a JR-14).
+3. Bot con 3 niveles (JR-16, RF-14).
+4. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
 
 Criterio para cerrar I0 (hito H0): partida local y contra el bot completas en un teléfono real,
 diccionario medido (memoria y tiempo de carga), licencias registradas.
