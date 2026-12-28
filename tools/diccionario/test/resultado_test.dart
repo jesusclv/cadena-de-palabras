@@ -131,6 +131,31 @@ void main() {
     expect(diccionario.masFrecuente('ñ', {}), isNotNull);
   });
 
+  test('un verbo pronominal vale con -se y sin él (3.3)', () {
+    for (final palabra in ['acurrucar', 'acurrucarse', 'acurrucó', 'dignar',
+        'dignarse', 'endrogo', 'endrogarse']) {
+      expect(diccionario.contiene(normalizar(palabra)!), isTrue,
+          reason: palabra);
+    }
+    // Los demás pronombres pegados siguen fuera.
+    for (final palabra in ['acurrucarme', 'hacerlo', 'dámelo']) {
+      expect(diccionario.contiene(normalizar(palabra)!), isFalse,
+          reason: palabra);
+    }
+  });
+
+  test('completa los verbos que faltan en Wikidata', () {
+    for (final palabra in [
+      'suicidó', 'suicidado', 'cerciorarían', 'sonrojé', 'supervisa', //
+      'irguió', 'yergue', 'inmiscuyó', 'asgo', 'desentienden', 'entrevista',
+      'corroyó', 'reabastezcan', 'reinvirtieron', 'precaliento', 'fenezca',
+    ]) {
+      expect(diccionario.contiene(normalizar(palabra)!), isTrue,
+          reason: palabra);
+    }
+    expect(diccionario.nivelDe('suicido'), nivelReservado);
+  });
+
   test('completa los participios, también los irregulares (3.3)', () {
     for (final raiz in ['escrit', 'hech', 'rot', 'dich', 'puest', 'tocad']) {
       for (final fin in ['o', 'a', 'os', 'as']) {

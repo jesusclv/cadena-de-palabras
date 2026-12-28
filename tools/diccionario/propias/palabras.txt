@@ -396,3 +396,99 @@ torsos transfusión tríceps tutor ultrasonido ultrasonidos urdimbre urdimbres
 vértices vesical vestibular vetusto vetusta violeta virginal visceral vodka
 vodkas wifi xenofobia xenófobo xenófoba xenófobos xenófobas xenón xilema
 xilófono xilófonos yihad yoga yogui yoguis zombi zombis zoom
+
+# Verbos irregulares que faltan en Wikidata, forma por forma. Los regulares van
+# en verbos.txt.
+asir asgo asimos asió asisteis asieron asías asíamos asíais asían asiendo asido
+asiré asirás asirá asiremos asiréis asirán asiría asirías asiríamos asiríais
+asirían asga asgas asgamos asgáis asgan asiera asiese asieras asieses asiéramos
+asiésemos asierais asieseis asieran asiesen asiere asieres asiéremos asiereis
+asieren asid asida asidos asidas
+corroer corroo corroes corroe corroemos corroéis corroen corroí corroíste
+corroyó corroímos corroísteis corroyeron corroía corroías corroíamos corroíais
+corroían corroyendo corroído corroídos corroída corroídas corroa corroas
+corroamos corroáis corroan corroyera corroyese corroyeras corroyeses
+corroyéramos corroyésemos corroyerais corroyeseis corroyeran corroyesen
+corroyere corroyeres corroyéremos corroyereis corroyeren corroed
+desasir desasgo desases desase desasimos desasís desasen desasí desasió
+desasisteis desasieron desasía desasías desasíamos desasíais desasían
+desasiendo desasido desasiré desasirás desasirá desasiremos desasiréis
+desasirán desasiría desasirías desasiríamos desasiríais desasirían desasga
+desasgas desasgamos desasgáis desasgan desasiera desasiese desasieras
+desasieses desasiéramos desasiésemos desasierais desasieseis desasieran
+desasiesen desasiere desasieres desasiéremos desasiereis desasieren desasid
+desasida desasidos desasidas
+desentender desentiendo desentiendes desentiende desentendemos desentendéis
+desentienden desentendí desentendiste desentendió desentendimos desentendisteis
+desentendieron desentendía desentendías desentendíamos desentendíais
+desentendían desentendiendo desentendido desentenderé desentenderás
+desentenderá desentenderemos desentenderéis desentenderán desentendería
+desentenderías desentenderíamos desentenderíais desentenderían desentienda
+desentiendas desentendás desentendamos desentendáis desentiendan desentendiera
+desentendiese desentendieras desentendieses desentendiéramos desentendiésemos
+desentendierais desentendieseis desentendieran desentendiesen desentendiere
+desentendieres desentendiéremos desentendiereis desentendieren desentendé
+desentended desentendés desentendidos desentendida desentendidas
+entrever entreveo entreves entreve entrevemos entreveis entreven entrevi
+entrevio entrevimos entrevieron entreveía entreveías entreveíamos entreveíais
+entreveían entreviendo entrevería entreverías entreveríamos entreveríais
+entreverían entrevea entreveas entreveamos entreveáis entrevean entreviera
+entreviese entrevieras entrevieses entreviéramos entreviésemos entrevierais
+entrevieseis entrevieran entreviesen entreviere entrevieres entreviéremos
+entreviereis entreved entrevistos
+erguir yergo yergues yergue yerguen irgo irgues irgue irguen erguimos erguís
+erguí erguiste irguió erguisteis irguieron erguía erguías erguíamos erguíais
+erguían erguiré erguirás erguirá erguiremos erguiréis erguirán erguiría
+erguirías erguiríamos erguiríais erguirían yerga yergas yergan yergamos yergáis
+irga irgas irgan irgamos irgáis irguiera irguieras irguiéramos irguierais
+irguieran irguiese irguieses irguiésemos irguieseis irguiesen irguiere
+irguieres irguiéremos irguiereis irguieren irguiendo erguido erguida erguidos
+erguidas erguid
+fenecer fenezco feneces fenece fenecemos fenecéis fenecen fenecí feneciste
+feneció fenecimos fenecisteis fenecieron fenecía fenecías fenecíamos fenecíais
+fenecían feneciendo fenecido feneceré fenecerás fenecerá feneceremos feneceréis
+fenecerán fenecería fenecerías feneceríamos feneceríais fenecerían fenezca
+fenezcas fenezcamos fenezcáis fenezcan feneciera feneciese fenecieras
+fenecieses feneciéramos feneciésemos fenecierais fenecieseis fenecieran
+feneciesen feneciere fenecieres feneciéremos feneciereis fenecieren feneced
+fenecida fenecidos fenecidas
+inmiscuir inmiscuyo inmiscuyes inmiscuye inmiscuimos inmiscuís inmiscuyen
+inmiscuí inmiscuiste inmiscuisteis inmiscuyeron inmiscuía inmiscuías
+inmiscuíamos inmiscuíais inmiscuían inmiscuyendo inmiscuido inmiscuiré
+inmiscuirás inmiscuirá inmiscuiremos inmiscuiréis inmiscuirán inmiscuiría
+inmiscuirías inmiscuiríamos inmiscuiríais inmiscuirían inmiscuya inmiscuyas
+inmiscuyamos inmiscuyáis inmiscuyan inmiscuyera inmiscuyese inmiscuyeras
+inmiscuyeses inmiscuyéramos inmiscuyésemos inmiscuyerais inmiscuyeseis
+inmiscuyeran inmiscuyesen inmiscuyere inmiscuyeres inmiscuyéremos inmiscuyereis
+inmiscuyeren inmiscuid inmiscuidos inmiscuida inmiscuidas
+precalentar precaliento precalientas precalienta precalentamos precalentáis
+precalientan precalenté precalentaste precalentó precalentasteis precalentaron
+precalentaba precalentabas precalentábamos precalentabais precalentaban
+precalentando precalentado precalentaré precalentarás precalentará
+precalentaremos precalentaréis precalentarán precalentaría precalentarías
+precalentaríamos precalentaríais precalentarían precaliente precalientes
+precalentés precalentemos precalentéis precalienten precalentase precalentases
+precalentáramos precalentásemos precalentarais precalentaseis precalentasen
+precalentares precalentaren precalentá precalentad precalentás precalentados
+precalentada precalentadas
+reabastecer reabastezco reabasteces reabastece reabastecemos reabastecéis
+reabastecen reabastecí reabasteciste reabasteció reabastecimos reabastecisteis
+reabastecieron reabastecía reabastecías reabastecíamos reabastecíais
+reabastecían reabasteciendo reabastecido reabasteceré reabastecerás
+reabastecerá reabasteceremos reabasteceréis reabastecerán reabastecería
+reabastecerías reabasteceríamos reabasteceríais reabastecerían reabastezca
+reabastezcas reabastezcamos reabastezcáis reabastezcan reabasteciera
+reabasteciese reabastecieras reabastecieses reabasteciéramos reabasteciésemos
+reabastecierais reabastecieseis reabastecieran reabasteciesen reabasteciere
+reabastecieres reabasteciéremos reabasteciereis reabastecieren reabasteced
+reabastecidos reabastecida reabastecidas
+reinvertir reinvierto reinviertes reinvierte reinvertimos reinvertís
+reinvierten reinvertí reinvertiste reinvirtió reinvertisteis reinvirtieron
+reinvertía reinvertías reinvertíamos reinvertíais reinvertían reinvirtiendo
+reinvertido reinvertiré reinvertirás reinvertirá reinvertiremos reinvertiréis
+reinvertirán reinvertiría reinvertirías reinvertiríamos reinvertiríais
+reinvertirían reinvierta reinviertas reinvirtamos reinvirtáis reinviertan
+reinvirtiera reinvirtiese reinvirtieras reinvirtieses reinvirtiéramos
+reinvirtiésemos reinvirtierais reinvirtieseis reinvirtieran reinvirtiesen
+reinvirtiere reinvirtieres reinvirtiéremos reinvirtiereis reinvirtieren
+reinvertid reinvertida reinvertidos reinvertidas

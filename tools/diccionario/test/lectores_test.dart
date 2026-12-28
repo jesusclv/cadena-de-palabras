@@ -33,6 +33,8 @@ void main() {
       '[',
       '${lexema('Q1321', 'Q1084', 'árbol', {'es': 'árboles', 'es-mx': 'arbolitos', 'fr': 'arbre'})},',
       '${lexema('Q1321', 'Q147276', 'México', {'es': 'México'})},',
+      '${lexema('Q1321', 'Q24905', 'reírse', {'es': 'río'})},',
+      '${lexema('Q1321', 'Q1084', 'arse', {})},',
       lexema('Q150', 'Q1084', 'maison', {'es': 'maisons'}),
       ']',
     ].join('\n');
@@ -40,7 +42,7 @@ void main() {
     final trozos = Stream.fromIterable(
         [for (final byte in bytes(volcado)) [byte]]);
     expect(await leerWikidata(trozos).toList(),
-        ['árbol', 'árboles', 'arbolitos']);
+        ['árbol', 'árboles', 'arbolitos', 'reírse', 'reír', 'río', 'arse']);
   });
 
   test('Wikidata: reúne los participios por su rasgo gramatical', () async {

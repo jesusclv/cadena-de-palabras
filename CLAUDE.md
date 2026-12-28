@@ -6,7 +6,7 @@ Un solo desarrollador. Primero Android; iOS después (I5).
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.5) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.7) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -29,8 +29,7 @@ Todo vive en este repositorio. La raíz es la app Flutter.
 - `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el resultado final.
 - `assets/diccionario/`: resultado de la herramienta: el diccionario completo compacto y la lista común del bot y las pistas.
   No se edita a mano.
-- `tools/diccionario/candidatas.txt`: palabras frecuentes que faltan, para que las revise el desarrollador. Llega en un PR posterior
-  al del diccionario. La herramienta no lo lee:
+- `tools/diccionario/candidatas.txt`: palabras frecuentes que faltan, para que las revise el desarrollador. La herramienta no lo lee:
   **ninguna palabra de Google Books Ngram entra al diccionario sin su revisión.**
 - `docs/especificacion.md`: la especificación.
 - `docs/fuentes_diccionario.md`: fuentes elegidas para el diccionario y sus motivos.
@@ -104,10 +103,10 @@ Hecho:
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
   `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
-- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 630,448 palabras (9.5 MB, con su frecuencia) y lista común
-  de 39,212 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
+- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 647,234 palabras (9.7 MB, con su frecuencia) y lista común
+  de 39,214 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 110 de 110, herramienta 59 de 59 y `npm test` 24 de 24.
+  motor 110 de 110, herramienta 61 de 61 y `npm test` 24 de 24.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

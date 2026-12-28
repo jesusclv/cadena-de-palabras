@@ -130,6 +130,7 @@ Cada fila tiene un valor propuesto, que es el que se usa en este documento. Camb
 | --- | --- | --- |
 | Longitud mínima | 3 letras | 2 letras (permite *yo*, *no*, *it*) |
 | Plurales y verbos conjugados | Se aceptan | Solo la forma de diccionario (singular, infinitivo) |
+| Verbos con pronombres pegados (*dámelo*, *hacerlo*) | No se aceptan si no están en las fuentes. El infinitivo con -se es la excepción, porque es la entrada del diccionario: valen las dos formas, *acurrucar* y *acurrucarse* (decidido el 27 de diciembre de 2026) | Se aceptan todos |
 | Nombres propios | Nombres de pila. En inglés, también días de la semana, meses, idiomas y nacionalidades (*monday*, *english*), que se escriben en minúscula como las demás palabras (decidido el 27 de diciembre de 2026) | También países y ciudades |
 | Tiempo por turno | 20 s, baja 1 s cada 5 palabras, mínimo 8 s | Fijo en 15 s |
 | Margen de latencia | 1 s | 1.5 s |
@@ -488,6 +489,7 @@ Lo siguiente es cerrar las decisiones abiertas y empezar I0 con el registro de h
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 0.7 | 27 de diciembre de 2026 | Infinitivos con -se: se aceptan las dos formas (3.3) |
 | 0.5 | 27 de diciembre de 2026 | Respaldo del bot y las pistas con la palabra más frecuente del diccionario completo, que ahora guarda la frecuencia (JR-15, JR-16, RF-38); vocabulario sexual y temas delicados fuera del bot y las pistas (3.3); días, meses, idiomas y nacionalidades en inglés (3.3) |
 | 0.4 | 27 de diciembre de 2026 | Campo `semilla` copiado del estado anterior a cada transición; algoritmo determinista compartido entre Dart y TypeScript (JR-18, mulberry32); mismo corte sin traslape para `pickDeadline`; ventana de presencia de 60 s tras aceptar un reto (JR-19); RF-22 avisa la aceptación; RF-23 pasa a Must |
 | 0.3 | 27 de diciembre de 2026 | Máquina de estados de la partida (3.4); contador `seq` y límites de tiempo sin traslape; opciones de letra deterministas con `pickDeadline`; normalización propia en Dart; doble archivo de diccionario; corrección del reloj del teléfono; arbitraje sin detener la partida; RF-36 a RF-39, RNF-19 y RNF-20; riesgo R-18 |

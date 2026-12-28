@@ -11,3 +11,57 @@ malgastar marear masajear moldear musitar nadar ofender patear percatar
 perforar planchar reclutar recobrar recompensar relampaguear remojar rondar
 saciar sepultar sudar susurrar tartamudear tejer torturar toser transpirar
 trasnochar trepar
+
+# Frecuentes en Google Books (1,000 usos o más del infinitivo, con o sin -se, y
+# al menos el 30 % de sus formas con 20 usos o más). Aprobados el 27 de diciembre
+# de 2026; los dudosos se revisan aparte.
+adecuar adueñar agriar amaestrar amasar amonestar anestesiar angustiar añorar
+apalear apretujar aquietar aquilatar arar arredrar arremeter aseverar atesorar
+atisbar atusar auditar autoevaluar avizorar babear balancear bambolear
+barruntar cabecear cacarear caldear canjear canturrear capitanear castrar
+catapultar centellear cerciorar chantajear chismorrear chutar codear cojear
+columbrar compenetrar computar concienciar concitar confortar congraciar
+conjuntar conmutar contonear contorsionar custodiar decomisar denigrar
+depreciar depurar desacelerar desagraviar desangrar descentrar desconcentrar
+descorrer desdibujar desembolsar desempaquetar desempolvar desenchufar
+desenmascarar desequilibrar desgañitar deshidratar deshonrar desmotivar
+desorientar desperezar despistar desprestigiar despuntar desquiciar desquitar
+destensar desternillar destetar desvivir detentar digitar diligenciar
+direccionar disociar distar domiciliar dorar dormitar duchar egresar elucubrar
+empaquetar empoderar encabritar encerar encestar encorvar encuestar endeudar
+enemistar enfundar engatusar engrasar enhebrar enjuiciar enlistar enraizar
+ensanchar ensartar enseñorear ensimismar entrometer escamotear escanciar
+escanear escaquear escasear espetar espirar espolvorear estresar estribar
+expeler expirar explayar expropiar fagocitar falsear fantasear filosofar
+flamear flanquear flaquear fletar fondear formatear forrar franquear frecuentar
+gestar gorjear granjear guerrear idear impacientar imperar impetrar inactivar
+incapacitar incordiar incubar indexar indultar infravalorar inmutar innovar
+inquietar instanciar intermediar irradiar libar licuar linchar listar macerar
+madurar malinterpretar mangonear maniatar martillear masacrar masturbar mesar
+minorar minusvalorar mordisquear morigerar muestrear multar mutar numerar
+obsequiar obviar ofertar oficiar olfatear olisquear ondear orear orquestar osar
+otear parafrasear parapetar parasitar parlamentar parlotear parodiar pastar
+pastorear patalear pausar pautar pedalear permear perseverar personar pestañear
+piar picotear pilotear piratear pitar plagiar presagiar prestigiar presupuestar
+privilegiar procrear propasar propender propulsar prosternar puntear querellar
+rabiar radiar reacomodar reactivar readaptar reajustar reasignar rebosar
+recalcular recapacitar recepcionar rechistar recidivar recolocar recomprar
+reconciliar reconectar reconfigurar reconfortar reconsiderar redecorar
+redimensionar redireccionar rediseñar reeditar reelaborar reemprender
+reequilibrar reevaluar refinanciar reformular regenerar regentar regodear
+reincorporar reingresar reinstaurar reintegrar reinventar relamer relinchar
+relumbrar remachar remedar rememorar remolonear renegociar rentar reordenar
+repintar replantear reposicionar repostar reprender reprochar reprogramar
+reptar repudiar repuntar reputar resituar revalorar revender reverberar
+reverenciar revisitar revolotear roturar sabotear salivar saltear sanear
+secuenciar secundar sedar segmentar sentenciar señorear sermonear simultanear
+sisear socorrer sombrear sondar sonrojar sorber soslayar subastar subcontratar
+sublevar suicidar supeditar supervisar suscitar taladrar tambalear tapiar
+tararear tasar techar teclear teletransportar tergiversar testimoniar timbrar
+tironear tontear torpedear traccionar tramitar transfigurar transmutar
+transparentar traquetear trastear tributar trocear trovar tutear vanagloriar
+viabilizar vivenciar
+
+# Wikidata lo tiene, pero escribe sus formas con el pronombre separado
+# (me endrogo), así que no se pueden leer.
+endrogar

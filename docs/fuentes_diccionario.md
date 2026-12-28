@@ -201,6 +201,7 @@ Tomadas el 27 de diciembre de 2026:
 | Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías, vocabulario sexual ni temas delicados (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
 | Vocabulario sexual no grosero | Igual que las groserías: el jugador puede usarlo; el bot y las pistas no (`exclusiones/sexual.txt` y `sexual_verbos.txt`) |
 | Temas delicados (*violación*, *suicidio*, *nazi*) | Igual que el vocabulario sexual: el jugador puede usarlos; el bot y las pistas no (`exclusiones/sensibles.txt` y `sensibles_verbos.txt`) |
+| Infinitivos con -se | Son la excepción a la regla de pronombres pegados: valen *acurrucar* y *acurrucarse*. Se aplica a los verbos que Wikidata registra con -se |
 | Participios | El femenino y los plurales se completan solo a partir de participios que ya están en Wikidata |
 | Nombres propios en inglés | Días, meses, idiomas y nacionalidades (`propias/ingles.txt`). Países y ciudades siguen fuera |
 | *Kike* y *Quique* | *Kike* queda excluido por ser un insulto antisemita en inglés; *Quique* se acepta |
@@ -214,39 +215,44 @@ Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 
 | Aporte | Palabras nuevas |
 | --- | --- |
-| Wikidata | 497,151 |
+| Wikidata | 497,309 |
 | Participios completados: femenino y plurales | 6,431 |
-| Lista propia: palabras | 863 |
-| Lista propia: verbos regulares, ya conjugados | 2,483 |
-| SCOWL | 111,588 |
+| Lista propia: palabras y verbos irregulares | 1,439 |
+| Lista propia: verbos regulares, ya conjugados | 18,595 |
+| SCOWL | 111,535 |
 | Lista propia: días, meses, idiomas y nacionalidades en inglés | 374 |
-| Nombres del INE y la SSA | 11,423 |
+| Nombres del INE y la SSA | 11,416 |
 | Lista propia: nombres | 199 |
 | Quitadas por odio | −64 |
-| **Diccionario** | **630,448** |
+| **Diccionario** | **647,234** |
 
-Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.5 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,212 palabras y pesa 0.5 MB.
+Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.7 MB. Incluye el nivel de frecuencia de cada
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,214 palabras y pesa 0.5 MB.
 
 Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 
 | Medida | Resultado | Límite |
 | --- | --- | --- |
-| Tamaño de los dos archivos | 10.0 MB; 2.9 MB comprimidos | 40 MB en memoria (RNF-03); 8 MB comprimidos (sección 2.4) |
+| Tamaño de los dos archivos | 10.2 MB; 2.9 MB comprimidos | 40 MB en memoria (RNF-03); 8 MB comprimidos (sección 2.4) |
 | Carga de los dos archivos, Dart compilado | 2 ms | 2 s (RNF-02) |
 | Carga del diccionario completo en TypeScript | 2 ms | — |
 | Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
 
-Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 630,448 palabras (RNF-19).
+Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 647,234 palabras (RNF-19).
 
 ### Cobertura
 
 - **A Wikidata le falta vocabulario corriente.** De 3,159 palabras cotidianas probadas faltaban unas 180, entre el 5 y el 6 %
   (*nadar*, *lavar*, *payaso*). Ya están en la lista propia.
-- **Candidatas:** con 10,000 apariciones o más en Ngram faltan 1,835 palabras que parecen válidas (*ignorante*, *tirano*, *ventanal*).
+- **Candidatas:** con 10,000 apariciones o más en Ngram faltan 1,625 palabras que parecen válidas (*ignorante*, *tirano*, *ventanal*).
   Por debajo de ese mínimo hay decenas de miles más, con mucho ruido. `dart run bin/candidatas.dart <mínimo>` genera otra tanda.
 - **Letras escasas:** la lista común no tiene palabras con ñ ni con x, y tiene 43 con z y 56 con y. El respaldo de JR-15 y JR-16
   cubre esos casos: una prueba comprueba que cada letra tiene más de 60 palabras utilizables, el máximo de una partida (JR-14).
+
+- **Verbos ausentes:** Wikidata no tiene algunos verbos, pronominales o no (*suicidar*, *supervisar*, *sonrojar*). De los que suman 1,000 usos
+  o más en Ngram se agregaron 354 regulares y 11 irregulares. Otros 41 dudosos esperan revisión en `candidatas.txt`.
+- **Pronombres separados:** de las 17,513 formas de Wikidata rechazadas por caracteres inválidos, 60 empiezan con *me*, *te*, *se*, *nos* u *os*:
+  56 son de *endrogarse* (*me endrogo*) y 4, de refranes. Por eso *endrogar* va en la lista propia y no hay una regla para las demás.
 
 ### Pendiente
 

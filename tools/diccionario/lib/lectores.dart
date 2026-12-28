@@ -16,6 +16,9 @@ const String _espanol = 'Q1321';
 /// Rasgo gramatical de los participios.
 const String _participio = 'Q814722';
 
+/// Categoría de los verbos.
+const String _verbo = 'Q24905';
+
 /// Categorías de Wikidata que no son palabras del idioma: nombres propios (los
 /// de pila vienen de otras fuentes y los demás no se admiten, sección 3.3),
 /// abreviaturas, partes de palabras y letras.
@@ -36,6 +39,9 @@ const Set<String> categoriasExcluidas = {
 
 /// Las formas en español de un volcado de lexemas de Wikidata, línea por línea.
 /// Reúne aparte los [participios], que Wikidata marca con un rasgo gramatical.
+///
+/// De un verbo pronominal, *acurrucarse*, da también el infinitivo sin -se
+/// (sección 3.3). Wikidata sí incluye sus demás formas.
 Stream<String> leerWikidata(Stream<List<int>> json,
     {Set<String>? participios}) async* {
   final lineas = json.transform(utf8.decoder).transform(const LineSplitter());
@@ -49,7 +55,13 @@ Stream<String> leerWikidata(Stream<List<int>> json,
         categoriasExcluidas.contains(lexema['lexicalCategory'])) {
       continue;
     }
-    yield* Stream.fromIterable(_enEspanol(lexema['lemmas']));
+    for (final lema in _enEspanol(lexema['lemmas'])) {
+      yield lema;
+      if (lexema['lexicalCategory'] == _verbo &&
+          RegExp(r'[aeií]rse$').hasMatch(lema)) {
+        yield lema.substring(0, lema.length - 2);
+      }
+    }
     for (final forma
         in (lexema['forms'] as List<dynamic>).cast<Map<String, dynamic>>()) {
       final textos = _enEspanol(forma['representations']);
