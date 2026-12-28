@@ -7,12 +7,16 @@ import '../l10n/textos.dart';
 /// Donde se escribe la palabra, con un botón «ñ» para quien usa el teclado en
 /// inglés, y el motivo si se rechaza (RF-16, JR-08).
 class CampoPalabra extends StatefulWidget {
-  /// Si ya arrancó el reloj del turno. Antes, el campo no se ve ni acepta
-  /// texto, pero abre el teclado para que esté listo desde el primer segundo.
+  /// Si le toca responder a la persona. Si no, el campo no se ve ni acepta
+  /// texto, pero deja abierto el teclado para que esté listo desde el primer
+  /// segundo del turno.
   final bool listo;
 
-  /// La letra objetivo, en mayúscula.
-  final String letra;
+  /// Cambia con cada turno, y entonces el campo se vacía.
+  final int turno;
+
+  /// La letra objetivo, o `null` si el bot aún no la elige.
+  final String? letra;
   final MotivoRechazo? rechazo;
 
   /// Devuelve si la palabra se aceptó.
@@ -21,6 +25,7 @@ class CampoPalabra extends StatefulWidget {
   const CampoPalabra({
     super.key,
     required this.listo,
+    required this.turno,
     required this.letra,
     required this.rechazo,
     required this.alEnviar,
@@ -33,6 +38,12 @@ class CampoPalabra extends StatefulWidget {
 class _CampoPalabraState extends State<CampoPalabra> {
   final _texto = TextEditingController();
   final _foco = FocusNode();
+
+  @override
+  void didUpdateWidget(CampoPalabra anterior) {
+    super.didUpdateWidget(anterior);
+    if (widget.turno != anterior.turno) _texto.clear();
+  }
 
   @override
   void dispose() {
@@ -97,7 +108,7 @@ class _CampoPalabraState extends State<CampoPalabra> {
                   onEditingComplete: () {},
                   onSubmitted: (_) => _enviar(),
                   decoration: InputDecoration(
-                    labelText: textos.palabraCon(widget.letra),
+                    labelText: textos.palabraCon(_letra),
                     border: const OutlineInputBorder(),
                     errorText: _motivo(textos),
                     errorMaxLines: 3,
@@ -131,11 +142,13 @@ class _CampoPalabraState extends State<CampoPalabra> {
     );
   }
 
+  String get _letra => widget.letra?.toUpperCase() ?? '';
+
   String? _motivo(Textos textos) => switch (widget.rechazo) {
     null => null,
     MotivoRechazo.caracteresInvalidos => textos.rechazoCaracteres,
     MotivoRechazo.muyCorta => textos.rechazoCorta(longitudMinima),
-    MotivoRechazo.letraIncorrecta => textos.rechazoLetra(widget.letra),
+    MotivoRechazo.letraIncorrecta => textos.rechazoLetra(_letra),
     MotivoRechazo.noEstaEnDiccionario => textos.rechazoDiccionario,
     MotivoRechazo.repetida => textos.rechazoRepetida,
   };

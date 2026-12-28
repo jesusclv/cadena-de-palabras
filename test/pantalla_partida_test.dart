@@ -1,5 +1,6 @@
 import 'package:cadena_de_palabras/app.dart';
 import 'package:cadena_de_palabras/l10n/textos.dart';
+import 'package:cadena_de_palabras/partida/controlador_partida.dart';
 import 'package:cadena_de_palabras/partida/pantalla_partida.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,8 +11,11 @@ import 'apoyo/diccionarios.dart';
 const _segundo = Duration(seconds: 1);
 
 void main() {
-  /// Ana elige la primera letra y Beto responde.
-  Future<void> abrir(WidgetTester tester) async {
+  Future<void> abrir(
+    WidgetTester tester, {
+    Jugador primerTurno = jugadorBot,
+    double fallo = 0,
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('es', 'MX'),
@@ -19,22 +23,36 @@ void main() {
         supportedLocales: Textos.supportedLocales,
         home: PantallaPartida(
           diccionario: diccionarioDePartida(),
-          primerTurno: Jugador.b,
-          nombres: const {Jugador.a: 'Ana', Jugador.b: 'Beto'},
+          bot: botDePrueba(fallo: fallo),
+          primerTurno: primerTurno,
         ),
       ),
     );
     await tester.pump();
   }
 
-  /// Ana elige [letra] y pasa la transición.
-  Future<void> llegarAlTurno(
-    WidgetTester tester, [
-    String letra = 'C c',
-  ]) async {
-    await tester.tap(find.widgetWithText(FilledButton, letra));
-    await tester.pump(const Duration(seconds: 3));
-    await tester.pump();
+  bool visible(Finder buscado) => buscado.evaluate().isNotEmpty;
+
+  /// Avanza hasta que aparezca [buscado].
+  Future<void> esperar(WidgetTester tester, Finder buscado) async {
+    await tester.pump(); // Que se vea lo que se acaba de tocar.
+    for (var i = 0; i < 300 && !visible(buscado); i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(buscado, findsOneWidget);
+  }
+
+  /// La persona elige la C, el bot juega y le toca responder a la persona.
+  /// Devuelve la letra que le tocó.
+  Future<String> llegarAMiTurno(WidgetTester tester) async {
+    await abrir(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'C c'));
+    await esperar(tester, find.text('Tu turno'));
+    final etiqueta = tester
+        .widget<TextField>(find.byType(TextField))
+        .decoration!
+        .labelText!;
+    return etiqueta[etiqueta.length - 1].toLowerCase();
   }
 
   Future<void> enviar(WidgetTester tester, String palabra) async {
@@ -46,9 +64,13 @@ void main() {
   TextEditingController campo(WidgetTester tester) =>
       tester.widget<TextField>(find.byType(TextField)).controller!;
 
-  testWidgets('elección, transición y turno (RF-12, RF-15)', (tester) async {
+  testWidgets('elección, turno del bot y turno de la persona (RF-15)', (
+    tester,
+  ) async {
     await abrir(tester);
-    expect(find.text('Ana, elige la letra para Beto'), findsOneWidget);
+    // El bot siempre aparece como bot, con su nivel (JR-16).
+    expect(find.text('Bot (Fácil)'), findsOneWidget);
+    expect(find.text('Elige la letra para el bot'), findsOneWidget);
     expect(find.text('8 s'), findsOneWidget);
     for (final letra in ['A a', 'C c', 'E e', 'N n']) {
       expect(find.widgetWithText(FilledButton, letra), findsOneWidget);
@@ -56,38 +78,49 @@ void main() {
 
     await tester.tap(find.widgetWithText(FilledButton, 'C c'));
     await tester.pump();
-    expect(find.text('Pasa el teléfono a Beto'), findsOneWidget);
-    expect(find.byType(TextField), findsNothing);
-    // La letra no se ve hasta que arranca el reloj.
-    expect(find.text('C c'), findsNothing);
-
-    await tester.pump(const Duration(seconds: 3));
-    expect(find.text('Turno de Beto'), findsOneWidget);
+    expect(find.text('Turno del bot'), findsOneWidget);
+    expect(find.text('El bot está pensando…'), findsOneWidget);
     expect(find.text('C c'), findsOneWidget);
     expect(find.text('20 s'), findsOneWidget);
-    expect(find.text('Palabras usadas: 0 de 60'), findsOneWidget);
-    await tester.pump(_segundo);
-    expect(find.text('19 s'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
 
-    await enviar(tester, 'cbaa');
-    expect(find.text('Pasa el teléfono a Ana'), findsOneWidget);
+    await esperar(tester, find.text('Tu turno'));
+    expect(find.textContaining('El bot jugó «c'), findsOneWidget);
     expect(find.text('4 puntos'), findsOneWidget);
-    await tester.pump(const Duration(seconds: 3));
-    expect(find.text('A a'), findsOneWidget);
-    expect(find.widgetWithText(Chip, 'cbaa'), findsOneWidget);
+    expect(find.byType(Chip), findsOneWidget);
     expect(find.text('Palabras usadas: 1 de 60'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('si el bot elige la letra, sus botones no se tocan', (
+    tester,
+  ) async {
+    await abrir(tester, primerTurno: persona);
+    expect(find.text('El bot está eligiendo tu letra…'), findsOneWidget);
+    final boton = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'C c'),
+    );
+    expect(boton.onPressed, isNull);
+    await esperar(tester, find.text('Tu turno'));
+    expect(find.textContaining('El bot jugó'), findsNothing);
   });
 
   testWidgets('dice por qué rechaza cada palabra (JR-04, JR-08)', (
     tester,
   ) async {
-    await abrir(tester);
-    await llegarAlTurno(tester);
+    final letra = await llegarAMiTurno(tester);
+    final otra = letra == 'a' ? 'c' : 'a';
+    final usada = tester
+        .widget<Text>(
+          find.descendant(of: find.byType(Chip), matching: find.byType(Text)),
+        )
+        .data!;
     for (final (palabra, motivo) in [
-      ('c4sa', 'Usa solo letras, sin espacios ni signos.'),
-      ('ca', 'Debe tener 3 letras o más.'),
-      ('abaa', 'Debe empezar con C.'),
-      ('cxyz', 'No está en el diccionario.'),
+      ('${letra}4sa', 'Usa solo letras, sin espacios ni signos.'),
+      ('${letra}a', 'Debe tener 3 letras o más.'),
+      ('${otra}baa', 'Debe empezar con ${letra.toUpperCase()}.'),
+      ('${letra}xyz', 'No está en el diccionario.'),
+      if (usada.startsWith(letra)) (usada, 'Ya se usó en esta partida.'),
     ]) {
       await enviar(tester, palabra);
       expect(find.text(motivo), findsOneWidget, reason: palabra);
@@ -97,20 +130,41 @@ void main() {
         TextSelection(baseOffset: 0, extentOffset: palabra.length),
       );
     }
+  });
 
-    await enviar(tester, 'cbac');
-    await tester.pump(const Duration(seconds: 3));
-    await tester.pump();
-    await enviar(tester, 'cbac');
-    expect(find.text('Ya se usó en esta partida.'), findsOneWidget);
+  testWidgets('rechaza una palabra repetida (JR-04 e)', (tester) async {
+    await llegarAMiTurno(tester);
+    // El bot responde a la misma letra: se repite la palabra anterior.
+    for (var i = 0; i < 20; i++) {
+      final etiqueta = tester
+          .widget<TextField>(find.byType(TextField))
+          .decoration!
+          .labelText!;
+      final letra = etiqueta[etiqueta.length - 1].toLowerCase();
+      final usadas = [
+        for (final chip in tester.widgetList<Chip>(find.byType(Chip)))
+          (chip.label as Text).data!,
+      ];
+      final repetida = usadas.where((p) => p.startsWith(letra)).firstOrNull;
+      if (repetida != null) {
+        await enviar(tester, repetida);
+        expect(find.text('Ya se usó en esta partida.'), findsOneWidget);
+        return;
+      }
+      final libre = [
+        for (final media in 'bdfghjklm'.split('')) '$letra${media}a$letra',
+      ].firstWhere((p) => !usadas.contains(p));
+      await enviar(tester, libre);
+      await esperar(tester, find.text('Tu turno'));
+    }
+    fail('Ninguna letra se repitió.');
   });
 
   group('botón ñ', () {
     final boton = find.widgetWithText(OutlinedButton, 'ñ');
 
     testWidgets('inserta la ñ en el cursor', (tester) async {
-      await abrir(tester);
-      await llegarAlTurno(tester);
+      await llegarAMiTurno(tester);
       await tester.enterText(find.byType(TextField), 'caa');
       campo(tester).selection = const TextSelection.collapsed(offset: 2);
       await tester.pump();
@@ -121,16 +175,10 @@ void main() {
       // El cursor queda después de la ñ y el teclado sigue abierto.
       expect(campo(tester).selection, const TextSelection.collapsed(offset: 3));
       expect(tester.testTextInput.isVisible, isTrue);
-
-      // Y la palabra vale.
-      await tester.tap(find.text('Enviar'));
-      await tester.pump();
-      expect(find.text('Pasa el teléfono a Ana'), findsOneWidget);
     });
 
     testWidgets('con el campo vacío, la escribe al principio', (tester) async {
-      await abrir(tester);
-      await llegarAlTurno(tester);
+      await llegarAMiTurno(tester);
       await tester.tap(boton);
       await tester.pump();
       expect(campo(tester).text, 'ñ');
@@ -138,8 +186,7 @@ void main() {
     });
 
     testWidgets('reemplaza lo seleccionado', (tester) async {
-      await abrir(tester);
-      await llegarAlTurno(tester);
+      await llegarAMiTurno(tester);
       await tester.enterText(find.byType(TextField), 'canna');
       campo(tester).selection = const TextSelection(
         baseOffset: 4,
@@ -152,61 +199,66 @@ void main() {
     });
   });
 
-  testWidgets('el teclado se abre en la transición, pero no escribe', (
+  testWidgets('el teclado sigue abierto en el turno del bot, sin escribir', (
     tester,
   ) async {
-    await abrir(tester);
-    expect(tester.testTextInput.isVisible, isFalse);
-    await tester.tap(find.widgetWithText(FilledButton, 'C c'));
-    await tester.pump();
-    await tester.pump();
+    final letra = await llegarAMiTurno(tester);
     expect(tester.testTextInput.isVisible, isTrue);
-    // Nada de lo que se escriba o envíe antes del turno cuenta.
-    tester.testTextInput.enterText('cbaa');
+    await enviar(tester, '${letra}maa');
+    expect(find.text('Turno del bot'), findsOneWidget);
+    expect(tester.testTextInput.isVisible, isTrue);
+
+    // Lo que se escriba o envíe en el turno del bot no cuenta.
+    tester.testTextInput.enterText('caña');
     await tester.testTextInput.receiveAction(TextInputAction.send);
     await tester.pump();
-    expect(find.text('Pasa el teléfono a Beto'), findsOneWidget);
-
-    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('Turno del bot'), findsOneWidget);
+    await esperar(tester, find.text('Tu turno'));
     expect(campo(tester).text, isEmpty);
     expect(tester.testTextInput.isVisible, isTrue);
-    tester.testTextInput.enterText('cbaa');
-    await tester.testTextInput.receiveAction(TextInputAction.send);
-    await tester.pump();
-    expect(find.text('Pasa el teléfono a Ana'), findsOneWidget);
   });
 
   testWidgets('el teclado no corrige ni sugiere', (tester) async {
-    await abrir(tester);
-    await llegarAlTurno(tester);
+    await llegarAMiTurno(tester);
     final texto = tester.widget<TextField>(find.byType(TextField));
     expect(texto.autocorrect, isFalse);
     expect(texto.enableSuggestions, isFalse);
   });
 
-  testWidgets('sin responder se pierden las 3 vidas y termina (JR-12)', (
+  testWidgets('sin responder se pierden las 3 vidas (JR-11, JR-12)', (
     tester,
   ) async {
-    await abrir(tester);
-    await llegarAlTurno(tester);
-    await tester.pump(const Duration(seconds: 20));
-    expect(
-      find.text('Se acabó el tiempo. Beto pierde una vida.'),
-      findsOneWidget,
-    );
-    expect(find.text('Beto, elige la letra para Ana'), findsOneWidget);
-
-    // Nadie vuelve a tocar el teléfono: pierden vidas por turnos.
-    for (
-      var i = 0;
-      i < 200 && find.text('Jugar otra vez').evaluate().isEmpty;
-      i++
-    ) {
+    await abrir(tester, primerTurno: persona);
+    await esperar(tester, find.text('Se acabó el tiempo. Pierdes una vida.'));
+    expect(find.text('Elige la letra para el bot'), findsOneWidget);
+    for (var i = 0; i < 200 && !visible(find.text('Ganó el bot')); i++) {
       await tester.pump(_segundo);
     }
-    expect(find.text('¡Gana Ana!'), findsOneWidget);
-    expect(find.text('Beto se quedó sin vidas.'), findsOneWidget);
+    expect(find.text('Ganó el bot'), findsOneWidget);
+    expect(find.text('Te quedaste sin vidas.'), findsOneWidget);
     expect(find.byTooltip('Rendirse'), findsNothing);
+  });
+
+  testWidgets('si el bot se queda sin tiempo pierde sus vidas (JR-16)', (
+    tester,
+  ) async {
+    await abrir(tester, fallo: 1);
+    await tester.tap(find.widgetWithText(FilledButton, 'C c'));
+    for (var vida = 0; vida < 2; vida++) {
+      await esperar(
+        tester,
+        find.text('Al bot se le acabó el tiempo y pierde una vida.'),
+      );
+      await esperar(tester, find.text('Tu turno'));
+      final etiqueta = tester
+          .widget<TextField>(find.byType(TextField))
+          .decoration!
+          .labelText!;
+      final letra = etiqueta[etiqueta.length - 1].toLowerCase();
+      await enviar(tester, '$letra${vida == 0 ? 'b' : 'd'}aa');
+    }
+    await esperar(tester, find.text('¡Ganaste!'));
+    expect(find.text('El bot se quedó sin vidas.'), findsOneWidget);
   });
 
   group('rendirse (RF-10)', () {
@@ -214,24 +266,24 @@ void main() {
       await abrir(tester);
       await tester.tap(find.byTooltip('Rendirse'));
       await tester.pump(_segundo);
-      expect(find.text('¿Te rindes, Ana?'), findsOneWidget);
+      expect(find.text('¿Te rindes?'), findsOneWidget);
       await tester.tap(find.text('Cancelar'));
       await tester.pump(_segundo);
-      expect(find.text('Ana, elige la letra para Beto'), findsOneWidget);
+      expect(find.text('Elige la letra para el bot'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Rendirse'));
       await tester.pump(_segundo);
       await tester.tap(find.widgetWithText(FilledButton, 'Rendirse'));
       await tester.pumpAndSettle();
-      expect(find.text('¡Gana Beto!'), findsOneWidget);
-      expect(find.text('Ana se rindió.'), findsOneWidget);
+      expect(find.text('Ganó el bot'), findsOneWidget);
+      expect(find.text('Te rendiste.'), findsOneWidget);
     });
 
     testWidgets('el botón Atrás también pregunta', (tester) async {
       await abrir(tester);
       await tester.binding.handlePopRoute();
       await tester.pump(_segundo);
-      expect(find.text('¿Te rindes, Ana?'), findsOneWidget);
+      expect(find.text('¿Te rindes?'), findsOneWidget);
     });
 
     testWidgets('la pregunta no detiene el reloj y se cierra si termina', (
@@ -242,7 +294,7 @@ void main() {
       for (var i = 0; i < 250; i++) {
         await tester.pump(_segundo);
       }
-      expect(find.text('¿Te rindes, Ana?'), findsNothing);
+      expect(find.text('¿Te rindes?'), findsNothing);
       expect(find.text('Jugar otra vez'), findsOneWidget);
     });
   });
@@ -254,33 +306,30 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(CadenaDePalabras(carga: await cargaLista()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Dos jugadores en este teléfono'));
+    await tester.tap(find.text('Jugar contra el bot'));
     await tester.pumpAndSettle();
-
-    // Un nombre escrito y otro predeterminado.
-    await tester.enterText(find.byType(TextField).first, '  Ana ');
+    for (final nivel in ['Fácil', 'Medio', 'Difícil']) {
+      expect(find.text(nivel), findsOneWidget);
+    }
+    await tester.tap(find.text('Difícil'));
     await tester.pump();
-    final sorteo = find.textContaining('elige la primera letra');
     expect(
-      tester.widget<Text>(sorteo).data,
-      anyOf(
-        startsWith('Ana elige la primera letra y Jugador 2 responde.'),
-        startsWith('Jugador 2 elige la primera letra y Ana responde.'),
-      ),
+      find.textContaining(RegExp('eliges? la primera letra|elige la primera')),
+      findsOneWidget,
     );
 
     // El diccionario de esta prueba no tiene letras viables: termina enseguida.
     await tester.tap(find.text('Empezar'));
     await tester.pumpAndSettle();
     expect(find.text('Empate'), findsOneWidget);
+    expect(find.text('Bot (Difícil)'), findsOneWidget);
 
+    // Conserva el nivel.
     await tester.tap(find.text('Jugar otra vez'));
     await tester.pumpAndSettle();
-    expect(find.text('Empezar'), findsOneWidget);
-    expect(find.text('  Ana '), findsOneWidget);
-
     await tester.tap(find.text('Empezar'));
     await tester.pumpAndSettle();
+    expect(find.text('Bot (Difícil)'), findsOneWidget);
     await tester.tap(find.text('Volver al inicio'));
     await tester.pumpAndSettle();
     expect(find.text('Licencias'), findsOneWidget);
@@ -306,14 +355,19 @@ void main() {
     tester,
   ) async {
     final semantica = tester.ensureSemantics();
+    Future<void> comprobar() async {
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    }
+
     await abrir(tester);
-    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    await expectLater(tester, meetsGuideline(textContrastGuideline));
-    await llegarAlTurno(tester);
-    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    await comprobar();
+    await tester.tap(find.widgetWithText(FilledButton, 'C c'));
+    await tester.pump(_segundo);
+    await comprobar();
+    await esperar(tester, find.text('Tu turno'));
+    await comprobar();
     semantica.dispose();
   });
 }

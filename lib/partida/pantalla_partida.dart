@@ -7,20 +7,21 @@ import '../l10n/textos.dart';
 import 'campo_palabra.dart';
 import 'controlador_partida.dart';
 import 'marcador.dart';
+import 'nivel.dart';
 
-/// Una partida entre dos personas en este teléfono (RF-12, RF-15).
+/// Una partida contra el bot (RF-14, RF-15).
 ///
-/// Al cerrarse devuelve `true` si quieren jugar otra vez.
+/// Al cerrarse devuelve `true` si la persona quiere jugar otra vez.
 class PantallaPartida extends StatefulWidget {
   final Diccionario diccionario;
+  final Bot bot;
   final Jugador primerTurno;
-  final Map<Jugador, String> nombres;
 
   const PantallaPartida({
     super.key,
     required this.diccionario,
+    required this.bot,
     required this.primerTurno,
-    required this.nombres,
   });
 
   @override
@@ -36,6 +37,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
   void initState() {
     super.initState();
     _controlador = ControladorPartida(
+      bot: widget.bot,
       diccionario: widget.diccionario,
       primerTurno: widget.primerTurno,
     )..addListener(_cerrarConfirmacion);
@@ -52,20 +54,17 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     super.dispose();
   }
 
-  String _nombre(Jugador jugador) => widget.nombres[jugador]!;
-
-  /// Pregunta a quien tiene el teléfono si se rinde (RF-10). El reloj no se
-  /// detiene, para que abrir la pregunta no sirva de pausa.
+  /// Pregunta antes de rendirse (RF-10). El reloj no se detiene, para que abrir
+  /// la pregunta no sirva de pausa.
   Future<void> _confirmarRendicion() async {
-    final quien = _controlador.activo;
     _confirmando = true;
     final seRinde = await showDialog<bool>(
       context: context,
       builder: (context) {
         final textos = Textos.of(context);
         return AlertDialog(
-          title: Text(textos.rendirsePregunta(_nombre(quien))),
-          content: Text(textos.rendirseDetalle(_nombre(quien.rival))),
+          title: Text(textos.rendirsePregunta),
+          content: Text(textos.rendirseDetalle),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
@@ -80,12 +79,12 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       },
     );
     _confirmando = false;
-    if (mounted && (seRinde ?? false)) _controlador.rendirse(quien);
+    if (mounted && (seRinde ?? false)) _controlador.rendirse();
   }
 
   /// Si la partida termina con la pregunta abierta, ya no tiene sentido.
   void _cerrarConfirmacion() {
-    if (_confirmando && _controlador.fase == FasePartida.terminada) {
+    if (_confirmando && _controlador.terminada) {
       _confirmando = false;
       Navigator.of(context).pop(false);
     }
@@ -96,7 +95,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     listenable: _controlador,
     builder: (context, _) {
       final textos = Textos.of(context);
-      final terminada = _controlador.fase == FasePartida.terminada;
+      final terminada = _controlador.terminada;
       return PopScope<bool>(
         canPop: terminada,
         onPopInvokedWithResult: (salio, _) {
@@ -107,8 +106,10 @@ class _PantallaPartidaState extends State<PantallaPartida> {
             automaticallyImplyLeading: false,
             title: Text(
               terminada
-                  ? textos.juegoLocal
-                  : textos.turnoDe(_nombre(_controlador.activo)),
+                  ? textos.partidaTerminada
+                  : _controlador.activo == persona
+                  ? textos.tuTurno
+                  : textos.turnoDelBot,
             ),
             actions: [
               if (!terminada)
@@ -125,16 +126,26 @@ class _PantallaPartidaState extends State<PantallaPartida> {
               children: [
                 Marcador(
                   partida: _controlador.partida,
-                  nombres: widget.nombres,
+                  nombres: {
+                    persona: textos.tu,
+                    jugadorBot: textos.bot(widget.bot.nivel.nombre(textos)),
+                  },
                   activo: terminada ? null : _controlador.activo,
                 ),
                 const SizedBox(height: 16),
-                ...switch (_controlador.fase) {
-                  FasePartida.eligiendoLetra => _eleccion(context, textos),
-                  FasePartida.transicion => _transicion(context, textos),
-                  FasePartida.turno => _turno(context, textos),
-                  FasePartida.terminada => _resultado(context, textos),
+                ...switch (_controlador.partida.estado) {
+                  EstadoPartida.eligiendoLetra => _eleccion(context, textos),
+                  EstadoPartida.jugando => _turno(context, textos),
+                  EstadoPartida.terminada => _resultado(context, textos),
                 },
+                // Mientras actúa el bot el campo no se ve, pero mantiene
+                // abierto el teclado para el turno siguiente.
+                if (!terminada && !_controlador.eligeLaPersona) _campo(),
+                if (_controlador.partida.estado !=
+                    EstadoPartida.eligiendoLetra) ...[
+                  const SizedBox(height: 24),
+                  ..._palabras(context, textos),
+                ],
               ],
             ),
           ),
@@ -145,24 +156,27 @@ class _PantallaPartidaState extends State<PantallaPartida> {
 
   List<Widget> _eleccion(BuildContext context, Textos textos) {
     final partida = _controlador.partida;
-    final elige = _nombre(partida.eligeLetra);
+    final elijo = _controlador.eligeLaPersona;
     return [
       // Después de la primera, solo se elige letra tras perder una vida, y
       // elige quien la perdió (JR-11).
       if (partida.seq > 1) ...[
         Semantics(
           liveRegion: true,
-          child: Text(textos.perdioVida(elige), textAlign: .center),
+          child: Text(
+            elijo ? textos.perdisteVida : textos.botPerdioVida,
+            textAlign: .center,
+          ),
         ),
         const SizedBox(height: 16),
       ],
       Text(
-        textos.eligeLetra(elige, _nombre(partida.turnoDe)),
+        elijo ? textos.eligeLetra : textos.botEligeLetra,
         style: Theme.of(context).textTheme.titleLarge,
         textAlign: .center,
       ),
       const SizedBox(height: 8),
-      CuentaRegresiva(_controlador.segundos),
+      CuentaRegresiva(_controlador.segundos, urgente: elijo),
       const SizedBox(height: 16),
       Wrap(
         alignment: .center,
@@ -176,7 +190,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
                 padding: const .symmetric(horizontal: 8),
                 textStyle: Theme.of(context).textTheme.headlineMedium,
               ),
-              onPressed: () => _controlador.elegirLetra(letra),
+              onPressed: elijo ? () => _controlador.elegirLetra(letra) : null,
               child: LetraGrande(letra),
             ),
         ],
@@ -184,56 +198,51 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     ];
   }
 
-  // No muestra la letra: se ve cuando arranca el reloj, y así los 3 s no son
-  // tiempo extra para pensar.
-  List<Widget> _transicion(BuildContext context, Textos textos) => [
-    _campo(listo: false),
-    const SizedBox(height: 32),
-    const Icon(Icons.phonelink_ring_outlined, size: 64),
-    const SizedBox(height: 16),
-    Semantics(
-      liveRegion: true,
-      child: Text(
-        textos.pasaTelefono(_nombre(_controlador.activo)),
-        style: Theme.of(context).textTheme.headlineMedium,
-        textAlign: .center,
-      ),
-    ),
-    const SizedBox(height: 16),
-    CuentaRegresiva(_controlador.segundos, urgente: false),
-  ];
-
   List<Widget> _turno(BuildContext context, Textos textos) {
-    final partida = _controlador.partida;
+    final respondo = _controlador.respondeLaPersona;
+    final palabraDelBot = _controlador.palabraDelBot;
+    final aviso = !respondo
+        ? textos.botPiensa
+        : palabraDelBot == null
+        ? null
+        : textos.botJugo(palabraDelBot);
     return [
+      if (aviso != null)
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            aviso,
+            style: Theme.of(context).textTheme.titleMedium,
+            textAlign: .center,
+          ),
+        ),
       // Con letra muy grande, la cuenta regresiva baja de línea (RNF-14).
       Wrap(
         alignment: .spaceEvenly,
         crossAxisAlignment: .center,
         children: [
           LetraGrande(
-            partida.letraObjetivo!,
+            _controlador.partida.letraObjetivo!,
             style: Theme.of(context).textTheme.displayLarge,
           ),
-          CuentaRegresiva(_controlador.segundos),
+          CuentaRegresiva(_controlador.segundos, urgente: respondo),
         ],
       ),
       const SizedBox(height: 16),
-      _campo(listo: true),
-      const SizedBox(height: 24),
-      ..._palabras(context, textos),
     ];
   }
 
-  /// El campo es el mismo en la transición y en el turno, y uno nuevo y vacío
-  /// en el siguiente.
-  Widget _campo({required bool listo}) => CampoPalabra(
-    key: ValueKey(_controlador.partida.seq),
-    listo: listo,
-    letra: _controlador.partida.letraObjetivo!.toUpperCase(),
-    rechazo: _controlador.rechazo,
-    alEnviar: _controlador.jugar,
-  );
+  Widget _campo() {
+    final partida = _controlador.partida;
+    return CampoPalabra(
+      key: const ValueKey(CampoPalabra),
+      listo: _controlador.respondeLaPersona,
+      turno: partida.seq,
+      letra: partida.letraObjetivo,
+      rechazo: _controlador.rechazo,
+      alEnviar: _controlador.jugar,
+    );
+  }
 
   List<Widget> _resultado(BuildContext context, Textos textos) {
     final partida = _controlador.partida;
@@ -242,15 +251,20 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       Semantics(
         liveRegion: true,
         child: Text(
-          ganador == null ? textos.empate : textos.gana(_nombre(ganador)),
+          switch (ganador) {
+            null => textos.empate,
+            persona => textos.ganaste,
+            _ => textos.ganoElBot,
+          },
           style: Theme.of(context).textTheme.headlineLarge,
           textAlign: .center,
         ),
       ),
       const SizedBox(height: 8),
       Text(switch (motivo) {
-        MotivoFin.sinVidas => textos.finSinVidas(_nombre(ganador!.rival)),
-        MotivoFin.rendicion => textos.finRendicion(_nombre(ganador!.rival)),
+        MotivoFin.sinVidas when ganador == persona => textos.finBotSinVidas,
+        MotivoFin.sinVidas => textos.finSinVidas,
+        MotivoFin.rendicion => textos.finRendicion,
         MotivoFin.limiteDePalabras => textos.finLimite(
           partida.configuracion.limiteDePalabras,
         ),
@@ -266,8 +280,6 @@ class _PantallaPartidaState extends State<PantallaPartida> {
         onPressed: () => Navigator.of(context).pop(false),
         child: Text(textos.volverInicio),
       ),
-      const SizedBox(height: 24),
-      ..._palabras(context, textos),
     ];
   }
 

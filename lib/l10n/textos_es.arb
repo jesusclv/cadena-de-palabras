@@ -56,81 +56,9 @@
   "@licenciaCortesia": {
     "description": "Atribución por cortesía. El texto aprobado está en docs/licencias_diccionario.md."
   },
-  "dosJugadores": "Dos jugadores en este teléfono",
-  "@dosJugadores": {
-    "description": "Botón de la pantalla de inicio (RF-12)."
-  },
-  "juegoLocal": "Juego local",
-  "@juegoLocal": {
-    "description": "Título de la pantalla donde se escriben los nombres."
-  },
-  "jugador": "Jugador {numero}",
-  "@jugador": {
-    "description": "Nombre predeterminado y etiqueta del campo del nombre.",
-    "placeholders": {
-      "numero": {
-        "type": "int"
-      }
-    }
-  },
-  "nombresOpcionales": "Los nombres son opcionales.",
-  "@nombresOpcionales": {
-    "description": "Preparación de la partida local."
-  },
-  "primeraLetra": "{elige} elige la primera letra y {responde} responde. Dale el teléfono a {elige}.",
-  "@primeraLetra": {
-    "description": "Preparación: quién elige la primera letra (JR-01, JR-02).",
-    "placeholders": {
-      "elige": {
-        "type": "String"
-      },
-      "responde": {
-        "type": "String"
-      }
-    }
-  },
   "empezar": "Empezar",
   "@empezar": {
     "description": "Botón que inicia la partida y su reloj."
-  },
-  "eligeLetra": "{elige}, elige la letra para {responde}",
-  "@eligeLetra": {
-    "description": "Elección entre 4 letras (JR-02).",
-    "placeholders": {
-      "elige": {
-        "type": "String"
-      },
-      "responde": {
-        "type": "String"
-      }
-    }
-  },
-  "perdioVida": "Se acabó el tiempo. {nombre} pierde una vida.",
-  "@perdioVida": {
-    "description": "Aviso antes de elegir letra (JR-11).",
-    "placeholders": {
-      "nombre": {
-        "type": "String"
-      }
-    }
-  },
-  "pasaTelefono": "Pasa el teléfono a {nombre}",
-  "@pasaTelefono": {
-    "description": "Transición de 3 s entre turnos (RF-12).",
-    "placeholders": {
-      "nombre": {
-        "type": "String"
-      }
-    }
-  },
-  "turnoDe": "Turno de {nombre}",
-  "@turnoDe": {
-    "description": "Título durante el turno.",
-    "placeholders": {
-      "nombre": {
-        "type": "String"
-      }
-    }
   },
   "palabraCon": "Palabra con {letra}",
   "@palabraCon": {
@@ -226,54 +154,9 @@
   "@rendirse": {
     "description": "Botón para rendirse (RF-10)."
   },
-  "rendirsePregunta": "¿Te rindes, {nombre}?",
-  "@rendirsePregunta": {
-    "description": "Confirmación antes de rendirse.",
-    "placeholders": {
-      "nombre": {
-        "type": "String"
-      }
-    }
-  },
-  "rendirseDetalle": "{rival} gana la partida. El reloj sigue corriendo mientras decides.",
-  "@rendirseDetalle": {
-    "description": "Confirmación antes de rendirse.",
-    "placeholders": {
-      "rival": {
-        "type": "String"
-      }
-    }
-  },
-  "gana": "¡Gana {nombre}!",
-  "@gana": {
-    "description": "Resultado.",
-    "placeholders": {
-      "nombre": {
-        "type": "String"
-      }
-    }
-  },
   "empate": "Empate",
   "@empate": {
     "description": "Resultado (JR-14)."
-  },
-  "finSinVidas": "{nombre} se quedó sin vidas.",
-  "@finSinVidas": {
-    "description": "Por qué terminó (JR-12).",
-    "placeholders": {
-      "nombre": {
-        "type": "String"
-      }
-    }
-  },
-  "finRendicion": "{nombre} se rindió.",
-  "@finRendicion": {
-    "description": "Por qué terminó (JR-12).",
-    "placeholders": {
-      "nombre": {
-        "type": "String"
-      }
-    }
   },
   "finLimite": "Llegaron a {limite} palabras.",
   "@finLimite": {
@@ -295,5 +178,115 @@
   "volverInicio": "Volver al inicio",
   "@volverInicio": {
     "description": "Botón del resultado."
+  },
+  "jugarContraBot": "Jugar contra el bot",
+  "@jugarContraBot": {
+    "description": "Botón de la pantalla de inicio y título de la preparación (RF-14)."
+  },
+  "nivelDelBot": "Nivel del bot",
+  "@nivelDelBot": {
+    "description": "Preparación: elección del nivel (RF-14)."
+  },
+  "nivelFacil": "Fácil",
+  "@nivelFacil": {
+    "description": "Nivel del bot."
+  },
+  "nivelMedio": "Medio",
+  "@nivelMedio": {
+    "description": "Nivel del bot."
+  },
+  "nivelDificil": "Difícil",
+  "@nivelDificil": {
+    "description": "Nivel del bot."
+  },
+  "primeraLetraPersona": "Tú eliges la primera letra y el bot responde. Tienes 8 segundos para elegirla.",
+  "@primeraLetraPersona": {
+    "description": "Preparación, si la persona elige la primera letra (JR-01, JR-02)."
+  },
+  "primeraLetraBot": "El bot elige la primera letra y tú respondes.",
+  "@primeraLetraBot": {
+    "description": "Preparación, si el bot elige la primera letra (JR-01, JR-02)."
+  },
+  "tu": "Tú",
+  "@tu": {
+    "description": "Nombre de la persona en el marcador."
+  },
+  "bot": "Bot ({nivel})",
+  "@bot": {
+    "description": "Nombre del bot en el marcador. Siempre debe decir que es un bot (JR-16).",
+    "placeholders": {
+      "nivel": {
+        "type": "String"
+      }
+    }
+  },
+  "tuTurno": "Tu turno",
+  "@tuTurno": {
+    "description": "Título cuando la persona elige letra o responde."
+  },
+  "turnoDelBot": "Turno del bot",
+  "@turnoDelBot": {
+    "description": "Título cuando el bot elige letra o responde."
+  },
+  "partidaTerminada": "Partida terminada",
+  "@partidaTerminada": {
+    "description": "Título del resultado."
+  },
+  "eligeLetra": "Elige la letra para el bot",
+  "@eligeLetra": {
+    "description": "Elección entre 4 letras (JR-02)."
+  },
+  "botEligeLetra": "El bot está eligiendo tu letra…",
+  "@botEligeLetra": {
+    "description": "Elección entre 4 letras (JR-02)."
+  },
+  "perdisteVida": "Se acabó el tiempo. Pierdes una vida.",
+  "@perdisteVida": {
+    "description": "Aviso antes de elegir letra (JR-11)."
+  },
+  "botPerdioVida": "Al bot se le acabó el tiempo y pierde una vida.",
+  "@botPerdioVida": {
+    "description": "Aviso mientras el bot elige letra (JR-11)."
+  },
+  "botPiensa": "El bot está pensando…",
+  "@botPiensa": {
+    "description": "Durante el turno del bot."
+  },
+  "botJugo": "El bot jugó «{palabra}».",
+  "@botJugo": {
+    "description": "Durante el turno de la persona.",
+    "placeholders": {
+      "palabra": {
+        "type": "String"
+      }
+    }
+  },
+  "rendirsePregunta": "¿Te rindes?",
+  "@rendirsePregunta": {
+    "description": "Confirmación antes de rendirse (RF-10)."
+  },
+  "rendirseDetalle": "El bot gana la partida. El reloj sigue corriendo mientras decides.",
+  "@rendirseDetalle": {
+    "description": "Confirmación antes de rendirse."
+  },
+  "ganaste": "¡Ganaste!",
+  "@ganaste": {
+    "description": "Resultado."
+  },
+  "ganoElBot": "Ganó el bot",
+  "@ganoElBot": {
+    "description": "Resultado."
+  },
+  "finSinVidas": "Te quedaste sin vidas.",
+  "@finSinVidas": {
+    "description": "Por qué terminó (JR-12)."
+  },
+  "finBotSinVidas": "El bot se quedó sin vidas.",
+  "@finBotSinVidas": {
+    "description": "Por qué terminó (JR-12)."
+  },
+  "finRendicion": "Te rendiste.",
+  "@finRendicion": {
+    "description": "Por qué terminó (JR-12)."
   }
 }

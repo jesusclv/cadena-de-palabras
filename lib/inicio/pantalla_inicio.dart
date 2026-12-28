@@ -4,7 +4,7 @@ import '../diccionario/carga_diccionario.dart';
 import '../l10n/textos.dart';
 import '../partida/pantalla_preparacion.dart';
 
-/// Primera pantalla. El modo contra el bot llega con RF-14.
+/// Primera pantalla. Los retos y el rival al azar llegan con RF-08.
 class PantallaInicio extends StatelessWidget {
   final CargaDiccionario carga;
 
@@ -42,14 +42,13 @@ class PantallaInicio extends StatelessWidget {
                       CargaLista(:final diccionarios) =>
                         () => Navigator.of(context).push<void>(
                           MaterialPageRoute(
-                            builder: (_) => PantallaPreparacion(
-                              diccionario: diccionarios.completo,
-                            ),
+                            builder: (_) =>
+                                PantallaPreparacion(diccionarios: diccionarios),
                           ),
                         ),
                       _ => null,
                     },
-                    child: Text(textos.dosJugadores),
+                    child: Text(textos.jugarContraBot),
                   ),
                 ),
                 const SizedBox(height: 8),

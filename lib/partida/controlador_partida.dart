@@ -1,4 +1,4 @@
-/// Une el motor con el reloj del teléfono en una partida local (RF-12).
+/// Une el motor y el bot con el reloj del teléfono (RF-14).
 library;
 
 import 'dart:async';
@@ -8,38 +8,35 @@ import 'package:motor/motor.dart';
 
 import 'reloj_partida.dart';
 
-/// Lo que muestra la pantalla de partida.
-enum FasePartida {
-  /// [Partida.eligeLetra] escoge una de las 4 letras (JR-02).
-  eligiendoLetra,
+/// Quién es quién en una partida contra el bot.
+const Jugador persona = Jugador.a;
+const Jugador jugadorBot = Jugador.b;
 
-  /// «Pasa el teléfono a…»: el reloj del turno aún no arranca (RF-12).
-  transicion,
-
-  /// [Partida.turnoDe] responde contra reloj.
-  turno,
-
-  terminada,
-}
-
-/// Lleva una [Partida] y avisa cada vez que cambia, también cada segundo de la
-/// cuenta regresiva.
+/// Lleva una [Partida] contra el [Bot] y avisa cada vez que cambia, también
+/// cada segundo de la cuenta regresiva.
 class ControladorPartida extends ChangeNotifier {
+  final Bot _bot;
   final RelojPartida _reloj;
   Partida _partida;
   int _ahoraMs;
   Timer? _temporizador;
   MotivoRechazo? _rechazo;
+  String? _palabraDelBot;
+
+  /// Lo que hará el bot y cuándo, si le toca y no va a fallar.
+  (DecisionBot, int)? _accionDelBot;
 
   factory ControladorPartida({
+    required Bot bot,
     required Diccionario diccionario,
     required Jugador primerTurno,
-    ConfiguracionPartida configuracion = ConfiguracionPartida.dosPersonas,
+    ConfiguracionPartida configuracion = ConfiguracionPartida.contraBot,
     RelojPartida? reloj,
   }) {
     final elReloj = reloj ?? RelojPartida();
     final ahoraMs = elReloj.ahoraMs;
     return ControladorPartida._(
+      bot,
       elReloj,
       ahoraMs,
       Partida.iniciar(
@@ -51,7 +48,8 @@ class ControladorPartida extends ChangeNotifier {
     );
   }
 
-  ControladorPartida._(this._reloj, this._ahoraMs, this._partida) {
+  ControladorPartida._(this._bot, this._reloj, this._ahoraMs, this._partida) {
+    _planearBot();
     _programar();
   }
 
@@ -60,95 +58,161 @@ class ControladorPartida extends ChangeNotifier {
   /// Por qué se rechazó la última palabra de este turno (JR-08).
   MotivoRechazo? get rechazo => _rechazo;
 
-  FasePartida get fase => switch (_partida.estado) {
-    EstadoPartida.eligiendoLetra => FasePartida.eligiendoLetra,
-    EstadoPartida.jugando when _ahoraMs < _partida.inicioTurnoMs! =>
-      FasePartida.transicion,
-    EstadoPartida.jugando => FasePartida.turno,
-    EstadoPartida.terminada => FasePartida.terminada,
-  };
+  /// La palabra que acaba de jugar el bot, durante el turno de la persona. Es
+  /// `null` si la cadena se reinició.
+  String? get palabraDelBot => _palabraDelBot;
 
-  /// Quién tiene el teléfono o está por recibirlo.
+  /// Quién debe actuar: elegir letra o responder.
   Jugador get activo => _partida.estado == EstadoPartida.eligiendoLetra
       ? _partida.eligeLetra
       : _partida.turnoDe;
 
-  /// Segundos que faltan en esta fase. Llega a cero justo en el límite (JR-10).
+  bool get terminada => _partida.estado == EstadoPartida.terminada;
+
+  /// Si la persona tiene que escribir una palabra.
+  bool get respondeLaPersona =>
+      _partida.estado == EstadoPartida.jugando && activo == persona;
+
+  /// Si la persona tiene que elegir la letra del bot (JR-02).
+  bool get eligeLaPersona =>
+      _partida.estado == EstadoPartida.eligiendoLetra && activo == persona;
+
+  /// Segundos que faltan. Llega a cero justo en el límite (JR-10).
   int get segundos => (_faltanMs / 1000).ceil();
 
+  int? get _limiteMs => _partida.deadlineMs ?? _partida.pickDeadlineMs;
+
   int get _faltanMs {
-    final limite = switch (fase) {
-      FasePartida.eligiendoLetra => _partida.pickDeadlineMs!,
-      FasePartida.transicion => _partida.inicioTurnoMs!,
-      FasePartida.turno => _partida.deadlineMs!,
-      FasePartida.terminada => _ahoraMs,
-    };
+    final limite = _limiteMs ?? _ahoraMs;
     return limite > _ahoraMs ? limite - _ahoraMs : 0;
   }
 
-  /// Escoge la letra del rival (JR-02).
+  /// La persona escoge la letra del bot (JR-02).
   void elegirLetra(String letra) {
-    if (fase != FasePartida.eligiendoLetra) return;
-    _aplicar(_partida.elegirLetra(letra, ahoraMs: _reloj.ahoraMs));
+    _ponerAlDia();
+    if (eligeLaPersona) {
+      _aplicar(_partida.elegirLetra(letra, ahoraMs: _ahoraMs));
+    }
+    _avisar();
   }
 
-  /// Envía una palabra. Devuelve si se aceptó; si no, [rechazo] dice por qué.
+  /// La persona envía una palabra. Devuelve si se aceptó; si no, [rechazo] dice
+  /// por qué.
   bool jugar(String entrada) {
-    if (fase != FasePartida.turno) return false;
-    final resultado = _partida.jugar(entrada, ahoraMs: _reloj.ahoraMs);
-    _aplicar(resultado);
-    return resultado is AccionAceptada;
+    _ponerAlDia();
+    var aceptada = false;
+    if (respondeLaPersona) {
+      final resultado = _partida.jugar(entrada, ahoraMs: _ahoraMs);
+      aceptada = resultado is AccionAceptada;
+      _aplicar(resultado);
+    }
+    _avisar();
+    return aceptada;
   }
 
-  /// [quien] pierde la partida (RF-10).
-  void rendirse(Jugador quien) {
-    if (fase == FasePartida.terminada) return;
-    _partida = _partida.rendirse(quien, ahoraMs: _reloj.ahoraMs);
-    _avanzar();
+  /// La persona se rinde, sea o no su turno (RF-10).
+  void rendirse() {
+    _ponerAlDia();
+    if (!terminada) _cambiar(_partida.rendirse(persona, ahoraMs: _ahoraMs));
+    _avisar();
   }
 
   /// La app dejó de verse. El tiempo sigue corriendo (JR-12).
   void alSalir() => _reloj.alSalir();
 
-  /// La app se ve otra vez: aplica el límite que haya vencido mientras tanto.
+  /// La app se ve otra vez: ocurre todo lo que tocaba mientras tanto.
   void alVolver() {
     _reloj.alVolver();
-    _avanzar();
+    _despertar();
+  }
+
+  void _despertar() {
+    _ponerAlDia();
+    _avisar();
+  }
+
+  /// Aplica en orden, cada una a su hora, las acciones del bot y los límites que
+  /// ya llegaron. Si la app estuvo dormida, el resultado es el mismo que si
+  /// hubiera seguido abierta.
+  void _ponerAlDia() {
+    _ahoraMs = _reloj.ahoraMs;
+    while (_limiteMs != null) {
+      if (_accionDelBot case (final decision, final cuandoMs)
+          when cuandoMs <= _ahoraMs) {
+        _actuarPorElBot(decision, cuandoMs);
+      } else if (_limiteMs! <= _ahoraMs) {
+        _cambiar(_partida.vencerTiempo(ahoraMs: _limiteMs!));
+      } else {
+        return;
+      }
+    }
+  }
+
+  void _actuarPorElBot(DecisionBot decision, int cuandoMs) {
+    _accionDelBot = null; // Una sola vez, pase lo que pase.
+    switch (decision) {
+      case BotEligeLetra(:final letra):
+        _aplicar(_partida.elegirLetra(letra, ahoraMs: cuandoMs));
+      case BotJuega(:final palabra):
+        _aplicar(_partida.jugar(palabra, ahoraMs: cuandoMs));
+        _palabraDelBot = palabra;
+      case BotSinRespuesta():
+        break; // Nunca se programa: se espera el límite.
+    }
   }
 
   void _aplicar(ResultadoAccion resultado) {
-    _rechazo = null;
     switch (resultado) {
       case AccionAceptada(:final partida):
-        _partida = partida;
+        _cambiar(partida);
       case JugadaRechazada(:final motivo):
         _rechazo = motivo;
       case AccionFueraDeTiempo():
-        break; // _avanzar aplica el vencimiento.
+        break; // _ponerAlDia ya aplicó los límites vencidos.
     }
-    _avanzar();
   }
 
-  void _avanzar() {
-    _ahoraMs = _reloj.ahoraMs;
-    if (_partida.estado != EstadoPartida.terminada) {
-      final siguiente = _partida.vencerTiempo(ahoraMs: _ahoraMs);
-      if (siguiente.seq != _partida.seq) _rechazo = null;
-      _partida = siguiente;
+  void _cambiar(Partida partida) {
+    _partida = partida;
+    _rechazo = null;
+    _palabraDelBot = null;
+    _planearBot();
+  }
+
+  /// Le pide al bot su decisión una sola vez por estado (JR-16).
+  void _planearBot() {
+    _accionDelBot = null;
+    if (terminada || activo != jugadorBot) return;
+    final decision = _bot.decidir(_partida, yo: jugadorBot);
+    final espera = switch (decision) {
+      BotJuega(:final espera) || BotEligeLetra(:final espera) => espera,
+      BotSinRespuesta() => null,
+    };
+    if (espera != null) {
+      _accionDelBot = (
+        decision,
+        _partida.ultimaEscrituraMs + espera.inMilliseconds,
+      );
     }
+  }
+
+  void _avisar() {
     _programar();
     notifyListeners();
   }
 
-  /// Despierta cuando cambia el segundo que se ve, que incluye el límite.
+  /// Despierta cuando actúa el bot o cambia el segundo que se ve, que incluye
+  /// el límite.
   void _programar() {
     _temporizador?.cancel();
-    if (fase == FasePartida.terminada) return;
+    if (terminada) return;
     final resto = _faltanMs % 1000;
-    _temporizador = Timer(
-      Duration(milliseconds: resto == 0 ? 1000 : resto),
-      _avanzar,
-    );
+    var esperaMs = resto == 0 ? 1000 : resto;
+    if (_accionDelBot case (_, final cuandoMs)
+        when cuandoMs - _ahoraMs < esperaMs) {
+      esperaMs = cuandoMs - _ahoraMs;
+    }
+    _temporizador = Timer(Duration(milliseconds: esperaMs), _despertar);
   }
 
   @override
