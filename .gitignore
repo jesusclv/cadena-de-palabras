@@ -54,3 +54,6 @@ functions/dist/
 # Configuración local de Claude Code
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Descargas originales del diccionario (RF-38)
+tools/diccionario/fuentes/
