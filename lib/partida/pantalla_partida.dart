@@ -31,6 +31,8 @@ class PantallaPartida extends StatefulWidget {
 class _PantallaPartidaState extends State<PantallaPartida> {
   late final ControladorPartida _controlador;
   late final AppLifecycleListener _cicloDeVida;
+  final _lista = ScrollController();
+  late int _seq;
   bool _confirmando = false;
 
   @override
@@ -40,7 +42,8 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       bot: widget.bot,
       diccionario: widget.diccionario,
       primerTurno: widget.primerTurno,
-    )..addListener(_cerrarConfirmacion);
+    )..addListener(_alCambiar);
+    _seq = _controlador.partida.seq;
     // En segundo plano o con la pantalla apagada (RF-14).
     _cicloDeVida = AppLifecycleListener(onHide: _controlador.pausar);
   }
@@ -49,6 +52,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
   void dispose() {
     _cicloDeVida.dispose();
     _controlador.dispose();
+    _lista.dispose();
     super.dispose();
   }
 
@@ -82,6 +86,15 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     );
     _confirmando = false;
     if (mounted && (seRinde ?? false)) _controlador.rendirse();
+  }
+
+  void _alCambiar() {
+    _cerrarConfirmacion();
+    // Cada turno empieza arriba, con la letra y el reloj a la vista (RF-15).
+    if (_controlador.partida.seq != _seq) {
+      _seq = _controlador.partida.seq;
+      if (_lista.hasClients) _lista.jumpTo(0);
+    }
   }
 
   /// Si la partida termina o se pausa con la pregunta abierta, ya no tiene
@@ -128,6 +141,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
           ),
           body: SafeArea(
             child: ListView(
+              controller: _lista,
               padding: const .all(16),
               children: [
                 Marcador(

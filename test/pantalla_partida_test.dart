@@ -308,6 +308,44 @@ void main() {
     });
   });
 
+  testWidgets('cada turno empieza con la letra y el reloj a la vista (RF-15)', (
+    tester,
+  ) async {
+    // Un teléfono de gama media con el teclado abierto.
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.8125;
+    tester.view.viewInsets = const FakeViewPadding(bottom: 1000);
+    addTearDown(tester.view.reset);
+    ScrollPosition lista() => tester
+        .state<ScrollableState>(
+          find.descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable).first,
+          ),
+        )
+        .position;
+
+    // Mientras el bot elige la letra, el campo está oculto y no debe mover la
+    // lista aunque no quepa.
+    await abrir(tester, primerTurno: persona);
+    expect(lista().maxScrollExtent, greaterThan(0));
+    for (var i = 0; i < 300 && !visible(find.byType(TextField)); i++) {
+      expect(lista().pixels, 0);
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Tu turno'), findsOneWidget);
+
+    // Si la persona la movió, el turno siguiente vuelve arriba.
+    final etiqueta = tester
+        .widget<TextField>(find.byType(TextField))
+        .decoration!
+        .labelText!;
+    lista().jumpTo(lista().maxScrollExtent);
+    await enviar(tester, '${etiqueta[etiqueta.length - 1].toLowerCase()}maa');
+    expect(find.text('Turno del bot'), findsOneWidget);
+    expect(lista().pixels, 0);
+  });
+
   group('pausa al dejar la app (RF-14)', () {
     Future<void> salir(WidgetTester tester) async {
       for (final estado in [

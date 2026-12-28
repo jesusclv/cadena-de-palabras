@@ -119,14 +119,18 @@ Hecho:
   temporizador. Sus tasas de fallo están en `ConfiguracionBot` (RF-34) y se comprueban con `tools/diccionario/bin/simular_bot.dart`.
 - Base de la app: idioma según el teléfono (RF-28, RF-30) en `lib/idioma.dart`, textos en ARB (RNF-15) y Android 8.0 como mínimo (RNF-16).
 - Carga del diccionario (RF-25) en `lib/diccionario/carga_diccionario.dart`, después del primer cuadro y con reintento. El APK guarda
-  los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms. Falta medirlo en un teléfono (H0).
+  los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms.
 - Licencias (RNF-12) en `lib/licencias/licencias.dart`, con `LicenseRegistry`; se abren desde la pantalla de inicio.
 - Partida contra el bot (RF-14, RF-15, RF-16, RF-10, JR-16) en `lib/partida/`: `ControladorPartida` une el motor y el bot con el
   reloj. Al pasar a segundo plano o apagar la pantalla se detiene `RelojPartida`, y la partida sigue con «Continuar»; en línea no
   habrá pausa (JR-12). El teclado se queda abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
 - El último nivel elegido se guarda con `shared_preferences` (`NivelGuardado`, en `lib/partida/nivel.dart`).
+- H0 en un teléfono real, el 28 de diciembre de 2026: Samsung Galaxy A17 (SM-A175F, Android 16, 4 GB de RAM), versión final. Dos
+  partidas completas contra el bot fácil. Arranque en frío: 0.5 a 0.8 s, y 1.5 s el primero tras instalar (RNF-01: 3 s). Carga del
+  diccionario: 0.9 ms en 5 de 6 arranques y 71 ms en el otro (RNF-02: 2 s). Memoria que suma: 6 MB en 5 de 6 y 36 MB en el otro
+  (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 161 de 161 (cobertura: 100 %), herramienta 73 de 73, `npm test` 24 de 24 y app 65 de 65.
+  motor 161 de 161 (cobertura: 100 %), herramienta 73 de 73, `npm test` 24 de 24 y app 66 de 66.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -136,7 +140,7 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 
 Siguiente, en este orden:
 1. Cerrar los pendientes del diccionario: candidatas y mexicanismos (sección 11 de `docs/fuentes_diccionario.md`).
-2. Cerrar H0 en un teléfono real: jugar una partida completa contra el bot y medir la memoria y el tiempo de carga (RNF-01 a RNF-03).
+2. Cerrar H0: ya está medido en un teléfono real; falta recalibrar COCOMO con las horas reales del desarrollador (sección 7).
 
 No hay partida entre dos personas en un mismo teléfono: RF-12 se eliminó el 28 de diciembre de 2026. No la propongas de nuevo.
 

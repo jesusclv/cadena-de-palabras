@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
@@ -88,8 +89,8 @@ class _CampoPalabraState extends State<CampoPalabra> {
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
-    return Offstage(
-      offstage: !widget.listo,
+    return _CampoOculto(
+      oculto: !widget.listo,
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
@@ -160,4 +161,36 @@ class _CampoPalabraState extends State<CampoPalabra> {
     MotivoRechazo.noEstaEnDiccionario => textos.rechazoDiccionario,
     MotivoRechazo.repetida => textos.rechazoRepetida,
   };
+}
+
+/// Un [Offstage] que tampoco desplaza la lista. Al cambiar el texto o el
+/// teclado, el campo pide que se vea su cursor; si está oculto, la lista
+/// bajaría y taparía la letra y el reloj (RF-15).
+class _CampoOculto extends Offstage {
+  const _CampoOculto({required bool oculto, super.child})
+    : super(offstage: oculto);
+
+  @override
+  RenderOffstage createRenderObject(BuildContext context) =>
+      _RenderCampoOculto(offstage: offstage);
+}
+
+class _RenderCampoOculto extends RenderOffstage {
+  _RenderCampoOculto({super.offstage});
+
+  @override
+  void showOnScreen({
+    RenderObject? descendant,
+    Rect? rect,
+    Duration duration = Duration.zero,
+    Curve curve = Curves.ease,
+  }) {
+    if (offstage) return;
+    super.showOnScreen(
+      descendant: descendant,
+      rect: rect,
+      duration: duration,
+      curve: curve,
+    );
+  }
 }
