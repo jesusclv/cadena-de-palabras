@@ -75,7 +75,7 @@ El producto es una app Flutter que valida las palabras en el propio teléfono y 
 
 ### 2.3 Restricciones
 
-- **Presupuesto:** USD 25 únicos (cuenta de Google Play) y costo recurrente cercano a cero hasta que haya ingresos.
+- **Presupuesto:** USD 25 únicos (cuenta de Google Play) y MXN 350 al mes de la suscripción de Claude (sección 7.6). El resto del costo recurrente es cercano a cero hasta que haya ingresos.
 - **Equipo:** una sola persona, que también diseña, prueba y publica.
 - **Plataforma:** Flutter y Dart; todo paquete elegido debe funcionar en Android e iOS.
 - **Servidor:** Firebase. Cloud Functions exige el plan Blaze (pago por uso con cuota gratuita), así que se configura una alerta de presupuesto desde el primer día.
@@ -140,7 +140,7 @@ Cada fila tiene un valor propuesto, que es el que se usa en este documento. Camb
 | Umbral de letra viable | 5 palabras sin usar | 1 palabra sin usar |
 | Límite de palabras | 60 | Sin límite |
 | Groserías, vocabulario sexual (*orgasmo*, *prostituta*) y temas delicados (*violación*, *suicidio*, *nazi*) | Se aceptan si están en el diccionario. El bot y las pistas no las usan: las listas de exclusión las quitan de la lista común y del respaldo de JR-15 y JR-16 (decidido el 27 de diciembre de 2026) | Se filtran con una lista negra |
-| Palabras raras que en el bot parecen un error (*ños*) | Se aceptan. El bot y las pistas no las usan, igual que las groserías (decidido el 28 de diciembre de 2026) | El bot las usa |
+| Palabras raras que en el bot parecen un error (*ños*, *ñor*, *ñas*) | Se aceptan. El bot y las pistas no las usan, igual que las groserías (decidido el 28 de diciembre de 2026) | El bot las usa |
 | Insultos de odio (racistas, homófobos, etc.) | Se quitan del diccionario completo con una lista de exclusión, así que nadie puede jugarlos (decidido el 27 de diciembre de 2026) | Se aceptan como las demás groserías |
 | Modo asíncrono (24 h por turno) | Después del lanzamiento, si los jugadores lo piden | Desde el lanzamiento, junto al modo en vivo |
 
@@ -338,7 +338,7 @@ Una tarea está **terminada** cuando cumple su criterio, sus pruebas pasan, sus 
 
 ## 7. Estimación de costos con COCOMO II
 
-COCOMO II estima **28.8 personas-mes (unas 4,380 horas)** para llegar al lanzamiento en Android. Con 20 horas por semana serían más de 4 años, así que la estimación se recalibra con horas reales al cerrar I0 (sección 7.7). El gasto en efectivo antes del lanzamiento es de USD 25.
+Con los datos reales de I0, la estimación para llegar al lanzamiento en Android es de **unas 36 horas del desarrollador**, 9 de ellas ya trabajadas (sección 7.7). La estimación original con COCOMO II era de 28.8 personas-mes (unas 4,380 horas). La diferencia se debe a que el código lo escribe un asistente de IA: las horas reales son de revisión y decisión. Las secciones 7.2 a 7.5 conservan la estimación original. El gasto en efectivo antes del lanzamiento es de USD 25 más MXN 350 al mes de la suscripción de Claude (sección 7.6).
 
 ### 7.1 Método
 
@@ -416,19 +416,55 @@ Con un solo desarrollador, la duración depende de las horas por semana que le d
 
 ### 7.6 Costo
 
-- **Valor del trabajo:** 28.82 personas-mes × MXN 26,326 al mes ([salario promedio de un desarrollador Flutter en México según Jooble](https://mx.jooble.org/salary/desarrollador-flutter)) = **MXN 758,807**. No es un gasto en efectivo: es lo que costaría contratar ese trabajo, o lo que dejas de ganar haciéndolo tú.
-- **Gasto en efectivo hasta el lanzamiento:** USD 25 de la cuenta de Google Play (si aún no se ha pagado). Firebase, GitHub Actions y Firebase Hosting (con su dominio gratuito `.web.app`, que sirve para los App Links) cuestan USD 0 dentro de sus capas gratuitas.
+- **Valor del trabajo:** con la estimación recalibrada, 0.236 personas-mes = **MXN 6,203**. Con la original, 28.82 personas-mes × MXN 26,326 al mes ([salario promedio de un desarrollador Flutter en México según Jooble](https://mx.jooble.org/salary/desarrollador-flutter)) = **MXN 758,807**. No es un gasto en efectivo: es lo que costaría contratar ese trabajo, o lo que dejas de ganar haciéndolo tú.
+- **Gasto mensual:** **MXN 350** de la suscripción de Claude, el asistente que escribe el código (dato del desarrollador, 28 de diciembre de 2026). Corre cada mes que dure el desarrollo.
+- **Gasto único hasta el lanzamiento:** USD 25 de la cuenta de Google Play (si aún no se ha pagado). Firebase, GitHub Actions y Firebase Hosting (con su dominio gratuito `.web.app`, que sirve para los App Links) cuestan USD 0 dentro de sus capas gratuitas.
 - **Después del lanzamiento:** USD 99 al año de Apple, solo al empezar I5, y Firebase por encima de la capa gratuita, vigilado con una alerta en USD 10 al mes.
 
 ### 7.7 Recalibración al cerrar I0
 
-COCOMO II se calibró con proyectos de empresas. Su resultado incluye diseño, pruebas, documentación, integración y retrabajo, tareas que las estimaciones informales suelen olvidar. Para un solo desarrollador con Flutter y Firebase puede desviarse en cualquier dirección, así que I0 sirve también para medir.
+COCOMO II se calibró con proyectos de empresas. Su resultado incluye diseño, pruebas, documentación, integración y retrabajo, tareas que las estimaciones informales suelen olvidar. Para un solo desarrollador con Flutter y Firebase puede desviarse en cualquier dirección, así que I0 sirve también para medir. El procedimiento es:
 
 1. Durante I0, anotar las horas de cada sesión de trabajo.
 2. Al cerrar I0, contar las líneas reales de I0 con la misma regla de la sección 7.2.
 3. Calcular la constante local: A local = PM real / (KSLOC real^1.0833 × 0.680).
 4. Volver a estimar I1 a I3 con la A local y actualizar esta sección.
 5. Si la proyección sigue pasando de 12 meses con la dedicación disponible, mover a I4 los Should de I2 en este orden: RF-18, RF-39, RF-34, RF-13, RF-11, RF-29 y RF-03.
+
+**Resultado (28 de diciembre de 2026).** El código lo escribe un asistente de IA (Claude). Las horas del desarrollador son de revisión y decisión, no de programación; el tiempo del asistente no se cuenta. COCOMO II supone que las personas escriben el código, y por eso la productividad difiere tanto del modelo original. La constante local mide esta forma de trabajo y no sirve para comparar con otros equipos.
+
+Líneas con código entregadas en `main` al cerrar I0, sin líneas vacías ni comentarios. No se cuentan el código generado, los textos traducidos, la configuración ni los archivos de datos:
+
+| Parte | Producción | Pruebas |
+| --- | --- | --- |
+| App | 1,117 | 1,196 |
+| Motor | 907 | 1,124 |
+| Herramientas (diccionario y vectores) | 991 | 714 |
+| Functions (código compartido) | 135 | 91 |
+| **Total** | **3,150** | **3,125** |
+
+La estimación daba a I0 el 30.5 % de 10.075 KSLOC: 3,072 líneas de producción. El resultado es un 3 % mayor. El tamaño se estimó bien; lo que cambió es el esfuerzo.
+
+A local = (9 / 152) / (3.150^1.0833 × 0.680) = **0.0251**, contra 2.94 del modelo. Las 9 horas incluyen este documento y la instalación de Android Studio, así que la fase de inicio ya no se suma aparte.
+
+| Concepto | Antes | Después |
+| --- | --- | --- |
+| Tamaño de I0 a I2 | 10.08 KSLOC | 10.15 KSLOC |
+| Constante A | 2.94 | 0.0251 |
+| Gasto mensual | — | MXN 350 (Claude) |
+| I0, con la fase de inicio | 1,355 h | 9 h (reales) |
+| I1 Multijugador en vivo | 1,650 h | 15 h |
+| I2 Monetización y pulido | 931 h | 8 h |
+| I3 Prueba cerrada y lanzamiento | 446 h | 4 h |
+| **Total** | **4,381 h (28.82 PM)** | **36 h (0.236 PM)** |
+
+Límites de esta proyección:
+
+- Sale de un solo incremento. Cada hora de más o de menos en I0 mueve el total unas 4 horas. Se repite al cerrar I1.
+- I1 e I3 tienen trabajo que no depende de las líneas de código: configurar Firebase, probar con dos teléfonos, conseguir testers y preparar la ficha de la tienda. Sus horas son un mínimo.
+- El calendario ya no lo fija el esfuerzo: la prueba cerrada de I3 dura al menos 14 días.
+
+La proyección no pasa de 12 meses, así que ningún Should de I2 se mueve a I4 (paso 5, R-06).
 
 ## 8. Gestión de riesgos
 
@@ -491,6 +527,7 @@ Lo siguiente es cerrar las decisiones abiertas y empezar I0 con el registro de h
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
+| 0.11 | 28 de diciembre de 2026 | COCOMO recalibrado con las 9 horas reales de I0: de 4,381 a 36 horas del desarrollador, porque el código lo escribe un asistente de IA (7, 7.7); suscripción de Claude, MXN 350 al mes (2.3, 7.6); *ñor* y *ñas* fuera del bot (3.3) |
 | 0.10 | 28 de diciembre de 2026 | La partida contra el bot se pausa en segundo plano o con la pantalla apagada, y la app recuerda el último nivel (RF-14, JR-12); el bot y las pistas no usan palabras raras como *ños* (3.3) |
 | 0.9 | 28 de diciembre de 2026 | Se elimina la partida entre dos personas en un mismo teléfono (RF-12) y su transición de 3 s; la pantalla de inicio queda con dos opciones (RF-08); I0 y H0 se cumplen con la partida contra el bot |
 | 0.8 | 28 de diciembre de 2026 | El bot puede quedarse sin tiempo, con tasas configurables, y cada nivel elige distinto la palabra y la letra (JR-16, RF-34) |
