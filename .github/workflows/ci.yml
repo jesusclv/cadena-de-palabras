@@ -33,6 +33,22 @@ jobs:
       - run: dart analyze --fatal-infos
       - run: dart test
 
+  diccionario:
+    name: Diccionario (Dart)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/diccionario
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      # Usa los archivos versionados en assets/diccionario; no descarga fuentes.
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+      - run: dart test
+
   functions:
     name: Código compartido (TypeScript)
     runs-on: ubuntu-latest
