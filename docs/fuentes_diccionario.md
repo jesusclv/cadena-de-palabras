@@ -198,7 +198,8 @@ Tomadas el 27 de diciembre de 2026:
 | Insultos de odio | Una lista de exclusión los quita del diccionario completo |
 | Frecuencia en español | Los datos originales de Google Books Ngram v3 sustituyen a la lista de 10,000 palabras de `orgtre`. Ordenan el diccionario completo y amplían la lista común a 30,000 palabras en español |
 | Palabras candidatas | Las que Ngram usa mucho y faltan en el diccionario van a `tools/diccionario/candidatas.txt`. Ninguna entra sin la revisión del desarrollador |
-| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías (JR-15, JR-16) |
+| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías ni vocabulario sexual (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
+| Vocabulario sexual no grosero | Igual que las groserías: el jugador puede usarlo; el bot y las pistas no (`exclusiones/sexual.txt` y `sexual_verbos.txt`) |
 | Participios | El femenino y los plurales se completan solo a partir de participios que ya están en Wikidata |
 | Nombres propios en inglés | Días, meses, idiomas y nacionalidades (`propias/ingles.txt`). Países y ciudades siguen fuera |
 | *Kike* y *Quique* | *Kike* queda excluido por ser un insulto antisemita en inglés; *Quique* se acepta |
@@ -224,7 +225,18 @@ Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | **Diccionario** | **630,448** |
 
 Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.5 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,248 palabras y pesa 0.5 MB.
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,239 palabras y pesa 0.5 MB.
+
+Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
+
+| Medida | Resultado | Límite |
+| --- | --- | --- |
+| Tamaño de los dos archivos | 10.0 MB; 2.9 MB comprimidos | 40 MB en memoria (RNF-03); 8 MB comprimidos (sección 2.4) |
+| Carga de los dos archivos, Dart compilado | 2 ms | 2 s (RNF-02) |
+| Carga del diccionario completo en TypeScript | 2 ms | — |
+| Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
+
+Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 630,448 palabras (RNF-19).
 
 ### Cobertura
 
@@ -238,4 +250,4 @@ palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tie
 ### Pendiente
 
 1. **Revisión de los borradores:** `exclusiones/`, `propias/` y `candidatas.txt`, en `tools/diccionario/`.
-2. **JR-16:** definir qué juega el bot si se agota la letra en el rango de su nivel, pero quedan palabras en los otros dos.
+2. **Medición en un teléfono real** de la memoria y el tiempo de carga (H0).

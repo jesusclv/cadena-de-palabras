@@ -73,6 +73,8 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
   validación y la herramienta de RF-38, que filtra el diccionario con ella. Si cambia la decisión de la sección 3.3, hay que regenerar el diccionario.
 - **JR-18:** `packages/motor/lib/src/jr18.dart` y `functions/src/shared/jr18.ts` deben dar resultados
   idénticos. Si cambias uno, cambias el otro y regeneras `test_vectors/jr18.json`. Nunca edites ese JSON a mano.
+- **Formato del diccionario (RNF-19):** `packages/motor/lib/src/diccionario_compacto.dart` y `functions/src/shared/diccionario.ts` deben leer
+  lo mismo. Si cambias uno, cambias el otro y regeneras el diccionario, que también escribe `test_vectors/diccionario.json`. Nunca edites ese JSON a mano.
 - **Enteros de 32 bits en Dart:** reduce con `& 0xFFFFFFFF` y multiplica con `imul32`. Nunca uses `Random` de `dart:math` para nada que deba coincidir con el servidor.
 - **Hora del servidor:** milisegundos truncados hacia abajo. En TypeScript, `Math.floor(ts.toMillis())`.
 - **Firestore:** cada escritura sube `seq` en 1 y guarda `ultimaEscritura == request.time` (JR-17, RF-36).
@@ -102,9 +104,9 @@ Hecho:
   `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
 - Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 630,448 palabras (9.5 MB, con su frecuencia) y lista común
-  de 39,248 (0.5 MB). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
+  de 39,239 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 110 de 110, herramienta 54 de 54 y `npm test` 20 de 20.
+  motor 110 de 110, herramienta 57 de 57 y `npm test` 24 de 24.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -113,7 +115,7 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 - Todos los comandos de la sección Comandos pasan sin errores ni advertencias.
 
 Siguiente, en este orden:
-1. Cerrar los pendientes del diccionario (sección 11 de `docs/fuentes_diccionario.md`). El de JR-16 bloquea el paso 3.
+1. Cerrar los pendientes del diccionario (sección 11 de `docs/fuentes_diccionario.md`).
 2. Motor de partida local: vidas, puntos, tiempo decreciente, fin por 60 palabras (JR-09 a JR-14).
 3. Bot con 3 niveles (JR-16, RF-14).
 4. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
