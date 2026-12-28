@@ -206,11 +206,11 @@ Tomadas el 27 de diciembre de 2026:
 | *Kike* y *Quique* | *Kike* queda excluido por ser un insulto antisemita en inglés; *Quique* se acepta |
 | Licencias | `docs/licencias_diccionario.md` y `LicenseRegistry` en la app |
 
-La lista propia y las dos de exclusión empiezan como borradores, que revisa el desarrollador.
+El desarrollador revisó las listas propias y de exclusión el 28 de diciembre de 2026.
 
 ## 11. Resultado de la versión 1
 
-Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
+Generada el 28 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 
 | Aporte | Palabras nuevas |
 | --- | --- |
@@ -222,11 +222,11 @@ Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | Lista propia: días, meses, idiomas y nacionalidades en inglés | 374 |
 | Nombres del INE y la SSA | 11,423 |
 | Lista propia: nombres | 199 |
-| Quitadas por odio | −64 |
-| **Diccionario** | **630,448** |
+| Quitadas por odio | −65 |
+| **Diccionario** | **630,447** |
 
 Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.5 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,212 palabras y pesa 0.5 MB.
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,210 palabras y pesa 0.5 MB.
 
 Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 
@@ -237,7 +237,7 @@ Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 | Carga del diccionario completo en TypeScript | 2 ms | — |
 | Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
 
-Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 630,448 palabras (RNF-19).
+Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 630,447 palabras (RNF-19).
 
 ### Cobertura
 
@@ -250,6 +250,5 @@ Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript 
 
 ### Pendiente
 
-1. **Revisión de los borradores:** `exclusiones/` y `propias/`, en `tools/diccionario/`. Las palabras de `candidatas.txt` se revisan y
-   se agregan en un PR posterior.
+1. **Palabras candidatas:** las de `candidatas.txt` se revisan y se agregan en un PR posterior.
 2. **Medición en un teléfono real** de la memoria y el tiempo de carga (H0).

@@ -34,8 +34,9 @@ const _sobreInfinitivo = 'e as a emos eis an ia ias iamos iais ian';
 /// Todas las formas simples de [infinitivo], normalizadas.
 ///
 /// Solo sirve para verbos regulares: *nadar*, *tejer*. Cambia `c`, `g` y `z`
-/// antes de `e` (*tocar*, *toque*). Lanza [FormatException] si el verbo cambia
-/// de otra forma según su terminación, como *leer* o *coger*; no detecta los
+/// antes de `e` (*tocar*, *toque*), y `g` por `j` antes de `a` y `o` en los que
+/// terminan en -ger (*coger*, *cojo*). Lanza [FormatException] si el verbo cambia
+/// de otra forma según su terminación, como *leer* o *dirigir*; no detecta los
 /// irregulares por su raíz, como *contar*. Esos van en `propias/palabras.txt`.
 Set<String> conjugarRegular(String infinitivo) {
   final verbo = normalizar(infinitivo);
@@ -46,7 +47,10 @@ Set<String> conjugarRegular(String infinitivo) {
     throw FormatException('No es un infinitivo', infinitivo);
   }
   final raiz = verbo.substring(0, verbo.length - 2);
-  if (terminacion != 'ar' && RegExp(r'([aeiouñcg]|ll)$').hasMatch(raiz)) {
+  final esGer = verbo.endsWith('ger');
+  if (terminacion != 'ar' &&
+      !esGer &&
+      RegExp(r'([aeiouñcg]|ll)$').hasMatch(raiz)) {
     throw FormatException('No es un verbo regular', infinitivo);
   }
   return {
@@ -54,8 +58,12 @@ Set<String> conjugarRegular(String infinitivo) {
     for (final final_ in _sobreInfinitivo.split(' ')) '$verbo$final_',
     for (final tiempo in personas)
       for (final final_ in tiempo.split(' '))
-        '${terminacion == 'ar' && final_.startsWith('e') ? _antesDeE(raiz) : raiz}'
-            '$final_',
+        switch (final_[0]) {
+          'e' when terminacion == 'ar' => '${_antesDeE(raiz)}$final_',
+          'a' || 'o' when esGer =>
+            '${raiz.substring(0, raiz.length - 1)}j$final_',
+          _ => '$raiz$final_',
+        },
   };
 }
 

@@ -50,6 +50,7 @@ polack polacks
 injun injuns
 redskin redskins
 squaw squaws
+halfbreed halfbreeds
 golliwog golliwogs
 
 # Inglés: orientación e identidad de género
@@ -64,33 +65,9 @@ tranny trannies trannie
 retarded
 mongoloid mongoloids
 
-# Por decidir: tienen otro significado común o uso no ofensivo, así que por
-# ahora SÍ se pueden jugar. Quita el "#" inicial de las que quieras excluir.
-# negro negra negros negras        # color
-# indio india indios indias        # gentilicio
-# gitano gitana gypsy gypsies      # pueblo
-# prieto prieta prietos prietas    # color
-# naco naca nacos nacas            # clasista, uso cotidiano en México
-# puto puta putos putas            # grosería general; el bot no la usa
-# puñal puñales                    # arma
-# tortillera tortilleras           # oficio
-# mayate mayates                   # insecto
-# mariquita mariquitas             # insecto y diminutivo de María
-# mongólico mongólica              # gentilicio de Mongolia
-# lencha lenchas                   # también apodo
-# gabacho gringo                   # gentilicio informal
-# subnormal subnormales            # término técnico
-# queer queers                     # uso reivindicado
-# dyke dykes                       # dique, en inglés
-# fagot fagots                     # instrumento, en español; haz de leña, en inglés
-# faggoting                        # tipo de bordado
-# kafir kafirs                     # término religioso árabe
-# homo homos                       # género biológico
-# coon coons                       # mapache
-# chink chinks                     # grieta
-# nip nips                         # pellizco
-# retard retards                   # verbo: retrasar
-# spastic spastics                 # término médico
-# coolie coolies                   # término histórico
-# kraut krauts                     # col agria
-# honky honkies                    # insulto a personas blancas
+# Decidido el 28 de diciembre de 2026: no están aquí, así que se pueden jugar,
+# las palabras con otro significado común o uso no ofensivo.
+# - El bot y las pistas no las usan: ver "Insultos con otro significado" en
+#   groserias.txt (puñal, mariquita, queer, homo…).
+# - El bot y las pistas sí las usan: negro, indio, gitano y gringo, con todas
+#   sus formas.
