@@ -1,0 +1,13 @@
+# Verbos regulares en español que faltan en Wikidata (RF-38).
+#
+# Solo el infinitivo: la herramienta genera todas sus formas simples.
+# Un verbo irregular (caber, roer) no va aquí, sino en propias/palabras.txt
+# con cada una de sus formas. Lo que sigue a "#" es un comentario.
+
+amarrar balbucear broncear bucear cavar chambear chismear codiciar columpiar
+comportar contagiar demorar desmayar despachar desperdiciar detestar divorciar
+emborrachar engordar envidiar equilibrar evacuar exceder gatear injertar juntar lavar
+malgastar marear masajear moldear musitar nadar ofender patear percatar
+perforar planchar reclutar recobrar recompensar relampaguear remojar rondar
+saciar sepultar sudar susurrar tartamudear tejer torturar toser transpirar
+trasnochar trepar

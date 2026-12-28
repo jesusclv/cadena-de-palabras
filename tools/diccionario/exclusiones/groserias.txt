@@ -1,0 +1,96 @@
+# Groserías que no usan el bot ni las pistas (RF-38, sección 3.3, JR-16).
+#
+# Solo se quitan de la lista común: los jugadores sí pueden usarlas. Por eso
+# incluye palabras con otro significado (concha, dick), que nadie extrañará en
+# el bot. Cada forma va escrita: no se excluye por raíz.
+# Los insultos de exclusiones/odio.txt ya quedan fuera y no se repiten aquí.
+
+# Español
+cabrón cabrona cabrones cabronas cabronada cabronadas
+cagada cagadas cagado cagar cagón cagona
+carajo carajos
+chichi chichis
+chinga chingada chingadas chingadera chingaderas chingado chingados chingar
+chingón chingona chingones chingonas
+cojón cojones cojonudo
+coño coños
+culero culera culeros culeras
+culo culos
+encabronado encabronar
+follar follada follando
+gilipollas
+güey güeyes
+hijoputa
+huevón huevona huevones huevonas
+jodan joda jode joder jodida jodidas jodido jodidos jodiendo
+mamada mamadas mamón mamona mamones mamonas
+mear meada meado
+mierda mierdas
+nalga nalgas
+ojete ojetes
+panocha panochas
+pedo pedos
+pendeja pendejada pendejadas pendejas pendejo pendejos
+pene penes
+pinche pinches
+pito pitos
+polla pollas
+puta putas putada putadas putero puto putos
+ramera rameras
+teta tetas
+verga vergas
+zorra zorras
+bastarda bastardas bastardo bastardos
+estúpida estúpidas estúpido estúpidos
+idiota idiotas
+imbécil imbéciles
+perra perras
+
+# Inglés
+arse arses arsehole arseholes
+ass asses asshole assholes
+bastard bastards
+bitch bitches bitchy
+bollocks
+boob boobs
+bullshit
+clit
+cock cocks cocksucker cocksuckers
+crap crappy
+cum
+cunt cunts
+damn damned damnit
+dick dicks dickhead dickheads
+dildo dildos
+dumbass
+fart farts farted
+fuck fucked fucker fuckers fucking fucks
+goddam goddamn goddamned
+horny
+jerk jerks
+motherfucker motherfuckers motherfucking
+penis penises
+piss pissed pissing
+porn porno
+prick pricks
+pussy pussies
+screw screwed screwing
+shit shits shitty shitting
+slut sluts slutty
+suck sucked sucker suckers sucking sucks
+tit tits titties
+turd turds
+twat twats
+vagina vaginas
+wank wanker wankers
+whore whores
+idiot idiots
+stupid
+
+# Por decidir: no son groserías, pero pueden incomodar si las usa el bot.
+# Quita el "#" inicial de las líneas que quieras excluir.
+# violación violaciones violar violada violador
+# rape raped rapes rapist
+# suicidio suicide
+# sexo sexos sex sexy sexual
+# nazi nazis

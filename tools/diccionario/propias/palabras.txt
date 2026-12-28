@@ -1,0 +1,371 @@
+# Lista propia de palabras en español (RF-38): mexicanismos y palabras comunes
+# que faltan en las otras fuentes. Cada línea agrupa las formas de una palabra;
+# cada forma cuenta aparte (sección 3.3: se aceptan plurales).
+# Lo que sigue a "#" es un comentario.
+
+# Comida y cocina
+aguachile aguachiles
+ajolote ajolotes
+alegría alegrías
+atole atoles
+barbacoa barbacoas
+birria birrias
+bolillo bolillos
+cacahuate cacahuates
+cajeta cajetas
+capirotada capirotadas
+cecina cecinas
+cemita cemitas
+chalupa chalupas
+champurrado champurrados
+chapulín chapulines
+charal charales
+chayote chayotes
+chicharrón chicharrones
+chícharo chícharos
+chilaca chilacas
+chilaquil chilaquiles
+chile chiles
+chilorio
+chilpachole
+chipotle chipotles
+chongo chongos
+cochinita cochinitas
+comal comales
+cuitlacoche huitlacoche
+ejote ejotes
+elote elotes
+enchilada enchiladas
+enfrijolada enfrijoladas
+epazote
+escamol escamoles
+esquite esquites
+flauta flautas
+garnacha garnachas
+gordita gorditas
+guacamole guacamoles
+guajillo guajillos
+guanábana guanábanas
+huauzontle huauzontles
+huarache huaraches
+huazontle huazontles
+jamaica jamaicas
+jícama jícamas
+jitomate jitomates
+machaca machacas
+mamey mameyes
+marquesita marquesitas
+menudo menudos
+mezcal mezcales
+michelada micheladas
+mixiote mixiotes
+molcajete molcajetes
+mole moles
+nanche nanches
+nixtamal
+nopal nopales
+panucho panuchos
+papadzul papadzules
+picadillo picadillos
+piloncillo piloncillos
+pinole
+pozole pozoles
+pulque pulques
+quesadilla quesadillas
+quelite quelites
+raspado raspados
+romerito romeritos
+salbute salbutes
+sope sopes
+taco tacos
+tamal tamales
+tejate
+tejocote tejocotes
+tejuino
+tepache tepaches
+tlacoyo tlacoyos
+tlayuda tlayudas
+torta tortas
+tostada tostadas
+totopo totopos
+tuna tunas
+xoconostle xoconostles
+zapote zapotes
+
+# Animales y plantas
+ahuehuete ahuehuetes
+axolote axolotes
+cempasúchil cempasúchiles
+cenzontle cenzontles
+chachalaca chachalacas
+coyote coyotes
+guajolote guajolotes
+huizache huizaches
+mapache mapaches
+mayate mayates
+mezquite mezquites
+ocelote ocelotes
+ocote ocotes
+pejelagarto pejelagartos
+quetzal quetzales
+saltamontes
+tecolote tecolotes
+tlacuache tlacuaches
+xoloitzcuintle xoloitzcuintles
+zacate zacates
+zenzontle zenzontles
+zopilote zopilotes
+
+# Casa, ropa y objetos
+alberca albercas
+cobija cobijas
+huipil huipiles
+jorongo jorongos
+llavero llaveros
+matatena matatenas
+metate metates
+papalote papalotes
+petate petates
+popote popotes
+rebozo rebozos
+resortera resorteras
+sarape sarapes
+tenate tenates
+teponaztle teponaztles
+tianguis
+tilma tilmas
+tiliche tiliches
+tinaco tinacos
+trajinera trajineras
+
+# Personas, oficios y vida diaria
+achichincle achichincles
+apapacho apapachos
+camellón camellones
+chamaco chamaca chamacos chamacas
+chamarra chamarras
+chilango chilanga chilangos chilangas
+chamba chambas
+changarro changarros
+charro charros
+chavo chava chavos chavas
+cuate cuata cuates cuatas
+escuincle escuincla escuincles escuinclas
+fayuca fayucas
+güero güera güeros güeras
+huapango huapangos
+itacate itacates
+jarocho jarocha jarochos jarochas
+mariachi mariachis
+marchante marchanta marchantes marchantas
+milpa milpas
+mitote mitotes
+morro morra morros morras
+pachanga pachangas
+paletero paletera paleteros paleteras
+pepenar pepenador pepenadora pepenadores pepenadoras
+piñata piñatas
+pochteca pochtecas
+regiomontano regiomontana regiomontanos regiomontanas
+taquero taquera taqueros taqueras
+taquería taquerías
+telenovela telenovelas
+tlapalería tlapalerías
+tocayo tocaya tocayos tocayas
+tortillería tortillerías
+topil topiles
+zócalo zócalos
+
+# Palabras comunes que faltan en Wikidata
+aliviada aliviadas aliviado aliviados
+angosta angostas angosto angostos
+antemano
+anteojos
+antojito antojitos
+antojo antojos
+aprisa
+arrachera arracheras
+ascendente ascendentes
+ballenato ballenatos
+bálsamo bálsamos
+barbero barbera barberos barberas
+barrendero barrendera barrenderos barrenderas
+bastón bastones
+baúl baúles
+berro berros
+betabel betabeles
+biberón biberones
+bisturí bisturís bisturíes
+blusón blusones
+bombón bombones
+budín budines
+calaca calacas
+calentador calentadores
+caloría calorías
+camisón camisones
+cartero cartera carteros carteras
+casita casitas
+celos
+chancla chanclas
+chofer choferes
+clavel claveles
+cocada cocadas
+cojín cojines
+colador coladores
+coleta coletas
+competidor competidora competidores competidoras
+coralillo coralillos
+cotorro cotorra cotorros cotorras
+cuán
+cucharadita cucharaditas
+curandero curandera curanderos curanderas
+desdén desdenes
+desodorante desodorantes
+deudor deudora deudores deudoras
+domador domadora domadores domadoras
+encantador encantadora encantadores encantadoras
+encino encinos
+equivocada equivocadas equivocado equivocados
+escudero escudera escuderos escuderas
+espantapájaros
+exigente exigentes
+éxtasis
+fascinante fascinantes
+frutero frutera fruteros fruteras
+gallareta gallaretas
+gis gises
+gotera goteras
+iglú iglús iglúes
+incipiente incipientes
+inciso incisos
+inquieta inquietas inquieto inquietos
+jardinero jardinera jardineros jardineras
+jocoque jocoques
+kermés kermeses kermesse
+labrador labradora labradores labradoras
+lagartijo lagartijos
+leñador leñadora leñadores leñadoras
+librero librera libreros libreras
+lichi lichis
+listón listones
+llorón llorona llorones lloronas
+lonche lonches
+malteada malteadas
+mamila mamilas
+matamoscas
+mecate mecates
+medallista medallistas
+menester menesteres
+mensajero mensajera mensajeros mensajeras
+mentalmente
+mentón mentones
+mera meras mero meros
+mesita mesitas
+milpiés
+minotauro minotauros
+mollete molletes
+moño moños
+morsa morsas
+mozo moza mozos mozas
+muñeca muñecas muñeco muñecos
+nadador nadadora nadadores nadadoras
+nectarina nectarinas
+obediencia obediencias
+obstante
+ofendida ofendidas ofendido ofendidos
+ostión ostiones
+overol overoles
+palenque palenques
+palomita palomitas
+panqué panqués
+pantufla pantuflas
+paracaídas
+pastorela pastorelas
+pavorreal pavorreales
+payaso payasa payasos payasas
+pelirroja pelirrojas pelirrojo pelirrojos
+peluche peluches
+peral perales
+peroné peronés
+pibe piba pibes pibas
+pichón pichones
+píldora píldoras
+pitahaya pitahayas pitaya pitayas
+plastilina plastilinas
+plomero plomera plomeros plomeras
+poni ponis
+potrillo potrillos
+precoz precoces
+prisa prisas
+profecía profecías
+prójimo prójima prójimos prójimas
+prudente prudentes
+puchero pucheros
+pupitre pupitres
+querubín querubines
+radiante radiantes
+refrigerador refrigeradores
+regadera regaderas
+relojero relojera relojeros relojeras
+reojo
+requesón requesones
+resbaladilla resbaladillas
+rienda riendas
+rompope rompopes
+ropero roperos
+sacapuntas
+secadora secadoras
+señorita señoritas
+serrucho serruchos
+silbatazo silbatazos
+sillón sillones
+simio simia simios simias
+sirviente sirvienta sirvientes sirvientas
+sonriente sonrientes
+suéter suéteres
+talón talones
+tamalada tamaladas
+tapón tapones
+taxista taxistas
+tejón tejones
+telaraña telarañas
+tenista tenistas
+terco terca tercos tercas
+tímido tímida tímidos tímidas
+títere títeres
+tobogán toboganes
+tocadiscos
+tordo tordos
+trapeador trapeadores
+tucán tucanes
+turrón turrones
+velorio velorios
+vendedor vendedora vendedores vendedoras
+versículo versículos
+vestida vestidas
+viceversa
+vinagreta vinagretas
+viviente vivientes
+veintiuno veintiuna veintiún veintidós veintitrés veinticuatro veintiséis
+veintisiete veintiocho veintinueve
+
+# Verbos irregulares que faltan en Wikidata
+caber quepo cabes cabe cabemos cabéis caben cabía cabías cabíamos cabíais
+cabían cupe cupiste cupo cupimos cupisteis cupieron cabré cabrás cabrá
+cabremos cabréis cabrán cabría cabrías cabríamos cabríais cabrían quepa
+quepas quepamos quepáis quepan cupiera cupieras cupiéramos cupierais cupieran
+cupiese cupieses cupiésemos cupieseis cupiesen cabiendo cabido
+equivaler equivalgo equivales equivale equivalemos equivaléis equivalen
+equivalía equivalías equivalíamos equivalíais equivalían equivalí equivaliste
+equivalió equivalimos equivalisteis equivalieron equivaldré equivaldrás
+equivaldrá equivaldremos equivaldréis equivaldrán equivaldría equivaldrías
+equivaldríamos equivaldríais equivaldrían equivalga equivalgas equivalgamos
+equivalgáis equivalgan equivaliera equivalieras equivaliéramos equivalierais
+equivalieran equivaliese equivalieses equivaliésemos equivalieseis
+equivaliesen equivaliendo equivalido
+podrir pudrir pudro pudres pudre pudrimos pudrís pudren pudría pudrían pudrió
+pudrieron pudrirá pudrirán pudriría pudra pudran pudriera pudrieran pudriendo
+podrido podrida podridos podridas
+roer roo roes roe roemos roéis roen roía roían roí roíste roímos roeré roerá
+roerán roería roa roan royó royeron royera royeran royendo roído roída roídos
+roídas

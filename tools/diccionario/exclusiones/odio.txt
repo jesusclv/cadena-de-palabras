@@ -1,0 +1,96 @@
+# Insultos de odio que nadie puede jugar (RF-38, sección 3.3).
+#
+# Se quitan del diccionario completo y, por eso, también de la lista común.
+# Solo van palabras cuyo uso principal es insultar a un grupo por su origen,
+# religión, orientación, identidad de género o discapacidad. Cada forma va
+# escrita: no se excluye por raíz, para no quitar palabras inocentes.
+
+# Español: origen
+sudaca sudacas
+negrata negratas
+moraco moraca moracos moracas
+charnego charnega charnegos charnegas
+veneco veneca venecos venecas
+judiada judiadas
+
+# Español: orientación e identidad de género
+maricón maricona maricones mariconas mariconada mariconadas mariconazo
+mariconazos mariconear mariconeo
+marica maricas
+joto jotos jotería joterías
+bollera bolleras
+trolo trolos
+travelo travelos
+
+# Español: discapacidad y enfermedad
+sidoso sidosa sidosos sidosas
+
+# Inglés: origen y religión
+nigger niggers nigga niggas niggaz niggerhead niggerheads
+negress negresses
+pickaninny pickaninnies piccaninny piccaninnies
+jigaboo jigaboos
+darky darkies darkie darkey darkeys
+kaffir kaffirs
+gook gooks
+jap japs
+chinaman chinamen
+paki pakis
+raghead ragheads towelhead towelheads
+wog wogs
+spic spics spick spicks
+wetback wetbacks
+beaner beaners
+kike kikes          # en español también es apodo de Enrique; queda Quique
+yid yids
+sheeny sheenies
+dago dagos dagoes
+wop wops
+polack polacks
+injun injuns
+redskin redskins
+squaw squaws
+golliwog golliwogs
+
+# Inglés: orientación e identidad de género
+faggot faggots faggoty
+fag fags
+poof poofs poofter poofters
+lesbo lesbos
+shemale shemales
+tranny trannies trannie
+
+# Inglés: discapacidad
+retarded
+mongoloid mongoloids
+
+# Por decidir: tienen otro significado común o uso no ofensivo, así que por
+# ahora SÍ se pueden jugar. Quita el "#" inicial de las que quieras excluir.
+# negro negra negros negras        # color
+# indio india indios indias        # gentilicio
+# gitano gitana gypsy gypsies      # pueblo
+# prieto prieta prietos prietas    # color
+# naco naca nacos nacas            # clasista, uso cotidiano en México
+# puto puta putos putas            # grosería general; el bot no la usa
+# puñal puñales                    # arma
+# tortillera tortilleras           # oficio
+# mayate mayates                   # insecto
+# mariquita mariquitas             # insecto y diminutivo de María
+# mongólico mongólica              # gentilicio de Mongolia
+# lencha lenchas                   # también apodo
+# gabacho gringo                   # gentilicio informal
+# subnormal subnormales            # término técnico
+# queer queers                     # uso reivindicado
+# dyke dykes                       # dique, en inglés
+# fagot fagots                     # instrumento, en español; haz de leña, en inglés
+# faggoting                        # tipo de bordado
+# kafir kafirs                     # término religioso árabe
+# homo homos                       # género biológico
+# coon coons                       # mapache
+# chink chinks                     # grieta
+# nip nips                         # pellizco
+# retard retards                   # verbo: retrasar
+# spastic spastics                 # término médico
+# coolie coolies                   # término histórico
+# kraut krauts                     # col agria
+# honky honkies                    # insulto a personas blancas

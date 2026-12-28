@@ -1,0 +1,50 @@
+# Lista propia de nombres (RF-38): nombres mexicanos y diminutivos.
+#
+# No tienen mínimo de personas. Van aquí los que no llegan a 1,000 personas
+# sumando INE y SSA, más los cinco obligatorios de docs/fuentes_diccionario.md.
+# Solo nombres de pila (sección 3.3). Lo que sigue a "#" es un comentario.
+
+# Obligatorios
+Lupita Guadalupe Itzel Xóchitl Ximena
+
+# De origen náhuatl
+Ahuízotl Aketzali Aketzalli Ameyalli Atzi Atzin Atziri Axayácatl
+Citlali Citlalic Citlalli Citlaly Cuauhtémoc Cuitláhuac Eztli Huitzilin
+Ilhuicamina Itzcóatl Ixtlilxóchitl Malinalli Malintzin Metztli Meztli
+Moctezuma Nahui Nelli Netzahualcóyotl Nezahualcóyotl Ohtli Ollin Papálotl
+Quetzal Quetzalli Quetzaly Tenoch Tizoc Tlacaélel Tlalli Tláloc Tonantzin
+Tonatiuh Xicoténcatl Xitlali Xitlalli Xochiquétzal Xólotl Yohualli
+Yolotl Yolotzin Yoloxóchitl Yoltzin Zyania Zyanya
+
+# De origen maya
+Akbal Balam Canek Ikal Itzamara Itzamná Itzayana Ixchel Nicté Sacnicté
+Yatzil Zazil
+
+# De origen purépecha, zapoteco y totonaco
+Donají Eréndira Nayeli Tangaxoán Tariácuri Tzitzi Tzitziki Xanat Xanath
+Xiadani Yunuén
+
+# Otros
+Aremy Nandi
+
+# Hipocorísticos
+Ale Bere Beto Bety Cande Cata Chabela Chabelo Chano Charo Chava Chayo
+Checo Chela Chelo Chema Chente Chofi Chole Chon Chucho Chuy Concha Conchis
+Cuca Cuco Fer Fercho Gabi Goyo Güicho Jaz Juancho Kari Lalo Lencho Lety
+Licha Loli Lucha Lupe Magos Maru Maye Meche Memo Moni Monse Mundo Nacha
+Nacho Nando Nely Neto Oli Paco Pancho Paty Pepa Pepe Pili Pina Pita Polo
+Poncho Queta Quique Rafa Rebe Rorro Sebas Sofi Susi Tacho Tavo Tencha Tere
+Teté Tita Toña Toño Toto Vale Vero Wicho Xime Yayo Yesi Yeyo Yola Yoli Zuly
+
+# Diminutivos
+Albertito Angelito Arturito Bertita Betito Blanquita Carlitos Carmelita
+Carmencita Catita Chabelita Chavita Chayito Cholita Chonita Chuchito
+Chuyito Conchita Danielito Dianita Elenita Enriquito Felipito Fernandita
+Fernandito Florecita Gabito Javiercito Jimenita Jorgito Josecito Josefita
+Joselito Juanillo Juanita Juanito Karlita Lalito Lucecita Luchita Luisillo
+Luisita Luisito Lupillo Manolín Manolito Marianita Mariquita Martita
+Mayito Mechita Memito Miguelín Miguelito Nachita Nachito Netito Olguita
+Pablito Panchita Panchito Paquito Paulita Pedrito Pepita Pepito Perlita
+Petrita Ponchito Quetita Rafita Ramoncito Raulito Ricardito Robertito
+Rosita Silvita Socorrito Susanita Teresita Tomasito Toñito Vicentito
+Ximenita

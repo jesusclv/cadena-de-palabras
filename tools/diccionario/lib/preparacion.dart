@@ -1,0 +1,122 @@
+/// Unión, filtros y rangos: de las fuentes a los dos archivos de RF-38.
+library;
+
+import 'package:motor/motor.dart';
+
+/// Reúne palabras ya normalizadas y cuenta de dónde salieron.
+class Union {
+  final Set<String> palabras = {};
+
+  /// Palabras nuevas que aportó cada fuente.
+  final Map<String, int> aportes = {};
+
+  /// Rechazos por fuente y motivo.
+  final Map<String, Map<String, int>> rechazos = {};
+
+  /// Normaliza y agrega las entradas de [fuente]. Descarta las que no podrían
+  /// jugarse por JR-04 a y b.
+  void agregar(String fuente, Iterable<String> entradas) {
+    for (final entrada in entradas) {
+      agregarUna(fuente, entrada);
+    }
+  }
+
+  /// Igual que [agregar], con una sola entrada.
+  void agregarUna(String fuente, String entrada) {
+    aportes.putIfAbsent(fuente, () => 0);
+    final palabra = normalizar(entrada);
+    if (palabra == null) {
+      _rechazar(fuente, 'caracteres inválidos');
+    } else if (palabra.length < longitudMinima) {
+      _rechazar(fuente, 'muy corta');
+    } else if (palabras.add(palabra)) {
+      aportes[fuente] = aportes[fuente]! + 1;
+    }
+  }
+
+  /// Quita las palabras de [exclusiones] y devuelve las que estaban.
+  Set<String> excluir(Iterable<String> exclusiones) => {
+        for (final palabra in normalizarLista(exclusiones))
+          if (palabras.remove(palabra)) palabra,
+      };
+
+  void _rechazar(String fuente, String motivo) => rechazos
+      .putIfAbsent(fuente, () => {})
+      .update(motivo, (n) => n + 1, ifAbsent: () => 1);
+}
+
+/// Normaliza una lista escrita a mano. A diferencia de las fuentes, un error
+/// aquí se corrige en la lista: lanza [FormatException].
+Set<String> normalizarLista(Iterable<String> entradas) => {
+      for (final entrada in entradas)
+        switch (normalizar(entrada)) {
+          final String palabra when palabra.length >= longitudMinima => palabra,
+          _ => throw FormatException('No se puede jugar por JR-04', entrada),
+        },
+    };
+
+/// Los nombres que reúnen al menos [minimo] personas, sumando las fuentes.
+///
+/// Suma después de normalizar, para que *Xóchitl* y *XOCHITL* cuenten juntos.
+Set<String> nombresFrecuentes(Iterable<Map<String, int>> fuentes,
+    {required int minimo}) {
+  final personas = <String, int>{};
+  for (final fuente in fuentes) {
+    for (final MapEntry(key: nombre, value: cantidad) in fuente.entries) {
+      final normalizado = normalizar(nombre);
+      if (normalizado == null) continue;
+      personas.update(normalizado, (n) => n + cantidad,
+          ifAbsent: () => cantidad);
+    }
+  }
+  return {
+    for (final MapEntry(key: nombre, value: cantidad) in personas.entries)
+      if (cantidad >= minimo) nombre,
+  };
+}
+
+/// Resultado de cruzar una lista de frecuencia con el diccionario.
+class Comunes {
+  /// Rango de frecuencia de cada palabra, de 1 a [rangosDeFrecuencia].
+  final Map<String, int> rangos;
+
+  /// Palabras frecuentes que no están en el diccionario, por frecuencia.
+  final List<String> faltantes;
+
+  const Comunes(this.rangos, this.faltantes);
+}
+
+/// Divide [frecuencias], de la más frecuente a la menos, en rangos del mismo
+/// tamaño (JR-16). Solo quedan palabras del [diccionario] que no estén en
+/// [excluidas].
+Comunes clasificar(Iterable<String> frecuencias,
+    {required Set<String> diccionario, required Set<String> excluidas}) {
+  final validas = <String>{};
+  final faltantes = <String>{};
+  for (final entrada in frecuencias) {
+    final palabra = normalizar(entrada);
+    if (palabra == null ||
+        palabra.length < longitudMinima ||
+        excluidas.contains(palabra)) {
+      continue;
+    }
+    (diccionario.contains(palabra) ? validas : faltantes).add(palabra);
+  }
+  var posicion = 0;
+  return Comunes({
+    for (final palabra in validas)
+      palabra: posicion++ * rangosDeFrecuencia ~/ validas.length + 1,
+  }, faltantes.toList());
+}
+
+/// Une los rangos de los dos idiomas. Si una palabra está en ambos, queda el
+/// más frecuente (JR-05).
+Map<String, int> unirRangos(Iterable<Map<String, int>> idiomas) {
+  final union = <String, int>{};
+  for (final rangos in idiomas) {
+    for (final MapEntry(key: palabra, value: rango) in rangos.entries) {
+      union.update(palabra, (r) => r < rango ? r : rango, ifAbsent: () => rango);
+    }
+  }
+  return union;
+}
