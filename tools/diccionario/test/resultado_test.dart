@@ -63,6 +63,44 @@ void main() {
     }
   });
 
+  test('acepta los mexicanismos obligatorios (RF-38)', () {
+    for (final palabra in [
+      'chamba', 'chambear', 'chido', 'chida', 'padrísimo', 'padrísima', //
+      'güey', 'neta', 'chamaco', 'chamaca', 'escuincle', 'escuincla', 'popote',
+      'cuate', 'chavo', 'chava', 'chela', 'chafa', 'órale', 'híjole', 'ándale',
+      'güero', 'güera', 'chilango', 'chilanga', 'apapacho', 'apapachar',
+      'tianguis', 'mecate', 'itacate', 'tlapalería', 'jitomate', 'elote',
+      'esquite', 'guajolote', 'papalote', 'petate', 'cobija', 'alberca',
+      'chamarra', 'cacahuate', 'achichincle', 'changarro', 'antojito',
+      'chancla', 'botana', 'metiche', 'platicar', 'chipote', 'huarache',
+      'gacho', 'chale', 'fodongo', 'fodonga', 'chamuco', 'pachanga', 'naco',
+      'chaparro', 'chaparra', 'cuete', 'mitote', 'molcajete', 'aguacate',
+    ]) {
+      expect(diccionario.contiene(normalizar(palabra)!), isTrue,
+          reason: palabra);
+    }
+  });
+
+  test('acepta las groserías pedidas, pero el bot no las usa (3.3, JR-16)', () {
+    for (final palabra in [
+      'naco', 'prietas', 'tortillera', 'conchudo', 'chucha', 'puñeta', //
+      'gonorrea', 'desmadre', 'desmadrosa', 'valemadrista', 'chingazo',
+      'putazos', 'putiza', 'güevón', 'güevonas', 'tetona', 'tetuda', 'culón',
+      'culonas', 'pedorro', 'meona', 'pajeros', 'meretrices', 'zoofílica',
+      'exhibicionistas', 'narcomenudeo', 'narcocorridos', 'ketamina',
+      'culear', 'culeando', 'madreó', 'madrearon', 'emputado', 'emputé',
+      'balacear', 'balacearon', 'valemadrismo', 'pedorrera', 'pedorrientas',
+      'emputecer', 'emputezco', 'exhibitionism', 'strangled', 'güey',
+    ]) {
+      expect(diccionario.nivelDe(normalizar(palabra)!), nivelReservado,
+          reason: palabra);
+    }
+    for (final palabra in ['mongólico', 'lencha']) {
+      expect(diccionario.contiene(normalizar(palabra)!), isFalse,
+          reason: palabra);
+    }
+  });
+
   test('acepta palabras de los dos idiomas, plurales y verbos (3.3)', () {
     for (final palabra in [
       'casa', 'casas', 'canción', 'niño', 'español', 'corrimos', 'jitomate', //

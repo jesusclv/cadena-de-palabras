@@ -136,3 +136,41 @@ jodidamente
 meados
 puteros
 vergazo vergazos
+
+# Agregadas al diccionario y excluidas del bot el 28 de diciembre de 2026
+naco naca nacos nacas                           # insulto clasista
+prieto prieta prietos prietas                   # color oscuro, apretado
+tortillera tortilleras                          # quien hace tortillas
+conchudo conchuda conchudos conchudas
+chucha chuchas
+puñeta puñetas
+gonorrea gonorreas
+desmadre desmadres
+desmadroso desmadrosa desmadrosos desmadrosas
+valemadrista valemadristas
+chingazo chingazos
+putazo putazos
+putiza putizas
+güevón güevona güevones güevonas
+tetón tetona tetones tetonas
+tetudo tetuda tetudos tetudas
+culón culona culones culonas
+pedorro pedorra pedorros pedorras
+meón meona meones meonas
+pajero pajera pajeros pajeras
+
+# Ya estaban en el diccionario; excluidas del bot el 28 de diciembre de 2026
+valemadrismo valemadrismos
+pedorrero pedorrera pedorreros pedorreras
+pedorriento pedorrienta pedorrientos pedorrientas
+# Emputecer es irregular: cada forma va escrita, sin acentos.
+emputece emputeced emputeceis emputecemos emputecen emputecer emputecera
+emputeceran emputeceras emputecere emputecereis emputeceremos emputeceria
+emputeceriais emputeceriamos emputecerian emputecerias emputeces emputeci
+emputecia emputeciais emputeciamos emputecian emputecias emputecida emputecidas
+emputecido emputecidos emputeciendo emputeciera emputecierais emputecieramos
+emputecieran emputecieras emputeciere emputeciereis emputecieremos emputecieren
+emputecieres emputecieron emputeciese emputecieseis emputeciesemos emputeciesen
+emputecieses emputecimiento emputecimientos emputecimos emputecio emputeciste
+emputecisteis emputezca emputezcais emputezcamos emputezcan emputezcas
+emputezco

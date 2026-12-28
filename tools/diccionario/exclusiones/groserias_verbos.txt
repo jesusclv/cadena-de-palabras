@@ -4,4 +4,5 @@
 # formas simples de cada verbo (cagar, cagaba, cagando…). Los jugadores sí
 # pueden usarlas. Lo que sigue a "#" es un comentario.
 
-cagar chingar coger encabronar encular follar joder mear pajear putear
+cagar chingar coger culear emputar encabronar encular follar joder madrear mear
+pajear putear

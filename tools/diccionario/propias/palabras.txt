@@ -495,3 +495,45 @@ reinvertid reinvertida reinvertidos reinvertidas
 
 # La regla de -se (sección 3.3) no lo alcanza: ir es más corto que el mínimo.
 irse
+
+# Mexicanismos de la lista mínima (test/resultado_test.dart) que faltaban
+chido chida chidos chidas
+padrísimo padrísima padrísimos padrísimas
+chafa chafas
+órale
+ándale
+chipote chipotes
+fodongo fodonga fodongos fodongas
+chamuco chamucos
+chaparro chaparra chaparros chaparras
+cuete cuetes
+
+# Pedidas por el desarrollador el 28 de diciembre de 2026. Los jugadores pueden
+# usarlas; el bot y las pistas, no: todas están también en exclusiones/.
+güey güeyes
+naco naca nacos nacas
+prieto prieta prietos prietas
+tortillera tortilleras
+conchudo conchuda conchudos conchudas
+chucha chuchas
+puñeta puñetas
+gonorrea gonorreas
+desmadre desmadres
+desmadroso desmadrosa desmadrosos desmadrosas
+valemadrista valemadristas
+chingazo chingazos
+putazo putazos
+putiza putizas
+güevón güevona güevones güevonas
+tetón tetona tetones tetonas
+tetudo tetuda tetudos tetudas
+culón culona culones culonas
+pedorro pedorra pedorros pedorras
+meón meona meones meonas
+pajero pajera pajeros pajeras
+meretriz meretrices
+zoofílico zoofílica zoofílicos zoofílicas
+exhibicionista exhibicionistas
+narcomenudeo narcomenudeos
+narcocorrido narcocorridos
+ketamina ketaminas

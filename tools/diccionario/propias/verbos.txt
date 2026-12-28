@@ -65,3 +65,10 @@ viabilizar vivenciar
 # Wikidata lo tiene, pero escribe sus formas con el pronombre separado
 # (me endrogo), así que no se pueden leer.
 endrogar
+
+# Mexicanismo de la lista mínima (test/resultado_test.dart)
+apapachar
+
+# Pedidos por el desarrollador el 28 de diciembre de 2026. El bot no los usa:
+# están también en exclusiones/groserias_verbos.txt y sensibles_verbos.txt.
+culear madrear emputar balacear
