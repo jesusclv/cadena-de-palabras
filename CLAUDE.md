@@ -71,6 +71,7 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 - Commits con Conventional Commits, citando el ID: `feat(motor): validación de palabra (JR-04)`.
 - Ramas cortas por tarea; `main` siempre debe pasar la integración continua.
 - Cada función nueva del motor llega con pruebas. Cobertura del motor: 80 % o más (RNF-18).
+- En la app, Material se importa con package:material_ui/material_ui.dart; package:flutter/material.dart está obsoleto desde Flutter 3.47.
 
 ## Estado actual (incremento I0)
 
