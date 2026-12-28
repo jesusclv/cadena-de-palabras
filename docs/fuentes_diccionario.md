@@ -12,7 +12,7 @@ licencias, en [licencias_diccionario.md](licencias_diccionario.md).
 | Palabras en inglés | SCOWL / ESDB, tamaño 70 | Permisiva, tipo MIT | No | Incluir el aviso de copyright |
 | Nombres en español | INE (España) | CC BY 4.0 | No | Citar la fuente y la fecha |
 | Nombres en inglés | SSA (EE. UU.) | CC0 1.0 | No | Ninguna |
-| Frecuencia, ambos idiomas | Google Books Ngram v3, en las listas limpias de `orgtre` | CC BY 3.0 | No | Atribución, licencia e indicar los cambios |
+| Frecuencia | Google Books Ngram v3: en español, los datos originales; en inglés, la lista limpia de `orgtre` | CC BY 3.0 | No | Atribución, licencia e indicar los cambios |
 
 Con esta combinación, la app puede llevar anuncios y ser de código cerrado, y no hay que publicar el diccionario.
 Basta con mostrar las licencias en la app (`LicenseRegistry` de Flutter) y registrarlas en el repositorio.
@@ -196,6 +196,12 @@ Tomadas el 27 de diciembre de 2026:
 | Resultado | `assets/diccionario/`, con el diccionario completo y la lista común. La CI prueba esos archivos |
 | Groserías | El jugador puede usarlas; el bot y las pistas no. Una lista de exclusión las quita de la lista común |
 | Insultos de odio | Una lista de exclusión los quita del diccionario completo |
+| Frecuencia en español | Los datos originales de Google Books Ngram v3 sustituyen a la lista de 10,000 palabras de `orgtre`. Ordenan el diccionario completo y amplían la lista común a 30,000 palabras en español |
+| Palabras candidatas | Las que Ngram usa mucho y faltan en el diccionario van a `tools/diccionario/candidatas.txt`. Ninguna entra sin la revisión del desarrollador |
+| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías (JR-15, JR-16) |
+| Participios | El femenino y los plurales se completan solo a partir de participios que ya están en Wikidata |
+| Nombres propios en inglés | Días, meses, idiomas y nacionalidades (`propias/ingles.txt`). Países y ciudades siguen fuera |
+| *Kike* y *Quique* | *Kike* queda excluido por ser un insulto antisemita en inglés; *Quique* se acepta |
 | Licencias | `docs/licencias_diccionario.md` y `LicenseRegistry` en la app |
 
 La lista propia y las dos de exclusión empiezan como borradores, que revisa el desarrollador.
@@ -207,29 +213,29 @@ Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | Aporte | Palabras nuevas |
 | --- | --- |
 | Wikidata | 497,151 |
-| SCOWL | 111,774 |
-| Nombres del INE y la SSA | 11,458 |
-| Lista propia: verbos regulares, ya conjugados | 2,468 |
-| Lista propia: palabras | 685 |
+| Participios completados: femenino y plurales | 6,431 |
+| Lista propia: palabras | 863 |
+| Lista propia: verbos regulares, ya conjugados | 2,483 |
+| SCOWL | 111,588 |
+| Lista propia: días, meses, idiomas y nacionalidades en inglés | 374 |
+| Nombres del INE y la SSA | 11,423 |
 | Lista propia: nombres | 199 |
 | Quitadas por odio | −64 |
-| **Diccionario** | **623,671** |
+| **Diccionario** | **630,448** |
 
-La columna cuenta solo lo que no estaba en las fuentes anteriores de la tabla. La lista común tiene 18,974 palabras.
+Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.5 MB. Incluye el nivel de frecuencia de cada
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,248 palabras y pesa 0.5 MB.
 
-### Huecos encontrados
+### Cobertura
 
 - **A Wikidata le falta vocabulario corriente.** De 3,159 palabras cotidianas probadas faltaban unas 180, entre el 5 y el 6 %
-  (*nadar*, *lavar*, *payaso*, *prisa*, *suéter*). Ya están en la lista propia, pero la muestra la escribimos a mano:
-  es de esperar que falten otras en el mismo porcentaje del vocabulario no probado.
-- **Participios incompletos:** 2,257 de los 8,583 verbos de Wikidata no tienen el femenino ni los plurales del participio (*tocada*, *tocados*).
+  (*nadar*, *lavar*, *payaso*). Ya están en la lista propia.
+- **Candidatas:** con 10,000 apariciones o más en Ngram faltan 1,835 palabras que parecen válidas (*ignorante*, *tirano*, *ventanal*).
+  Por debajo de ese mínimo hay decenas de miles más, con mucho ruido. `dart run bin/candidatas.dart <mínimo>` genera otra tanda.
+- **Letras escasas:** la lista común no tiene palabras con ñ ni con x, y tiene 43 con z y 56 con y. El respaldo de JR-15 y JR-16
+  cubre esos casos: una prueba comprueba que cada letra tiene más de 60 palabras utilizables, el máximo de una partida (JR-14).
 
-### Pendiente de decidir
+### Pendiente
 
-1. **La lista común no alcanza para algunas letras.** No tiene palabras con ñ ni con x, y tiene 9 con z y 31 con y, entre los tres
-   niveles. El bot (JR-16) y las pistas se quedarían sin respuesta. La sección 6 preveía generar una lista más larga desde
-   Google Books Ngram v3 (CC BY 3.0): para el español son 3 archivos, 3.2 GB en total. También serviría para detectar las palabras que faltan.
-2. **Participios:** completar el femenino y los plurales con la herramienta.
-3. **Días, meses, idiomas y gentilicios en inglés** (*Monday*, *English*): fuera, porque la sección 3.3 de la especificación solo admite
-   nombres de pila como nombres propios.
-4. **Revisión de los borradores** en `tools/diccionario/propias/` y `tools/diccionario/exclusiones/`.
+1. **Revisión de los borradores:** `exclusiones/`, `propias/` y `candidatas.txt`, en `tools/diccionario/`.
+2. **JR-16:** definir qué juega el bot si se agota la letra en el rango de su nivel, pero quedan palabras en los otros dos.
