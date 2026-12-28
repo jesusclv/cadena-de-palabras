@@ -7,7 +7,7 @@ import 'package:motor/motor.dart';
 Diccionarios diccionariosDePrueba({int version = 1, int? versionComunes}) =>
     Diccionarios(
       completo: DiccionarioCompacto(
-        codificarDiccionario({'casa': 200, 'apple': 200}, version: version),
+        codificarDiccionario(['casa', 'apple'], version: version),
       ),
       comunes: ListaComun(
         codificarListaComun({'casa': 1}, version: versionComunes ?? version),
@@ -31,9 +31,8 @@ final _palabras = [
       for (final ultima in 'acen'.split('')) '$inicial${media}a$ultima',
 ];
 
-DiccionarioCompacto diccionarioDePartida() => DiccionarioCompacto(
-  codificarDiccionario({for (final p in _palabras) p: 100}, version: 1),
-);
+DiccionarioCompacto diccionarioDePartida() =>
+    DiccionarioCompacto(codificarDiccionario(_palabras, version: 1));
 
 /// Un bot que juega con [diccionarioDePartida], siempre igual con la misma
 /// [semilla]. [fallo] es la probabilidad de que se le acabe el tiempo.

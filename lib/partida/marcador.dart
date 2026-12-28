@@ -3,7 +3,7 @@ import 'package:motor/motor.dart';
 
 import '../l10n/textos.dart';
 
-/// Nombre, vidas y puntos de cada jugador (RF-15).
+/// Nombre y vidas de cada jugador (RF-15).
 class Marcador extends StatelessWidget {
   final Partida partida;
   final Map<Jugador, String> nombres;
@@ -59,11 +59,6 @@ class Marcador extends StatelessWidget {
                             ),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      textos.puntos(partida.puntos[jugador]!),
-                      textAlign: .center,
                     ),
                   ],
                 ),

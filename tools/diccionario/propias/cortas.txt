@@ -1,0 +1,19 @@
+# Palabras de 1 y 2 letras que se aceptan (JR-04 a, RF-38). Las fuentes traen
+# abreviaturas, letras sueltas e iniciales, así que una palabra tan corta solo
+# entra al diccionario si está en esta lista. El bot y las pistas no las usan.
+# Lo que sigue a "#" es un comentario.
+#
+# Revisadas por el desarrollador el 28 de diciembre de 2026. Quitó también cu,
+# fi, na, pa, ta, za, et, ne, od, oo, ut, wo y xu.
+
+# Español (Wikidata); muchas existen también en inglés
+a ad ah al as ay be ce da de di do e el en es ex fa fe ge ha he hi i id ir ji
+ka la le lo me mi ni no ña ño ñu o oh oi os pe pi re ro se si so su te ti to
+tu u un uy va ve vi xi y ya ye yo
+
+# Solo en inglés (SCOWL)
+ai am an at ax bi by eh em er go ho if in is it ja jo ki ma mu my nu of ok om
+on or ow ox qi sh uh um up us we
+
+# Nombres (INE y SSA)
+bo cy ed ky li lu ty vy yi yu

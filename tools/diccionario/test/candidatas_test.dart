@@ -18,7 +18,7 @@ void main() {
 
   test('omite las conocidas, las excluidas, las raras y los nombres', () {
     final diccionario = DiccionarioCompacto(
-        codificarDiccionario({'casa': nivelMinimo}, version: 1));
+        codificarDiccionario(['casa'], version: 1));
     final candidatas = palabrasCandidatas(const [
       Frecuencia('casa', 'casa', 900, 0),
       Frecuencia('tirano', 'tirano', 800, 100),

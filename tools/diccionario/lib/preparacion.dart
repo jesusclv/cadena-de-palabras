@@ -2,7 +2,6 @@
 library;
 
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:motor/motor.dart';
 
@@ -11,6 +10,13 @@ import 'ngram.dart';
 /// Reúne palabras ya normalizadas y cuenta de dónde salieron.
 class Union {
   final Set<String> palabras = {};
+
+  /// Las únicas palabras de menos de [longitudMinimaComun] letras que se
+  /// admiten: en las fuentes, casi todas las demás son abreviaturas o letras
+  /// sueltas (JR-04 a, `propias/cortas.txt`).
+  final Set<String> cortas;
+
+  Union({this.cortas = const {}});
 
   /// Palabras nuevas que aportó cada fuente.
   final Map<String, int> aportes = {};
@@ -34,6 +40,9 @@ class Union {
       _rechazar(fuente, 'caracteres inválidos');
     } else if (palabra.length < longitudMinima) {
       _rechazar(fuente, 'muy corta');
+    } else if (palabra.length < longitudMinimaComun &&
+        !cortas.contains(palabra)) {
+      _rechazar(fuente, 'corta sin revisar');
     } else if (palabras.add(palabra)) {
       aportes[fuente] = aportes[fuente]! + 1;
     }
@@ -92,8 +101,8 @@ class Comunes {
 }
 
 /// Divide [frecuencias], de la más frecuente a la menos, en rangos del mismo
-/// tamaño (JR-16). Solo quedan palabras del [diccionario] que no estén en
-/// [excluidas].
+/// tamaño (JR-16). Solo quedan palabras del [diccionario] de al menos
+/// [longitudMinimaComun] letras que no estén en [excluidas].
 Comunes clasificar(Iterable<String> frecuencias,
     {required Set<String> diccionario, required Set<String> excluidas}) {
   final validas = <String>{};
@@ -101,7 +110,7 @@ Comunes clasificar(Iterable<String> frecuencias,
   for (final entrada in frecuencias) {
     final palabra = normalizar(entrada);
     if (palabra == null ||
-        palabra.length < longitudMinima ||
+        palabra.length < longitudMinimaComun ||
         excluidas.contains(palabra)) {
       continue;
     }
@@ -112,6 +121,30 @@ Comunes clasificar(Iterable<String> frecuencias,
     for (final palabra in validas)
       palabra: posicion++ * rangosDeFrecuencia ~/ validas.length + 1,
   }, faltantes.toList());
+}
+
+/// Palabras que debe tener, como mínimo, cada letra de la lista común.
+///
+/// El bot no usa otras (JR-16). Con menos, un jugador que siempre le deje la
+/// misma letra lo deja sin palabras y le gana casi siempre. Con 60 ya no saca
+/// ventaja: se comprueba con `bin/simular_bot.dart truco`.
+const int minimoDeComunes = 60;
+
+/// Las letras de la lista común con menos de [minimoDeComunes] palabras y
+/// cuántas tienen. Omite las letras en las que no termina ninguna palabra del
+/// [diccionario], como la ñ: nadie puede dejárselas al bot una y otra vez.
+Map<String, int> letrasEscasas(Iterable<String> comunes,
+    {required Iterable<String> diccionario}) {
+  final cantidad = <String, int>{};
+  for (final palabra in comunes) {
+    cantidad.update(palabra[0], (n) => n + 1, ifAbsent: () => 1);
+  }
+  final finales = {for (final p in diccionario) p[p.length - 1]};
+  return {
+    for (final letra in alfabeto)
+      if (finales.contains(letra) && (cantidad[letra] ?? 0) < minimoDeComunes)
+        letra: cantidad[letra] ?? 0,
+  };
 }
 
 /// El femenino y los plurales de cada participio masculino de [participios]:
@@ -161,35 +194,15 @@ Set<String> conInfinitivosEnSe(Set<String> palabras) => {
         if (palabra.endsWith('r')) '${palabra}se',
     };
 
-/// El nivel de frecuencia de cada palabra del [diccionario] para el respaldo
-/// del bot y las pistas (JR-15, JR-16).
-///
-/// La escala es logarítmica: entre un nivel y el siguiente, las [apariciones]
-/// crecen alrededor de un 8 %. Las [reservadas] nunca se eligen.
-Map<String, int> nivelesDeFrecuencia(Set<String> diccionario,
-    {required Map<String, int> apariciones, required Set<String> reservadas}) {
-  final tope = log(1 +
-      diccionario.fold(0, (mayor, p) => max(mayor, apariciones[p] ?? 0)));
-  return {
-    for (final palabra in diccionario)
-      palabra: switch (apariciones[palabra]) {
-        _ when reservadas.contains(palabra) => nivelReservado,
-        final int n when n > 0 => nivelMinimo +
-            (log(1 + n) / tope * (nivelMaximo - nivelMinimo)).round(),
-        _ => nivelMinimo,
-      },
-  };
-}
-
 /// Casos compartidos entre Dart y TypeScript para leer el diccionario (RNF-19).
 ///
-/// Salen de [niveles], antes de codificar, así que sirven para comprobar a los
+/// Salen de [palabras], antes de codificar, así que sirven para comprobar a los
 /// dos lectores. Incluye las palabras [probadas], estén o no en el
 /// diccionario, y la primera, la del medio y la última de cada letra.
-String vectoresDelDiccionario(Map<String, int> niveles,
+String vectoresDelDiccionario(Set<String> palabras,
     {required int version, required Iterable<String> probadas}) {
   final porLetra = {for (final letra in alfabeto) letra: <String>[]};
-  for (final palabra in niveles.keys.toList()..sort()) {
+  for (final palabra in palabras.toList()..sort()) {
     porLetra[palabra[0]]!.add(palabra);
   }
   final casos = {
@@ -201,12 +214,14 @@ String vectoresDelDiccionario(Map<String, int> niveles,
         'nota': 'Generado por tools/diccionario/bin/preparar.dart. '
             'No se edita a mano.',
         'version': version,
-        'cantidad': niveles.length,
+        'cantidad': palabras.length,
         'porInicial': {
           for (final MapEntry(key: letra, value: lista) in porLetra.entries)
             letra: lista.length,
         },
-        'palabras': {for (final palabra in casos) palabra: niveles[palabra]},
+        'palabras': {
+          for (final palabra in casos) palabra: palabras.contains(palabra),
+        },
       })}\n';
 }
 

@@ -1,11 +1,12 @@
 # Palabras de los casos compartidos entre Dart y TypeScript (RNF-19). Van
-# normalizadas, estén o no en el diccionario: la herramienta anota el nivel de
-# frecuencia de cada una en test_vectors/diccionario.json.
+# normalizadas, estén o no en el diccionario: la herramienta anota en
+# test_vectors/diccionario.json si cada una está.
 
 # Están
 casa casas casar que los niño niña año ano español ñandu ñoño ñame xilofono
 xenofobia zorro zapato apple running house monday english lupita guadalupe
 xochitl itzel ximena jitomate escrito rotas puestas quique mierda orgasmo suicidio
+a y si no i an yo
 
 # No están
-kike escribida casaa cas4 zzz aaa ñzz qwz germany Casa niÑo ca c casa漢 漢 ÿ
+b cd wo kike escribida casaa cas4 zzz aaa ñzz qwz germany Casa niÑo ca c casa漢 漢 ÿ

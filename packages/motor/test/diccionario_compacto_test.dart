@@ -12,7 +12,7 @@ void main() {
     'casas', 'ola', 'sol',
   ];
   Uint8List codificar([Iterable<String> lista = palabras]) =>
-      codificarDiccionario({for (final p in lista) p: nivelMinimo}, version: 7);
+      codificarDiccionario(lista, version: 7);
 
   group('DiccionarioCompacto', () {
     final diccionario = DiccionarioCompacto(codificar());
@@ -60,38 +60,17 @@ void main() {
       expect(vacio.contarPorInicial('s'), 0);
     });
 
+    test('JR-04 a: admite palabras de 1 y 2 letras', () {
+      final cortas = DiccionarioCompacto(codificar(['a', 'an', 'ano', 'y']));
+      expect(cortas.contiene('a'), isTrue);
+      expect(cortas.contiene('an'), isTrue);
+      expect(cortas.contiene('n'), isFalse);
+      expect(cortas.contarPorInicial('a'), 3);
+      expect(cortas.contarPorInicial('y'), 1);
+    });
+
     test('el mismo contenido produce los mismos bytes, en cualquier orden', () {
       expect(codificar(palabras.reversed), codificar());
-    });
-  });
-
-  group('JR-15 y JR-16: respaldo de la lista común', () {
-    final diccionario = DiccionarioCompacto(codificarDiccionario({
-      'zorra': nivelReservado, 'zafio': nivelMinimo, 'zorro': 90, //
-      'zona': 200, 'zapato': 200, 'zumo': 40, 'casa': nivelMaximo,
-      'xix': nivelReservado,
-    }, version: 7));
-
-    test('da el nivel de cada palabra', () {
-      expect(diccionario.nivelDe('casa'), nivelMaximo);
-      expect(diccionario.nivelDe('zorra'), nivelReservado);
-      expect(diccionario.nivelDe('perro'), isNull);
-    });
-
-    test('elige la más frecuente sin usar; en empate, la primera', () {
-      final usadas = <String>{};
-      final elegidas = <String>[];
-      for (var palabra = diccionario.masFrecuente('z', usadas);
-          palabra != null;
-          palabra = diccionario.masFrecuente('z', usadas)) {
-        elegidas.add(palabra);
-        usadas.add(palabra);
-      }
-      expect(elegidas, ['zapato', 'zona', 'zorro', 'zumo', 'zafio']);
-    });
-
-    test('nunca elige una palabra reservada', () {
-      expect(diccionario.masFrecuente('x', {}), isNull);
     });
   });
 
@@ -99,13 +78,6 @@ void main() {
     test('palabras sin normalizar o cortas', () {
       expect(() => codificar(['Árbol']), throwsArgumentError);
       expect(() => codificar(['a' * (longitudMinima - 1)]), throwsArgumentError);
-    });
-
-    test('niveles fuera de 0 a 255', () {
-      for (final nivel in [-1, 256]) {
-        expect(() => codificarDiccionario({'sol': nivel}, version: 1),
-            throwsArgumentError);
-      }
     });
   });
 
@@ -143,6 +115,12 @@ void main() {
       expect(lista.palabrasCon('c', rango: 1), ['cama', 'casa']);
       expect(lista.palabrasCon('c', rango: 3), ['cofre']);
       expect(lista.palabrasCon('z', rango: 1), isEmpty);
+    });
+
+    test('JR-16: no admite palabras de menos de 3 letras', () {
+      expect(longitudMinimaComun, 3);
+      expect(() => codificarListaComun({'no': 1}, version: 1),
+          throwsArgumentError);
     });
 
     test('rechaza rangos fuera de 1 a 3', () {

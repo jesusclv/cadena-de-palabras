@@ -90,15 +90,6 @@
       }
     }
   },
-  "puntos": "{puntos, plural, =1{1 punto} other{{puntos} puntos}}",
-  "@puntos": {
-    "description": "Puntos de un jugador (JR-13).",
-    "placeholders": {
-      "puntos": {
-        "type": "int"
-      }
-    }
-  },
   "vidas": "{vidas, plural, =0{Sin vidas} =1{1 vida} other{{vidas} vidas}}",
   "@vidas": {
     "description": "Vidas de un jugador, para TalkBack (JR-12).",
@@ -108,14 +99,11 @@
       }
     }
   },
-  "palabrasUsadas": "Palabras usadas: {usadas} de {limite}",
+  "palabrasUsadas": "Palabras usadas: {usadas}",
   "@palabrasUsadas": {
-    "description": "Título de la lista de palabras (RF-15, JR-14).",
+    "description": "Título de la lista de palabras (RF-15).",
     "placeholders": {
       "usadas": {
-        "type": "int"
-      },
-      "limite": {
         "type": "int"
       }
     }
@@ -124,9 +112,9 @@
   "@rechazoCaracteres": {
     "description": "Motivo de rechazo (JR-04 b)."
   },
-  "rechazoCorta": "Debe tener {minimo} letras o más.",
+  "rechazoCorta": "{minimo, plural, =1{Escribe una palabra.} other{Debe tener {minimo} letras o más.}}",
   "@rechazoCorta": {
-    "description": "Motivo de rechazo (JR-04 a).",
+    "description": "Motivo de rechazo (JR-04 a). Con un mínimo de 1 letra, solo aparece si no se escribió nada.",
     "placeholders": {
       "minimo": {
         "type": "int"
@@ -157,15 +145,6 @@
   "empate": "Empate",
   "@empate": {
     "description": "Resultado (JR-14)."
-  },
-  "finLimite": "Llegaron a {limite} palabras.",
-  "@finLimite": {
-    "description": "Por qué terminó (JR-14).",
-    "placeholders": {
-      "limite": {
-        "type": "int"
-      }
-    }
   },
   "finSinLetras": "Ya no quedan letras con suficientes palabras.",
   "@finSinLetras": {

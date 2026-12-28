@@ -26,7 +26,7 @@ List<String> letrasViables({
 /// Es la última letra de la palabra (JR-06). Si no es viable, se elige entre
 /// las viables con [semilla] y el algoritmo de JR-18, para que ambos teléfonos
 /// obtengan la misma (JR-07). Devuelve `null` si no queda ninguna letra viable:
-/// la partida termina por puntos (JR-14).
+/// la partida termina (JR-14).
 ///
 /// [palabra] siempre cuenta como usada, esté o no en [usadas].
 String? siguienteLetra({

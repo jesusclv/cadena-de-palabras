@@ -61,7 +61,7 @@ void main() {
     expect({for (final l in alfabeto) l: diccionario.contarPorInicial(l)},
         vectores['porInicial']);
     final casos = vectores['palabras'] as Map<String, dynamic>;
-    expect({for (final p in casos.keys) p: diccionario.nivelDe(p)}, casos);
+    expect({for (final p in casos.keys) p: diccionario.contiene(p)}, casos);
   });
 
   test('acepta los nombres obligatorios', () {
@@ -101,8 +101,9 @@ void main() {
       'huevonada', 'huevonear', 'huevoneando', 'meretricio', 'meretricias',
       'strangulate', 'strangulation', 'strangleholds', 'balacera', 'balaceras',
     ]) {
-      expect(diccionario.nivelDe(normalizar(palabra)!), nivelReservado,
+      expect(diccionario.contiene(normalizar(palabra)!), isTrue,
           reason: palabra);
+      expect(comunes.rangoDe(normalizar(palabra)!), isNull, reason: palabra);
     }
     for (final palabra in ['mongólico', 'lencha']) {
       expect(diccionario.contiene(normalizar(palabra)!), isFalse,
@@ -141,8 +142,7 @@ void main() {
     expect(diccionario.contiene('quique'), isTrue);
   });
 
-  test('el bot y las pistas no tienen groserías, sexo, temas delicados ni raras',
-      () {
+  test('el bot y las pistas no tienen ninguna palabra excluida (3.3)', () {
     final reservadas = {
       ...lista('exclusiones/sexual.txt'),
       ...lista('exclusiones/sexual_verbos.txt').expand(conjugarRegular),
@@ -151,9 +151,10 @@ void main() {
       ...lista('exclusiones/groserias.txt'),
       ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
       ...lista('exclusiones/raras.txt'),
+      ...lista('exclusiones/infantiles.txt'),
     };
     expect(comunes.palabras.toSet().intersection(reservadas), isEmpty);
-    // Los jugadores sí pueden usarlas; el respaldo del bot, no.
+    // Los jugadores sí pueden usarlas.
     expect(diccionario.contiene('mierda'), isTrue);
     expect(diccionario.contiene('orgasmo'), isTrue);
     expect(diccionario.contiene('suicidio'), isTrue);
@@ -161,9 +162,8 @@ void main() {
       expect(diccionario.contiene(rara), isTrue);
     }
     expect(
-        reservadas
-            .where(diccionario.contiene)
-            .where((p) => diccionario.nivelDe(p) != nivelReservado),
+        lista('exclusiones/infantiles.txt')
+            .where((p) => !diccionario.contiene(p)),
         isEmpty);
   });
 
@@ -173,35 +173,53 @@ void main() {
       'drogue', 'fornique', 'sodomice', 'erotice', 'descuartice', 'desvirgue',
       'cojo', 'coja', 'cojan', 'cojamos',
     ]) {
-      expect(diccionario.nivelDe(palabra), nivelReservado, reason: palabra);
-      expect(comunes.palabras, isNot(contains(palabra)), reason: palabra);
+      expect(diccionario.contiene(palabra), isTrue, reason: palabra);
+      expect(comunes.rangoDe(palabra), isNull, reason: palabra);
     }
   });
 
   test('el bot usa las palabras que se decidió permitir (3.3)', () {
     for (final palabra in [
-      'negro', 'indio', 'gitano', 'gringo', 'muerte', 'morir', 'violencia', //
-      'guerra', 'adiccion', 'extasis', 'segregacion', 'supremacia',
-      'tortillero', 'tortilleros',
+      'ladrón', 'cárcel', 'espada', 'batalla', 'soldado', 'enemigo', //
+      'sangre', 'veneno', 'cuchillo', 'golpe', 'bomba', 'vino', 'bruja',
+      'fantasma', 'vampiro', 'esqueleto', 'calavera', 'viuda', 'enfermo',
+      'virus', 'diabetes', 'autismo', 'embarazo', 'parto', 'gay', 'lesbiana',
+      'negro', 'indio', 'loco', 'pecado', 'divorcio', 'gitano', 'segregación',
     ]) {
-      expect(diccionario.nivelDe(palabra), greaterThan(nivelReservado),
-          reason: palabra);
+      expect(comunes.rangoDe(normalizar(palabra)!), isNotNull, reason: palabra);
     }
   });
 
-  test('el bot siempre tiene respaldo en una letra viable (JR-15, JR-16)', () {
-    // Una partida tiene como máximo 60 palabras (JR-14).
-    const maximo = 60;
-    final permitidas = <String, int>{};
-    for (final palabra in palabras) {
-      if (diccionario.nivelDe(palabra) != nivelReservado) {
-        permitidas.update(palabra[0], (n) => n + 1, ifAbsent: () => 1);
-      }
+  test('el bot no usa las que se decidió quitar (3.3)', () {
+    for (final palabra in [
+      'muerte', 'morir', 'matar', 'cadáver', 'violencia', 'guerra', 'sida', //
+      'sidas', 'aids', 'adicción', 'éxtasis',
+    ]) {
+      expect(diccionario.contiene(normalizar(palabra)!), isTrue,
+          reason: palabra);
+      expect(comunes.rangoDe(normalizar(palabra)!), isNull, reason: palabra);
     }
-    for (final letra in alfabeto) {
-      expect(permitidas[letra], greaterThan(maximo), reason: letra);
+  });
+
+  test('cada letra tiene palabras comunes para el bot (JR-16)', () {
+    expect(letrasEscasas(comunes.palabras, diccionario: palabras), isEmpty);
+    // Ninguna palabra termina en ñ: solo la recibe si se la eligen, 3 veces
+    // como máximo (JR-02, JR-11).
+    expect(palabras.where((p) => p.endsWith('ñ')), isEmpty);
+    expect(comunes.palabras.where((p) => p.startsWith('ñ')).length,
+        greaterThanOrEqualTo(8));
+  });
+
+  test('las palabras de 1 y 2 letras son las revisadas (JR-04 a)', () {
+    final cortas = lista('propias/cortas.txt');
+    expect(cortas, hasLength(112));
+    expect(palabras.where((p) => p.length < longitudMinimaComun).toSet(), cortas);
+    for (final palabra in ['a', 'y', 'sí', 'no', 'I', 'an']) {
+      expect(diccionario.contiene(normalizar(palabra)!), isTrue,
+          reason: palabra);
     }
-    expect(diccionario.masFrecuente('ñ', {}), isNotNull);
+    expect(comunes.palabras.where((p) => p.length < longitudMinimaComun),
+        isEmpty);
   });
 
   test('un verbo pronominal vale con -se y sin él (3.3)', () {
@@ -228,7 +246,8 @@ void main() {
           reason: palabra);
     }
     for (final palabra in ['suicido', 'suicidarse', 'drogarse', 'masturbarse']) {
-      expect(diccionario.nivelDe(palabra), nivelReservado, reason: palabra);
+      expect(diccionario.contiene(palabra), isTrue, reason: palabra);
+      expect(comunes.rangoDe(palabra), isNull, reason: palabra);
     }
   });
 

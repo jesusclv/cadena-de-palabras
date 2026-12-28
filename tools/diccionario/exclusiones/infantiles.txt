@@ -1,0 +1,122 @@
+# Palabras que podrían molestarle a un niño (RF-38, sección 3.3, JR-15, JR-16).
+#
+# El bot y las pistas no las usan; los jugadores sí pueden. Salieron de revisar
+# la lista común completa con la pregunta «¿le molestaría a un niño leerla?» y
+# las aprobó el desarrollador el 28 de diciembre de 2026. Van palabra por
+# palabra, sin acentos: aquí solo están las formas que tenía la lista común. Si
+# la lista común crece, hay que revisar las palabras nuevas.
+#
+# Con el mismo criterio, el desarrollador decidió que el bot SÍ puede usar
+# ladrón, cárcel, espada, batalla, soldado, enemigo, sangre, veneno, cuchillo,
+# golpe, bomba, vino, bruja, fantasma, vampiro, esqueleto, calavera, viuda,
+# enfermo, virus, diabetes, autismo, embarazo, parto, gay, lesbiana, negro,
+# indio, loco, pecado y divorcio. Lo que sigue a "#" es un comentario.
+
+# Sida, con las formas que hoy no están en la lista común
+aids sida sidas seropositivo seropositiva seropositivos seropositivas
+seropositive
+
+# Guerra, matar y morir
+cadaver cadaveres guerra guerras guerrilla guerrillas guerrillera guerrillero
+guerrilleros kill killed killer killing mata mataba mataban matadero matado
+matan matando matar matara mataran matare mataria matarian mataron matarse
+mataste maten mato moria morian morimos morir morira moriran moriras morire
+moriria moririan morirse mortal mortales mortalidad mortality mortalmente
+mortandad muera mueran mueras muere mueren mueres muero muerta muertas muerte
+muertes muerto muertos muriendo muriera murieron muriese murio posguerra
+postwar violence violencia violencias violent violenta violentamente violentas
+violently violento violentos war warfare wars wartime
+
+# Muerte
+agonia agonizante agony ataud ataudes autopsia burial buried bury cementerio
+cementerios cemetery coffin corpse dead deadly death deaths deceased defuncion
+defunciones desaparecida desaparecidas desaparecido desaparecidos die died
+dies difunta difunto difuntos dying enterrada enterradas enterrado enterrados
+enterramiento enterrar enterraron enterro entierro entierros epitafio fallece
+fallecer fallecida fallecido fallecidos fallecieron fallecimiento fallecio
+fatal fatales fatalidad fatalmente funebre funebres funeral funerales
+funeraria funerarias funerario funerarios huerfana huerfano huerfanos letal
+letales lethal luto mausoleo morgue mourning necropolis orfanato orfandad
+perecer perecido perecieron sepulcro sepulcros sepultado sepultados sepultura
+tomb tumba tumbas
+
+# Enfermedades
+amputacion aneurisma asfixia asfixiante cancer canceres cancers carcinoma
+carcinomas chemotherapy cirrosis convulsion convulsiones deforme deformidad
+deformidades demencia demente dementia depresion depresiones depresiva
+depresivo depresivos depressed depression encefalitis epilepsia esquizofrenia
+hemorragia hemorragias hemorrhage hepatitis herpes infarto infartos invalidez
+isquemia isquemica lepra leucemia linfoma lymphoma malaria melanoma meningitis
+metastasis necrosis neoplasia neoplasias paludismo paralitico peste pestes
+plague psicosis psicotico psicoticos quimioterapia radioterapia schizophrenia
+sifilis trombosis tuberculos tuberculosis tumor tumoral tumorales tumores
+tumors viruela
+
+# Armas y violencia
+abusado abusar abuse abused abusiva abusivas abusivo abuso abusos aggression
+aggressive agredido agresion agresiones agresiva agresivas agresividad
+agresivo agresivos agresor agresores amenaza amenazaba amenazaban amenazada
+amenazadas amenazado amenazador amenazadora amenazados amenazan amenazando
+amenazante amenazantes amenazar amenazaron amenazas amenazo ametralladora
+ametralladoras aniquilacion aniquilado aniquilar arma armamento armas armed
+asalta asaltado asaltantes asaltar asaltaron asalto asaltos assault aterra
+aterraba aterrada aterrado aterrador aterradora aterrados aterrorizada
+aterrorizado aterrorizados azotaba azotado azote azotes azoto bala balas
+balazo balazos bleeding bloody bomb bombardeo bombardeos bombarderos bombs
+brutal brutales brutalidad brutalmente bullet bullets castracion chantaje
+crime crimen crimenes crimes criminal criminales criminalidad criminals
+crucificado crucifixion cruel crueldad crueldades crueles cruelmente cruelty
+cruenta delincuencia delincuente delincuentes dinamita dispara disparaba
+disparaban disparada disparado disparados disparan disparando disparar
+dispararon dispare dispares disparo disparos emboscada ensangrentada
+ensangrentado escopeta escopetas extorsion fusil fusilado fusilados
+fusilamiento fusiles granada granadas guillotina gun guns hang hate hated
+hatred herida heridas herido heridos horca horror horrores horrorizada
+horrorizado horrorosa horroroso latigazo latigazos latigo machete martir
+martires martirio misil misiles missile odia odiaba odiaban odiado odian odiar
+odias odie odio odios odiosa odioso paliza palizas pistol pistola pistolas
+puñalada puñaladas puñetazo puñetazos rapto rifle rifles sadico sangrienta
+sangrientas sangriento sangrientos sanguinario shoot shooting shot shots
+terror terrores terrorifico threat threaten threatened threatening threats
+tiroteo trafficking traficante traficantes venganza venganzas vengar vengarse
+vengativo verdugo verdugos victim victima victimas victimizacion victims
+weapon weapons whip whipped wound wounded wounds
+
+# Alcohol, tabaco y drogas
+addiction adiccion adicciones adicta adicto adictos aguardiente alcohol
+alcoholic alcoholica alcoholicas alcoholico alcoholicos alcoholismo beer
+borracha borrachera borracho borrachos brandy casino casinos cerveza cervezas
+champagne champan champaña cigarette cigarettes cigarrillo cigarrillos cigarro
+cigarros coca drunk ebrio embriaguez extasis fuma fumaba fumado fumando fumar
+fumo gambling intoxicacion intoxicaciones licor licores liquor nicotina resaca
+ron smoke smoked smoking tabaco tabaquismo tequila tobacco vodka weed weeds
+whiskey whisky wine wines
+
+# Cuerpo y sexualidad
+adultera adulterio amante amantes anticonceptivos bowel bragas breast breasts
+butt caca calzoncillos calzones circuncision desnuda desnudarse desnudas
+desnudez desnudo desnudos diarrea diarrhea entrepierna erect erected erecto
+escote estiercol excrementos fecal heces lenceria mamar menopausia
+menstruacion menstrual naked orina orinar ovario ovarios penetra penetraba
+penetracion penetrado penetran penetrando penetrante penetrantes penetrar
+penetraron penetrate penetration penetre penetro pis promiscuidad prostata
+prostate pubis seduccion seduce seducido seducir seductor seductora sensual
+sensuales sensualidad sujetador testosterona uretra urinaria urinarias
+urinario urinary urine uterina uterino utero virgin virginidad virilidad
+voluptuosidad vomitando vomitar vomiting vomito vomitos
+
+# Insultos y palabras feas
+anormal anormales asquerosa asqueroso boba bobo canalla chiflado chusma
+cretino dumb escoria estupidamente estupideces estupidez fat fea feas feo feos
+gorda gordas gordo gordos gringo gringos hell inutil inutiles inutilidad
+inutilmente maldecia maldecir maldiciendo maldicion maldiciones maldita
+malditas maldito malditos maniaco mujeriego mulata mulato mulatos necia necio
+necios paja retrasado solterona tonta tontas tonteria tonterias tonto tontos
+ugly yanqui yanquis
+
+# Miedo
+demon demoniaca demoniaco demonio demonios demons desnutricion devil diablo
+diablos espeluznante evil famine hambruna inanicion infernal infernales
+infierno infiernos malnutricion poseida poseido poseidos siniestra siniestro
+siniestros trauma traumas traumatic traumatica traumaticas traumatico
+traumaticos traumatismo traumatismos

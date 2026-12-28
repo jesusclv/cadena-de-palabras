@@ -48,7 +48,8 @@ const _tab = 9, _salto = 10, _coma = 44, _guionBajo = 95;
 
 /// Suma en [conteos] las líneas `palabra TAB año,veces,libros TAB …` de [datos]
 /// desde [primerAno]. Descarta las que llevan etiqueta gramatical (`casa_NOUN`)
-/// y las que no se pueden jugar por JR-04 a y b.
+/// y las que no pueden estar en la lista común, porque son muy cortas o tienen
+/// otros caracteres (JR-16, JR-04 b).
 Future<void> leerNgram(
     Stream<List<int>> datos, Map<String, Conteo> conteos) async {
   final palabra = <int>[];
@@ -66,7 +67,7 @@ Future<void> leerNgram(
       if (total > 0) {
         final original = utf8.decode(palabra, allowMalformed: true);
         final normal = normalizar(original);
-        if (normal != null && normal.length >= longitudMinima) {
+        if (normal != null && normal.length >= longitudMinimaComun) {
           (conteos[normal] ??= Conteo()).agregar(original, total);
         }
       }

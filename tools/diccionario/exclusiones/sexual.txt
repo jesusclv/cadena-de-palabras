@@ -1,9 +1,9 @@
 # Vocabulario sexual no grosero que no usan el bot ni las pistas (RF-38,
 # sección 3.3). Los jugadores sí pueden usarlo, igual que las groserías.
 #
-# No incluye palabras de uso general (desnudo, excitado, penetrar), de salud
-# (menstruación) ni de orientación (gay, homosexual). Lo que sigue a "#" es un
-# comentario. Los verbos van en sexual_verbos.txt.
+# No incluye palabras de uso general (excitado) ni de orientación (gay,
+# homosexual). Desnudo, penetrar y menstruación están en infantiles.txt. Lo que
+# sigue a "#" es un comentario. Los verbos van en sexual_verbos.txt.
 
 # Sexo y actos
 sexo sexos sexual sexuales sexualidad sexualidades sexualmente sexy

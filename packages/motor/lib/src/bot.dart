@@ -50,17 +50,17 @@ final class ConfiguracionBot {
         assert(falloConTurnoCorto >= 0 && falloConTurnoCorto <= 1),
         assert(esperaMaxima > 0 && esperaMaxima < 1);
 
-  /// Valores iniciales de [nivel]. Calibrados para que, en una partida de 60
-  /// palabras contra alguien que nunca falla, el bot pierda sus 3 vidas cerca
-  /// del 59 % de las veces en fácil, 19 % en medio y 2 % en difícil. Se pueden
+  /// Valores iniciales de [nivel]. Calibrados para que un jugador promedio, que
+  /// falla el 5 % de los turnos de 20 s y el 15 % de los de 8 s, le gane cerca
+  /// del 75 % de las veces en fácil, 50 % en medio y 25 % en difícil. Se pueden
   /// comprobar con `tools/diccionario/bin/simular_bot.dart`.
   factory ConfiguracionBot.predeterminada(NivelBot nivel) => switch (nivel) {
         NivelBot.facil => const ConfiguracionBot(
-            falloConTurnoLargo: 0.05, falloConTurnoCorto: 0.15),
+            falloConTurnoLargo: 0.08, falloConTurnoCorto: 0.24),
         NivelBot.medio => const ConfiguracionBot(
-            falloConTurnoLargo: 0.025, falloConTurnoCorto: 0.075),
+            falloConTurnoLargo: 0.05, falloConTurnoCorto: 0.15),
         NivelBot.dificil => const ConfiguracionBot(
-            falloConTurnoLargo: 0.01, falloConTurnoCorto: 0.03),
+            falloConTurnoLargo: 0.03, falloConTurnoCorto: 0.09),
       };
 
   /// Probabilidad de fallar un turno que dura [turno], con los límites de
@@ -99,7 +99,8 @@ final class BotEligeLetra extends DecisionBot {
   const BotEligeLetra(this.letra, {required this.espera});
 }
 
-/// No responde: hay que esperar el límite y llamar a [Partida.vencerTiempo].
+/// No responde, porque falló o porque no le quedan palabras comunes: hay que
+/// esperar el límite y llamar a [Partida.vencerTiempo].
 final class BotSinRespuesta extends DecisionBot {
   const BotSinRespuesta();
 }
@@ -177,34 +178,26 @@ final class Bot {
     };
   }
 
-  /// `null` solo si no queda ninguna palabra permitida para la letra. No pasa
-  /// con el diccionario real, donde cada letra tiene más de 60 (JR-14).
+  /// `null` si a la lista común no le quedan palabras para la letra.
+  ///
+  /// Mira la letra que deja al rival: el fácil, la que tiene más palabras sin
+  /// usar; el medio, cualquiera; el difícil, la que tiene menos.
   String? _elegirPalabra(Partida partida, Set<String> usadas) {
+    // Vienen en orden aleatorio, así que los empates se resuelven al azar.
     final candidatas = _sacarCandidatas(partida.letraObjetivo!, usadas);
     if (candidatas.isEmpty) return null;
-    switch (nivel) {
-      case NivelBot.facil:
-        return _mejor(candidatas, (palabra) => -palabra.length);
-      case NivelBot.medio:
-        // Ya vienen en orden aleatorio.
-        return candidatas.first;
-      case NivelBot.dificil:
-        final sinUsar = {
-          for (final palabra in candidatas)
-            palabra: _sinUsarParaElRival(palabra, partida, usadas),
-        };
-        final minimo = sinUsar.values.reduce(min);
-        return _mejor([
-          for (final palabra in candidatas)
-            if (sinUsar[palabra] == minimo) palabra,
-        ], (palabra) => palabra.length);
-    }
+    int sinUsar(String palabra) =>
+        _sinUsarParaElRival(palabra, partida, usadas);
+    return switch (nivel) {
+      NivelBot.facil => _mejor(candidatas, sinUsar),
+      NivelBot.medio => candidatas.first,
+      NivelBot.dificil => _mejor(candidatas, (palabra) => -sinUsar(palabra)),
+    };
   }
 
   /// Hasta [_candidatas] palabras sin usar, al azar y en orden aleatorio, del
   /// primer rango que tenga alguna: el suyo y después los otros, del más
-  /// frecuente al menos. Si no queda ninguna, la más frecuente del diccionario
-  /// completo (JR-16).
+  /// frecuente al menos (JR-16). Solo usa la lista común, que está revisada.
   List<String> _sacarCandidatas(String letra, Set<String> usadas) {
     for (final rango in [
       nivel.rango,
@@ -221,8 +214,7 @@ final class Bot {
           libres.removeAt(_azar.nextInt(libres.length)),
       ];
     }
-    final respaldo = _diccionario.masFrecuente(letra, usadas);
-    return [if (respaldo != null) respaldo];
+    return const [];
   }
 
   /// Cuántas palabras le quedan al rival si el bot juega [palabra], con la
@@ -230,10 +222,6 @@ final class Bot {
   /// termina con ella (JR-14).
   int _sinUsarParaElRival(
       String palabra, Partida partida, Set<String> usadas) {
-    if (partida.palabras.length + 1 >=
-        partida.configuracion.limiteDePalabras) {
-      return 0;
-    }
     final letra = siguienteLetra(
       palabra: palabra,
       diccionario: _diccionario,
