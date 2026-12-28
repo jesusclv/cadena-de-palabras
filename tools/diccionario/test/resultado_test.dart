@@ -133,7 +133,8 @@ void main() {
 
   test('un verbo pronominal vale con -se y sin él (3.3)', () {
     for (final palabra in ['acurrucar', 'acurrucarse', 'acurrucó', 'dignar',
-        'dignarse', 'endrogo', 'endrogarse']) {
+        'dignarse', 'endrogo', 'endrogarse', 'quejarse', 'arrepentirse',
+        'atreverse', 'lavarse', 'irse']) {
       expect(diccionario.contiene(normalizar(palabra)!), isTrue,
           reason: palabra);
     }
@@ -153,7 +154,9 @@ void main() {
       expect(diccionario.contiene(normalizar(palabra)!), isTrue,
           reason: palabra);
     }
-    expect(diccionario.nivelDe('suicido'), nivelReservado);
+    for (final palabra in ['suicido', 'suicidarse', 'drogarse', 'masturbarse']) {
+      expect(diccionario.nivelDe(palabra), nivelReservado, reason: palabra);
+    }
   });
 
   test('completa los participios, también los irregulares (3.3)', () {

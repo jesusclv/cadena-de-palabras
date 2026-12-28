@@ -103,10 +103,10 @@ Hecho:
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
   `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
-- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 647,234 palabras (9.7 MB, con su frecuencia) y lista común
-  de 39,214 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
+- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 648,914 palabras (9.8 MB, con su frecuencia) y lista común
+  de 39,216 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 110 de 110, herramienta 61 de 61 y `npm test` 24 de 24.
+  motor 110 de 110, herramienta 63 de 63 y `npm test` 24 de 24.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

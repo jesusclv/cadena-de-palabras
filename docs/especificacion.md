@@ -130,7 +130,7 @@ Cada fila tiene un valor propuesto, que es el que se usa en este documento. Camb
 | --- | --- | --- |
 | Longitud mínima | 3 letras | 2 letras (permite *yo*, *no*, *it*) |
 | Plurales y verbos conjugados | Se aceptan | Solo la forma de diccionario (singular, infinitivo) |
-| Verbos con pronombres pegados (*dámelo*, *hacerlo*) | No se aceptan si no están en las fuentes. El infinitivo con -se es la excepción, porque es la entrada del diccionario: valen las dos formas, *acurrucar* y *acurrucarse* (decidido el 27 de diciembre de 2026) | Se aceptan todos |
+| Verbos con pronombres pegados (*dámelo*, *hacerlo*) | No se aceptan si no están en las fuentes. El infinitivo con -se es la excepción, porque es la entrada del diccionario: valen las dos formas, *acurrucar* y *acurrucarse*. Se acepta si el verbo está en el diccionario y Wikidata lo registra con -se, o si esa forma tiene 1,000 usos o más en Google Books (decidido el 27 de diciembre de 2026) | Se aceptan todos |
 | Nombres propios | Nombres de pila. En inglés, también días de la semana, meses, idiomas y nacionalidades (*monday*, *english*), que se escriben en minúscula como las demás palabras (decidido el 27 de diciembre de 2026) | También países y ciudades |
 | Tiempo por turno | 20 s, baja 1 s cada 5 palabras, mínimo 8 s | Fijo en 15 s |
 | Margen de latencia | 1 s | 1.5 s |

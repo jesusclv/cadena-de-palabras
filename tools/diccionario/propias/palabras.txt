@@ -399,7 +399,7 @@ xilófono xilófonos yihad yoga yogui yoguis zombi zombis zoom
 
 # Verbos irregulares que faltan en Wikidata, forma por forma. Los regulares van
 # en verbos.txt.
-asir asgo asimos asió asisteis asieron asías asíamos asíais asían asiendo asido
+asir asía asgo asimos asió asisteis asieron asías asíamos asíais asían asiendo asido
 asiré asirás asirá asiremos asiréis asirán asiría asirías asiríamos asiríais
 asirían asga asgas asgamos asgáis asgan asiera asiese asieras asieses asiéramos
 asiésemos asierais asieseis asieran asiesen asiere asieres asiéremos asiereis
@@ -492,3 +492,6 @@ reinvirtiera reinvirtiese reinvirtieras reinvirtieses reinvirtiéramos
 reinvirtiésemos reinvirtierais reinvirtieseis reinvirtieran reinvirtiesen
 reinvirtiere reinvirtieres reinvirtiéremos reinvirtiereis reinvirtieren
 reinvertid reinvertida reinvertidos reinvertidas
+
+# La regla de -se (sección 3.3) no lo alcanza: ir es más corto que el mínimo.
+irse

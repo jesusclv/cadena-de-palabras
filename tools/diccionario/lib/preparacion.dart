@@ -6,6 +6,8 @@ import 'dart:math';
 
 import 'package:motor/motor.dart';
 
+import 'ngram.dart';
+
 /// Reúne palabras ya normalizadas y cuenta de dónde salieron.
 class Union {
   final Set<String> palabras = {};
@@ -120,6 +122,37 @@ Set<String> completarParticipios(Iterable<String> participios) => {
         if (participio.endsWith('o'))
           for (final fin in ['a', 'os', 'as'])
             '${participio.substring(0, participio.length - 1)}$fin',
+    };
+
+/// Los infinitivos con -se de los verbos de [palabras], *quejarse* de *quejar*,
+/// que aparecen al menos [minimo] veces en [resumen] (sección 3.3).
+///
+/// El resumen solo elige entre verbos ya aceptados: no agrega ninguno. Para no
+/// tomar por verbos *mar* o *zar*, también debe estar el imperfecto: *quejaba*.
+Set<String> infinitivosConSe(Iterable<Frecuencia> resumen,
+        {required Set<String> palabras, required int minimo}) =>
+    {
+      for (final f in resumen)
+        if (f.minusculas >= minimo &&
+            RegExp(r'[aei]rse$').hasMatch(f.palabra) &&
+            palabras.contains(_sinSe(f.palabra)) &&
+            palabras.contains(_imperfecto(_sinSe(f.palabra))))
+          f.palabra,
+    };
+
+String _sinSe(String infinitivo) =>
+    infinitivo.substring(0, infinitivo.length - 2);
+
+String _imperfecto(String infinitivo) =>
+    '${infinitivo.substring(0, infinitivo.length - 2)}'
+    '${infinitivo.endsWith('ar') ? 'aba' : 'ia'}';
+
+/// Las [palabras] más el infinitivo con -se de las que terminan en r, para
+/// que *suicidarse* tenga el mismo trato que *suicidar*.
+Set<String> conInfinitivosEnSe(Set<String> palabras) => {
+      ...palabras,
+      for (final palabra in palabras)
+        if (palabra.endsWith('r')) '${palabra}se',
     };
 
 /// El nivel de frecuencia de cada palabra del [diccionario] para el respaldo

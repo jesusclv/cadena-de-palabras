@@ -300,19 +300,13 @@ supremacistas linchador
 # anticipiación generoisad tudo trai nobis judeo jour avait soluto lor només
 # coachee yel meus diz estu fora elhierro veure peut nues deve haben
 
-# 4. Verbos con pronombres pegados (1973): no se aceptan por decisión del 27 de
-# diciembre de 2026 (docs/fuentes_diccionario.md, sección 10). Los 100 más
-# frecuentes, solo como referencia:
-# hacerlo darle hacerse darse decirle verlo ponerse haberse quedarse
-# convertirse sentirse hacerle encontrarse moverse darme acercarse decirlo
-# sentarse saberlo haberlo casarse verme marcharse hacerme considerarse
-# decirme levantarse serlo dándole mantenerse enfrentarse decirse decirte
-# pedirle haberle asegurarse quedarme preguntarle mirarlo dejarlo presentarse
-# haberme mirarla realizarse darte dirigirse hacerte dejarse referirse
-# llevarse darles alejarse tratarse detenerse contarle volverse mirándola
-# pensarlo hacerla preocuparse ponerme evitarlo producirse tomarse abrirse
-# haberla darnos meterse entenderse dejarla mirándolo verlos concentrarse
-# preguntarse acercándose reunirse dirigiéndose unirse llevarla besarla
-# haberte ayudarte intentarlo conseguirlo llevarlo adaptarse quitarse
-# diciéndole tenerlo vernos hacernos utilizarse retirarse comunicarse perderse
-# despedirse sentirme ocuparse ponerle ayudarme
+# 4. Verbos con pronombres pegados: no se aceptan por decisión del 27 de
+# diciembre de 2026 (especificación, sección 3.3), salvo el infinitivo con -se,
+# que ya está en el diccionario. Los más frecuentes, solo como referencia:
+# hacerlo darle decirle verlo hacerle darme decirlo saberlo haberlo verme
+# hacerme decirme serlo dándole decirte pedirle haberle quedarme preguntarle
+# mirarlo dejarlo haberme mirarla darte hacerte darles contarle mirándola
+# pensarlo hacerla ponerme evitarlo haberla darnos dejarla mirándolo verlos
+# acercándose dirigiéndose llevarla besarla haberte ayudarte intentarlo
+# conseguirlo llevarlo diciéndole tenerlo vernos hacernos sentirme ponerle
+# ayudarme

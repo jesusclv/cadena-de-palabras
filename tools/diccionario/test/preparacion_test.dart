@@ -1,4 +1,5 @@
 import 'package:motor/motor.dart';
+import 'package:preparar_diccionario/ngram.dart';
 import 'package:preparar_diccionario/preparacion.dart';
 import 'package:test/test.dart';
 
@@ -74,6 +75,28 @@ void main() {
       'puesta', 'puestos', 'puestas',
     });
     expect(completarParticipios(['tocada', 'tocados']), isEmpty);
+  });
+
+  test('acepta el infinitivo con -se de los verbos conocidos (3.3)', () {
+    expect(
+        infinitivosConSe(const [
+          Frecuencia('quejarse', 'quejarse', 1000, 0),
+          Frecuencia('nadarse', 'nadarse', 999, 5000),
+          Frecuencia('conversarse', 'conversarse', 5000, 0),
+          Frecuencia('verse', 'verse', 5000, 0),
+          Frecuencia('marse', 'marse', 5000, 0),
+          Frecuencia('quejarme', 'quejarme', 5000, 0),
+          Frecuencia('quejandose', 'quejándose', 5000, 0),
+        ], palabras: {
+          'quejar', 'quejaba', 'nadar', 'nadaba', 'ver', 'via', 'mar', //
+          'quejando',
+        }, minimo: 1000),
+        {'quejarse', 'verse'});
+  });
+
+  test('el infinitivo con -se tiene el trato del verbo excluido', () {
+    expect(conInfinitivosEnSe({'suicidar', 'suicida'}),
+        {'suicidar', 'suicidarse', 'suicida'});
   });
 
   test('JR-15, JR-16: niveles por frecuencia, con las groserías reservadas', () {

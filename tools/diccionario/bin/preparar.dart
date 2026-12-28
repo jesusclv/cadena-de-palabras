@@ -30,6 +30,9 @@ const int _minimoDePersonas = 1000;
 /// de frecuencia.
 const int _comunesEnEspanol = 30000;
 
+/// Usos que necesita un infinitivo con -se para aceptarse (sección 3.3).
+const int _minimoConSe = 1000;
+
 Future<void> main(List<String> argumentos) async {
   final registro = RegistroDeFuentes.leer(File('fuentes.json'));
   if (argumentos.contains('sumas')) {
@@ -61,6 +64,12 @@ Future<void> main(List<String> argumentos) async {
   union.agregar('palabras propias', normalizarLista(lista('propias/palabras.txt')));
   union.agregar('verbos propios',
       lista('propias/verbos.txt').expand(conjugarRegular));
+  final resumen =
+      leerResumen(File(rutas['frecuencia_espanol']!).readAsStringSync());
+  union.agregar(
+      'infinitivos con -se',
+      infinitivosConSe(resumen,
+          palabras: union.palabras, minimo: _minimoConSe));
   final espanol = {...union.palabras};
 
   union.agregar(
@@ -80,19 +89,18 @@ Future<void> main(List<String> argumentos) async {
 
   union.agregar('nombres propios', normalizarLista(lista('propias/nombres.txt')));
 
-  final odio = normalizarLista(lista('exclusiones/odio.txt'));
-  final reservadas = {
+  final odio =
+      conInfinitivosEnSe(normalizarLista(lista('exclusiones/odio.txt')));
+  final reservadas = conInfinitivosEnSe({
     ...normalizarLista(lista('exclusiones/groserias.txt')),
     ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
     ...normalizarLista(lista('exclusiones/sexual.txt')),
     ...lista('exclusiones/sexual_verbos.txt').expand(conjugarRegular),
     ...normalizarLista(lista('exclusiones/sensibles.txt')),
     ...lista('exclusiones/sensibles_verbos.txt').expand(conjugarRegular),
-  };
+  });
   final quitadas = union.excluir(odio);
 
-  final resumen =
-      leerResumen(File(rutas['frecuencia_espanol']!).readAsStringSync());
   final excluidas = {...odio, ...reservadas};
   final comunes = {
     'espanol': clasificar(
