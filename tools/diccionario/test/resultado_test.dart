@@ -116,6 +116,27 @@ void main() {
         isEmpty);
   });
 
+  test('reserva las formas con cambio ortográfico: -car, -gar, -zar y -ger', () {
+    for (final palabra in [
+      'chingue', 'chinguen', 'cague', 'caguen', 'ahorque', 'esclavice', //
+      'drogue', 'fornique', 'sodomice', 'erotice', 'descuartice', 'desvirgue',
+      'cojo', 'coja', 'cojan', 'cojamos',
+    ]) {
+      expect(diccionario.nivelDe(palabra), nivelReservado, reason: palabra);
+      expect(comunes.palabras, isNot(contains(palabra)), reason: palabra);
+    }
+  });
+
+  test('el bot usa las palabras que se decidió permitir (3.3)', () {
+    for (final palabra in [
+      'negro', 'indio', 'gitano', 'gringo', 'muerte', 'morir', 'violencia', //
+      'guerra', 'adiccion', 'extasis', 'segregacion', 'supremacia',
+    ]) {
+      expect(diccionario.nivelDe(palabra), greaterThan(nivelReservado),
+          reason: palabra);
+    }
+  });
+
   test('el bot siempre tiene respaldo en una letra viable (JR-15, JR-16)', () {
     // Una partida tiene como máximo 60 palabras (JR-14).
     const maximo = 60;

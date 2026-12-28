@@ -25,8 +25,18 @@ void main() {
     expect(conjugarRegular('cruzar'), containsAll(['cruce', 'cruzo']));
   });
 
+  test('cambia g por j en los verbos en -ger', () {
+    final formas = conjugarRegular('coger');
+    expect(formas, containsAll([
+      'cojo', 'coja', 'cojas', 'cojan', 'cojamos', 'cojais', 'coge', //
+      'cogio', 'cogiera', 'cogido',
+    ]));
+    expect(formas, isNot(contains('coga')));
+    expect(formas, hasLength(55));
+  });
+
   test('rechaza lo que no sabe conjugar', () {
-    for (final verbo in ['leer', 'coger', 'nacer', 'mesa', 'ir', '']) {
+    for (final verbo in ['leer', 'dirigir', 'nacer', 'mesa', 'ir', '']) {
       expect(() => conjugarRegular(verbo), throwsFormatException,
           reason: verbo);
     }

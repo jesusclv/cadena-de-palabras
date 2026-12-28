@@ -87,6 +87,47 @@ whore whores
 idiot idiots
 stupid
 
+# Agregadas en la revisión del 28 de diciembre de 2026
+concha conchas
+bicho bichos
+pinga pingas
+puñetero puñetera puñeteros puñeteras puñetería puñeterías
+malparido malparida malparidos malparidas
+madrazo madrazos
+chingadazo chingadazos chingonería chingonerías
+capullo capullos
+hostia hostias
+soplapollas
+chocho chochos
+jackass jackasses
+douche douches douched douching
+boner boners
+blowjob blowjobs
+hoe hoes hoed hoeing
+# Formas de coger con j. Las demás salen de groserias_verbos.txt.
+cojo coja cojas cojan cojamos cojáis
+
+# Insultos con otro significado (decidido el 28 de diciembre de 2026). Vienen de
+# odio.txt: los jugadores pueden usarlas; el bot y las pistas, no.
+puñal puñales                                   # arma
+mayate mayates                                  # insecto
+mariquita mariquitas                            # insecto, diminutivo de María
+gabacho gabacha gabachos gabachas               # gentilicio informal
+subnormal subnormales subnormalidad subnormalidades # término técnico
+queer queers queered queerer queerest queering queerly queerness # reivindicado
+dyke dykes dyked                                # dique
+fagot fagots fagoting faggoting                 # instrumento; haz de leña; bordado
+kafir kafirs                                    # término religioso árabe
+homo homos                                      # género biológico
+coon coons                                      # mapache
+chink chinks                                    # grieta
+nip nips nipped nipping                         # pellizco
+retard retards                                  # retrasar
+spastic spastics                                # término médico
+coolie coolies                                  # término histórico
+kraut krauts                                    # col agria
+honky honkies                                   # insulto a personas blancas
+
 # Agregadas al ampliar la lista común con Google Books Ngram
 cabronazo cabronazos
 coñazo coñazos

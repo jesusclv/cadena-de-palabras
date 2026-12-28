@@ -107,7 +107,7 @@ Gana quien conserve vidas cuando el rival se queda sin ellas. Cada turno corre c
 | JR-07 | Una letra es viable si en el diccionario quedan al menos 5 palabras sin usar que empiecen con ella. El conteo usa dos búsquedas binarias en la lista ordenada. Si la última letra no es viable, la letra objetivo se elige entre las viables con la semilla y el algoritmo de JR-18, para que ambos teléfonos obtengan la misma. |
 | JR-08 | Una palabra inválida se rechaza con el motivo. Solo cuesta tiempo: el jugador puede reintentar mientras su reloj siga corriendo. |
 | JR-09 | El tiempo por turno empieza en 20 s y baja 1 s cada 5 palabras aceptadas, hasta un mínimo de 8 s. |
-| JR-10 | El reloj es el del servidor. Al pasar el turno se guarda `deadline`: la hora del servidor más el tiempo del turno. Con un solo margen de 1 s, una jugada vale si `request.time < deadline + margen`, y un tiempo agotado vale si `request.time >= deadline + margen`. Así nunca valen las dos ni ninguna. El mismo corte, con el mismo margen, se aplica a `pickDeadline` (JR-02). La cuenta regresiva en pantalla llega a cero en `deadline`; el margen solo absorbe la latencia. |
+| JR-10 | El reloj es el del servidor. Al pasar el turno se guarda `deadline`: la hora del servidor más el tiempo del turno. Con un solo margen de 1 s, una jugada vale si `request.time < deadline + margen`, y un tiempo agotado vale si `request.time >= deadline + margen`. Así nunca valen las dos ni ninguna. El mismo corte, con el mismo margen, se aplica a `pickDeadline` (JR-02). La cuenta regresiva en pantalla llega a cero en `deadline`; el margen solo absorbe la latencia. En las partidas locales (RF-12, RF-14) no hay servidor: el reloj es el del teléfono, también para la semilla de JR-18, y el margen es de 0 s. |
 | JR-11 | Si se acaba el tiempo, el jugador pierde una vida y la cadena se reinicia: quien perdió la vida elige entre 4 letras la que le toca al rival (JR-02). |
 | JR-12 | Cada jugador empieza con 3 vidas y pierde al llegar a 0. Rendirse equivale a perder. Si alguien se desconecta, su reloj sigue corriendo y pierde vidas por tiempo. |
 | JR-13 | Cada palabra aceptada suma tantos puntos como letras tenga. |
@@ -133,7 +133,7 @@ Cada fila tiene un valor propuesto, que es el que se usa en este documento. Camb
 | Verbos con pronombres pegados (*dámelo*, *hacerlo*) | No se aceptan si no están en las fuentes. El infinitivo con -se es la excepción, porque es la entrada del diccionario: valen las dos formas, *acurrucar* y *acurrucarse*. Se acepta si el verbo está en el diccionario y Wikidata lo registra con -se, o si esa forma tiene 1,000 usos o más en Google Books (decidido el 27 de diciembre de 2026) | Se aceptan todos |
 | Nombres propios | Nombres de pila. En inglés, también días de la semana, meses, idiomas y nacionalidades (*monday*, *english*), que se escriben en minúscula como las demás palabras (decidido el 27 de diciembre de 2026) | También países y ciudades |
 | Tiempo por turno | 20 s, baja 1 s cada 5 palabras, mínimo 8 s | Fijo en 15 s |
-| Margen de latencia | 1 s | 1.5 s |
+| Margen de latencia | 1 s; 0 s en las partidas locales (decidido el 27 de diciembre de 2026) | 1.5 s |
 | Vidas | 3 | 2 |
 | Quién elige la letra tras perder una vida | Quien perdió la vida | Quien la ganó (más presión) |
 | Elección automática al vencer `pickDeadline` | La primera de las 4 opciones | Otra de las 4, con la misma semilla |
@@ -153,6 +153,7 @@ stateDiagram-v2
     waiting --> picking_letter: ambos presentes antes de aceptadoEn + 60 s (JR-19)
     waiting --> cancelled: reto vencido, o nadie presente a los 60 s (JR-19)
     picking_letter --> playing: letra elegida, o pickDeadline + margen vencido (JR-02)
+    picking_letter --> finished: rendición (RF-10)
     playing --> playing: palabra válida, nueva letra y deadline (JR-06, JR-10)
     playing --> picking_letter: tiempo agotado, −1 vida, quedan vidas (JR-11)
     playing --> finished: 0 vidas, 60 palabras, rendición o sin letras viables
@@ -201,7 +202,7 @@ Son 39 requerimientos: 26 Must, 11 Should y 2 Could. Los 26 Must son el mínimo 
 | RF-09 | Un jugador solo puede estar en una partida en vivo a la vez. | Should | I1 |
 | RF-10 | El jugador puede rendirse en cualquier momento de la partida (JR-12). | Must | I1 |
 | RF-11 | Al terminar, cualquiera de los dos puede proponer la revancha con el mismo rival. | Should | I2 |
-| RF-12 | Dos personas pueden jugar en un mismo teléfono, pasándoselo, sin internet. | Should | I0 |
+| RF-12 | Dos personas pueden jugar en un mismo teléfono, pasándoselo, sin internet. Después de cada palabra aceptada y de cada elección de letra, también la automática (JR-02), hay una transición fija de 3 s ("Pasa el teléfono a…") que no se puede alargar; al terminar arranca el reloj del turno. Contra el bot (RF-14) no hay transición. | Should | I0 |
 | RF-13 | "Jugar ahora" busca un rival al azar; si no aparece en 15 s, ofrece jugar contra el bot. | Should | I2 |
 | RF-14 | El jugador puede jugar contra el bot (JR-16) en tres niveles, también sin internet. | Must | I0 |
 
@@ -490,6 +491,7 @@ Lo siguiente es cerrar las decisiones abiertas y empezar I0 con el registro de h
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
 | 0.7 | 27 de diciembre de 2026 | Infinitivos con -se: se aceptan las dos formas (3.3) |
+| 0.6 | 27 de diciembre de 2026 | Partida local: transición de 3 s al pasar el teléfono (RF-12), margen de 0 s y reloj del teléfono (JR-10, 3.3); rendición también durante la elección de letra (3.4) |
 | 0.5 | 27 de diciembre de 2026 | Respaldo del bot y las pistas con la palabra más frecuente del diccionario completo, que ahora guarda la frecuencia (JR-15, JR-16, RF-38); vocabulario sexual y temas delicados fuera del bot y las pistas (3.3); días, meses, idiomas y nacionalidades en inglés (3.3) |
 | 0.4 | 27 de diciembre de 2026 | Campo `semilla` copiado del estado anterior a cada transición; algoritmo determinista compartido entre Dart y TypeScript (JR-18, mulberry32); mismo corte sin traslape para `pickDeadline`; ventana de presencia de 60 s tras aceptar un reto (JR-19); RF-22 avisa la aceptación; RF-23 pasa a Must |
 | 0.3 | 27 de diciembre de 2026 | Máquina de estados de la partida (3.4); contador `seq` y límites de tiempo sin traslape; opciones de letra deterministas con `pickDeadline`; normalización propia en Dart; doble archivo de diccionario; corrección del reloj del teléfono; arbitraje sin detener la partida; RF-36 a RF-39, RNF-19 y RNF-20; riesgo R-18 |

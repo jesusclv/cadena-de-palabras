@@ -207,11 +207,11 @@ Tomadas el 27 de diciembre de 2026:
 | *Kike* y *Quique* | *Kike* queda excluido por ser un insulto antisemita en inglés; *Quique* se acepta |
 | Licencias | `docs/licencias_diccionario.md` y `LicenseRegistry` en la app |
 
-La lista propia y las dos de exclusión empiezan como borradores, que revisa el desarrollador.
+El desarrollador revisó las listas propias y de exclusión el 28 de diciembre de 2026.
 
 ## 11. Resultado de la versión 1
 
-Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
+Generada el 28 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 
 | Aporte | Palabras nuevas |
 | --- | --- |
@@ -224,11 +224,11 @@ Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | Lista propia: días, meses, idiomas y nacionalidades en inglés | 374 |
 | Nombres del INE y la SSA | 11,415 |
 | Lista propia: nombres | 199 |
-| Quitadas por odio | −64 |
-| **Diccionario** | **648,914** |
+| Quitadas por odio | −65 |
+| **Diccionario** | **648,913** |
 
 Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.8 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,216 palabras y pesa 0.5 MB.
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,215 palabras y pesa 0.5 MB.
 
 Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 
@@ -239,7 +239,7 @@ Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 | Carga del diccionario completo en TypeScript | 2 ms | — |
 | Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
 
-Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 648,914 palabras (RNF-19).
+Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 648,913 palabras (RNF-19).
 
 ### Cobertura
 
@@ -247,7 +247,7 @@ Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript 
   (*nadar*, *lavar*, *payaso*). Ya están en la lista propia.
 - **Candidatas:** con 10,000 apariciones o más en Ngram faltan 1,625 palabras que parecen válidas (*ignorante*, *tirano*, *ventanal*).
   Por debajo de ese mínimo hay decenas de miles más, con mucho ruido. `dart run bin/candidatas.dart <mínimo>` genera otra tanda.
-- **Letras escasas:** la lista común no tiene palabras con ñ ni con x, y tiene 43 con z y 56 con y. El respaldo de JR-15 y JR-16
+- **Letras escasas:** la lista común no tiene palabras con ñ ni con x, y tiene 41 con z y 57 con y. El respaldo de JR-15 y JR-16
   cubre esos casos: una prueba comprueba que cada letra tiene más de 60 palabras utilizables, el máximo de una partida (JR-14).
 
 - **Verbos ausentes:** Wikidata no tiene algunos verbos, pronominales o no (*suicidar*, *supervisar*, *sonrojar*). De los que suman 1,000 usos
@@ -257,6 +257,5 @@ Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript 
 
 ### Pendiente
 
-1. **Revisión de los borradores:** `exclusiones/` y `propias/`, en `tools/diccionario/`. Las palabras de `candidatas.txt` se revisan y
-   se agregan en un PR posterior.
+1. **Palabras candidatas:** las de `candidatas.txt` se revisan y se agregan en un PR posterior.
 2. **Medición en un teléfono real** de la memoria y el tiempo de carga (H0).

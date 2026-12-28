@@ -203,14 +203,36 @@ narcoterrorismo narcoterrorista narcoterroristas narcotrafficking
 eutanasia eutanasias eutanásico eutanásica eutanásicos eutanásicas
 euthanasia euthanasias euthanize euthanized euthanizes euthanizing
 
-# Sin decidir: el bot SÍ puede usarlas. Quita el "#" inicial de las que quieras
-# excluir.
-# cannabis hachís hashish opioide opioides opiato opiatos opiate opiates
-# metadona methadone oxicodona narcótico narcóticos narcotic narcotics
-# éxtasis ecstasy ecstasies alucinógeno alucinógenos estupefaciente estupefacientes
-# segregación segregar segregation supremacía supremacías supremacy
-# franquismo franquista franquistas falangismo falangista falangistas
+# Otras drogas (decidido el 28 de diciembre de 2026)
+cannabis cannabises hachís hashish
+opioide opioides opioid opioids
+opiato opiata opiatos opiatas opiate opiates
+metadona metadonas methadone oxicodona oxicodonas
+narcótico narcótica narcóticos narcóticas narcotic narcotics
+antinarcótico antinarcótica antinarcóticos antinarcóticas antinarcotic
+nonnarcotic nonnarcotics
+alucinógeno alucinógena alucinógenos alucinógenas
+estupefaciente estupefacientes
+
+# Sicariato (decidido el 28 de diciembre de 2026)
+sicario sicaria sicarios sicarias sicariato sicariatos
+
+# Franquismo y falangismo (decidido el 28 de diciembre de 2026)
+franquismo franquismos franquista franquistas
+antifranquismo antifranquismos antifranquista antifranquistas
+posfranquismo posfranquismos postfranquismo postfranquismos
+tardofranquismo tardofranquismos
+falangismo falangismos falangista falangistas
+
+# Agresiones (28 de diciembre de 2026). Los verbos van en sensibles_verbos.txt.
+apuñalamiento apuñalamientos
+acuchillamiento acuchillamientos acuchillador acuchilladora acuchilladores
+acuchilladoras
+estrangulamiento estrangulamientos estrangulación estrangulaciones
 
 # Decidido el 27 de diciembre de 2026: el bot SÍ puede usar muerte, morir,
 # matar, cadáver, violencia, violento, guerra, kill, violence, adicto y adicción,
 # con sus formas.
+#
+# Decidido el 28 de diciembre de 2026: también SÍ puede usar éxtasis, ecstasy,
+# segregación, segregar, segregation, supremacía y supremacy, con sus formas.

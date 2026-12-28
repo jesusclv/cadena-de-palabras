@@ -6,6 +6,22 @@ on:
   pull_request:
 
 jobs:
+  conflictos:
+    name: Sin marcas de conflicto
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # git grep devuelve 0 si encuentra marcas, 1 si no hay y otro valor si falla. Solo el 1 es correcto.
+      - name: Ningún archivo versionado tiene marcas de conflicto
+        run: |
+          estado=0
+          git grep -n "^<<<<<<<\|^>>>>>>>" || estado=$?
+          if [ "$estado" -eq 0 ]; then
+            echo "::error::Hay marcas de conflicto sin resolver."
+            exit 1
+          fi
+          [ "$estado" -eq 1 ]
+
   app:
     name: App (Flutter)
     runs-on: ubuntu-latest
