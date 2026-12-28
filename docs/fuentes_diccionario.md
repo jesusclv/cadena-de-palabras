@@ -131,8 +131,8 @@ La SSA puede sumar personas a estos nombres, pero no se pudo comprobar: su sitio
 
 Además, *Cuauhtémoc*, *Citlali* y *Eréndira* no aparecen en el INE, así que ningún mínimo los incluiría.
 
-**Ajuste propuesto, pendiente de aprobar:** mantener el mínimo de 1,000, sumar el INE y la SSA, y agregar una lista propia
-de nombres mexicanos y diminutivos que entra sin mínimo. Una prueba obligatoria fallará si falta alguno de los cinco nombres.
+**Ajuste aprobado:** se mantiene el mínimo de 1,000 sumando el INE y la SSA, y se agrega una lista propia de nombres
+mexicanos y diminutivos que entra sin mínimo. Una prueba obligatoria fallará si falta alguno de los cinco nombres.
 
 ## 6. Frecuencia, para el bot y las pistas (JR-15, JR-16)
 
@@ -186,11 +186,14 @@ Tomadas el 27 de diciembre de 2026:
 | Tema | Decisión |
 | --- | --- |
 | Combinación de fuentes | Aprobada la de la sección 1 |
-| Inglés | SCOWL, tamaño 70 |
+| Inglés | SCOWL, tamaño 70, versión 2020.12.07 |
 | Pronombres pegados y diminutivos (*dámelo*, *cancioncita*) | La primera versión los rechaza si no están en las fuentes. Se revisa con los reportes (RF-21) |
-| Nombres | Mínimo de 1,000 personas acumuladas. Deben estar *Lupita*, *Guadalupe*, *Itzel*, *Xóchitl* y *Ximena* |
+| Nombres | Mínimo de 1,000 personas acumuladas entre el INE y la SSA, más una lista propia de nombres mexicanos y diminutivos sin mínimo. Deben estar *Lupita*, *Guadalupe*, *Itzel*, *Xóchitl* y *Ximena* |
 | Herramienta | `tools/diccionario/`, con la lista propia y un archivo de fuentes con la versión y la suma de verificación de cada descarga |
 | Descargas originales | `tools/diccionario/fuentes/`, ignorada por Git. Solo se versiona el diccionario compacto final |
+| Resultado | `assets/diccionario/`, con el diccionario completo y la lista común. La CI prueba esos archivos |
+| Groserías | El jugador puede usarlas; el bot y las pistas no. Una lista de exclusión las quita de la lista común |
+| Insultos de odio | Una lista de exclusión los quita del diccionario completo |
 | Licencias | `docs/licencias_diccionario.md` y `LicenseRegistry` en la app |
 
-Pendiente: aprobar el ajuste de los nombres (sección 5).
+La lista propia y las dos de exclusión empiezan como borradores, que revisa el desarrollador.

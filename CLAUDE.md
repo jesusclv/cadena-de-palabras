@@ -24,9 +24,11 @@ Todo vive en este repositorio. La raíz es la app Flutter.
 - `functions/`: Cloud Functions en TypeScript. `src/shared/` contiene lógica que debe coincidir con el motor.
 - `test_vectors/`: casos de prueba compartidos entre Dart y TypeScript (RNF-19, RNF-20).
 - `tools/`: herramientas de desarrollo (generador de vectores).
-- `tools/diccionario/`: preparación del diccionario (RF-38): la herramienta, la lista propia de palabras y nombres, y
-  `fuentes.json`, con la versión y la suma de verificación de cada descarga.
-- `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el diccionario compacto final.
+- `tools/diccionario/`: preparación del diccionario (RF-38): la herramienta, la lista propia de palabras y nombres, las listas
+  de exclusión y `fuentes.json`, con la versión y la suma de verificación de cada descarga.
+- `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el resultado final.
+- `assets/diccionario/`: resultado de la herramienta: el diccionario completo compacto y la lista común del bot y las pistas.
+  No se edita a mano.
 - `docs/especificacion.md`: la especificación.
 - `docs/fuentes_diccionario.md`: fuentes elegidas para el diccionario y sus motivos.
 - `docs/licencias_diccionario.md`: licencias y textos de atribución (RNF-12). La app los muestra con `LicenseRegistry`.
