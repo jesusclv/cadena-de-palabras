@@ -230,11 +230,14 @@ acuchillamiento acuchillamientos acuchillador acuchilladora acuchilladores
 acuchilladoras
 estrangulamiento estrangulamientos estrangulación estrangulaciones
 
-# Narcotráfico, ketamina y strangle (28 de diciembre de 2026)
+# Narcotráfico, ketamina, balacera y strangle (28 de diciembre de 2026)
 narcomenudeo narcomenudeos
 narcocorrido narcocorridos
 ketamina ketaminas
-strangle strangled strangles strangling strangler stranglers
+strangle strangled strangles strangling strangler stranglers stranglehold
+strangleholds strangulate strangulated strangulates strangulating strangulation
+strangulations
+balacera balaceras
 
 # Decidido el 27 de diciembre de 2026: el bot SÍ puede usar muerte, morir,
 # matar, cadáver, violencia, violento, guerra, kill, violence, adicto y adicción,

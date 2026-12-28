@@ -311,11 +311,11 @@ supremacistas linchador
 # conseguirlo llevarlo diciéndole tenerlo vernos hacernos sentirme ponerle
 # ayudarme
 
-# 5. Mexicanismos y regionalismos del Caribe y Centroamérica (1187). Escritos
-# a mano el 28 de diciembre de 2026, sin copiar ningún diccionario publicado.
-# Ninguno está en el diccionario del juego. Borra los que no quieras: los
-# demás entran con los plurales y femeninos que ya están escritos. De los
-# verbos solo va el infinitivo, y entran con todas sus formas.
+# 5. Mexicanismos (681). Los revisa el desarrollador. Escritos a mano el 28 de
+# diciembre de 2026, sin copiar ningún diccionario publicado. Ninguno está en
+# el diccionario del juego. Borra los que no quieras: los demás entran con los
+# plurales y femeninos que ya están escritos. De los verbos solo va el
+# infinitivo, y entran con todas sus formas.
 
 ## México: personas y carácter (154)
 chaparrito chaparrita chaparritos chaparritas chismosear fresota fresotas
@@ -342,7 +342,7 @@ nayaritas colimense colimenses potosino potosina potosinos potosinas
 guerrerense guerrerenses quintanarroense quintanarroenses tijuanense
 tijuanenses vaquerito vaqueritos
 
-## México: vida diaria (222)
+## México: vida diaria (220)
 caguama caguamas borlote borlotes chambelán chambelanes mañanitas moche moches
 coperacha coperachas cooperacha cooperachas vaquita vaquitas morralla morrallas
 tendajón tendajones estanquillo estanquillos tiendita tienditas vulcanizadora
@@ -357,21 +357,21 @@ avioncito avioncitos escondidillas trusa trusas brasieres chamarrita
 chamarritas paliacate paliacates quexquémetl huarachazo huarachazos sombrerudo
 sombreruda sombrerudos sombrerudas plumón plumones bacinica bacinicas recogedor
 recogedores escobeta escobetas huacal huacales guacal guacales morrales
-chiquihuite chiquihuites tompeate tompeates tortillero tortilleros tejolote
-tejolotes jarrito jarritos chaquira chaquiras moretón chinguiña chinguiñas
-lagaña lagañas chimuelo chimuela chimuelos chimuelas soponcio soponcios sobador
-sobadora sobadores sobadoras huesero huesera hueseros hueseras cachetada
-cachetadas cachetón cachetona cachetones cachetonas guamazo guamazos moquete
-moquetes sopetones trastada trastadas apapachador apapachadora apapachadores
-apapachadoras apachurrón apachurrones chiripada chiripadas chilazo chilazos
-chipichipi chipichipis temblorina temblorinas ventarrón ventarrones calorón
-calorones fregadera fregaderas tambo tambos patrullero patrullera patrulleros
-patrulleras mordelón mordelona mordelones mordelonas huachicol huachicoles
-huachicolero huachicolera huachicoleros huachicoleras grilla grillas porrista
-porristas fayuquero fayuquera fayuqueros fayuqueras pollero pollera polleros
-polleras corridista corridistas cumbiero cumbiera cumbieros cumbieras sonidero
-sonidera sonideros sonideras jaranera jaraneras tambora tamboras tamborazo
-tamborazos quebradita quebraditas guitarrón guitarrones requinto requintos
+chiquihuite chiquihuites tompeate tompeates tejolote tejolotes jarrito jarritos
+chaquira chaquiras moretón chinguiña chinguiñas lagaña lagañas chimuelo
+chimuela chimuelos chimuelas soponcio soponcios sobador sobadora sobadores
+sobadoras huesero huesera hueseros hueseras cachetada cachetadas cachetón
+cachetona cachetones cachetonas guamazo guamazos moquete moquetes sopetones
+trastada trastadas apapachador apapachadora apapachadores apapachadoras
+apachurrón apachurrones chiripada chiripadas chilazo chilazos chipichipi
+chipichipis temblorina temblorinas ventarrón ventarrones calorón calorones
+fregadera fregaderas tambo tambos patrullero patrullera patrulleros patrulleras
+mordelón mordelona mordelones mordelonas huachicol huachicoles huachicolero
+huachicolera huachicoleros huachicoleras grilla grillas porrista porristas
+fayuquero fayuquera fayuqueros fayuqueras pollero pollera polleros polleras
+corridista corridistas cumbiero cumbiera cumbieros cumbieras sonidero sonidera
+sonideros sonideras jaranera jaraneras tambora tamboras tamborazo tamborazos
+quebradita quebraditas guitarrón guitarrones requinto requintos
 
 ## México: interjecciones y adverbios (10)
 újule épale úchala íjole quihubo ahoritita tantito tantitos nadita ajúa
@@ -421,77 +421,85 @@ grillar huarachear mitotear nixtamalizar noviar parrandear requintar sancochar
 balconear cabulear carrerear cascarear destrampar encajuelar bolear alebrestar
 cuatrapear mancuernar ponchar talachear
 
+## México: si las aceptas, el jugador podrá usarlas y el bot no (2)
+nalgada nalgadas
+
+# 5 bis. PENDIENTE DE VERIFICAR: regionalismos del Caribe y Centroamérica
+# (504). Ninguno entra al diccionario hasta que lo confirmen testers de esas
+# regiones. Por eso van con "#": quítalo solo de las palabras confirmadas.
+# También se escribieron a mano, sin compararlas con ninguna fuente.
+
 ## Caribe (Cuba, República Dominicana, Puerto Rico y Venezuela) (256)
-guagüero guagüera guagüeros guagüeras borincano borincana borincanos borincanas
-quisqueyano quisqueyana quisqueyanos quisqueyanas jíbaro jíbara jíbaros jíbaras
-batey bateyes bohío bohíos conuquero conuqueros colmadero colmaderos bodeguero
-bodeguera bodegueros bodegueras bodeguita bodeguitas motoconcho motoconchos
-concho conchos almendrón almendrones bicitaxi bicitaxis chévere chéveres bembé
-bembés guarachero guarachera guaracheros guaracheras guaguancó guaguancós
-guajeo guajeos sonero sonera soneros soneras timbalero timbalera timbaleros
-timbaleras bongosero bongosera bongoseros bongoseras conguero conguera
-congueros congueras tumbadora tumbadoras güiro güiros cuatrista cuatristas
-plenero plenera pleneros pleneras reguetonero reguetonera reguetoneros
-reguetoneras babalao babalaos babalawo babalawos orisha orishas vejigante
-vejigantes coquí coquíes coquís malanga malangas mofongo mofongos mangú mangús
-tostón tostones bacalaíto bacalaítos arepera areperas arepero areperos cachapa
-cachapas quipe quipes pastelito pastelitos pastelillo pastelillos pastelón
-pastelones asopao asopaos congrí congrís ropavieja lechonera lechoneras pitorro
-pitorros mabí mabíes mabís mamajuana mamajuanas guarapero guarapera guaraperos
-guaraperas melcocha melcochas tembleque tembleques piragüero piragüera
-piragüeros piragüeras quenepa quenepas guineo guineos anones caimito caimitos
-mamoncillo mamoncillos guayabal guayabales cafetal cafetales platanutre
-platanutres chicharrita chicharritas auyama auyamas papelón papelones
-liquiliqui liquiliquis llanero llanera llaneros llaneras chamos panita panitas
-asere aseres fajazón fajazones pachanguero pachanguera pachangueros
-pachangueras rumbero rumbera rumberos rumberas rumbón rumbones parrandero
-parrandera parranderos parranderas tíguere tígueres tigueraje embullos
-sabrosura sabrosuras sabrosón sabrosona sabrosones sabrosonas bochinche
-bochinches bochinchero bochinchera bochincheros bochincheras bululú bululús
-revolú revolús sínsoras mahón mahones espejuelos chancleta chancletas
-chancletazo chancletazos chancletero chancletera chancleteros chancleteras
-lengüilargo lengüilarga sato sata satos satas jutía jutías manjuarí manjuaríes
-tocororo tocororos bejucal bejucales güije güijes malecones ventolera
-ventoleras cafecito cafecitos cortadito cortaditos machetero machetera
-macheteros macheteras macuto macutos jaba jabas jabita jabitas fosforera
-fosforeras
+# guagüero guagüera guagüeros guagüeras borincano borincana borincanos
+# borincanas quisqueyano quisqueyana quisqueyanos quisqueyanas jíbaro jíbara
+# jíbaros jíbaras batey bateyes bohío bohíos conuquero conuqueros colmadero
+# colmaderos bodeguero bodeguera bodegueros bodegueras bodeguita bodeguitas
+# motoconcho motoconchos concho conchos almendrón almendrones bicitaxi
+# bicitaxis chévere chéveres bembé bembés guarachero guarachera guaracheros
+# guaracheras guaguancó guaguancós guajeo guajeos sonero sonera soneros soneras
+# timbalero timbalera timbaleros timbaleras bongosero bongosera bongoseros
+# bongoseras conguero conguera congueros congueras tumbadora tumbadoras güiro
+# güiros cuatrista cuatristas plenero plenera pleneros pleneras reguetonero
+# reguetonera reguetoneros reguetoneras babalao babalaos babalawo babalawos
+# orisha orishas vejigante vejigantes coquí coquíes coquís malanga malangas
+# mofongo mofongos mangú mangús tostón tostones bacalaíto bacalaítos arepera
+# areperas arepero areperos cachapa cachapas quipe quipes pastelito pastelitos
+# pastelillo pastelillos pastelón pastelones asopao asopaos congrí congrís
+# ropavieja lechonera lechoneras pitorro pitorros mabí mabíes mabís mamajuana
+# mamajuanas guarapero guarapera guaraperos guaraperas melcocha melcochas
+# tembleque tembleques piragüero piragüera piragüeros piragüeras quenepa
+# quenepas guineo guineos anones caimito caimitos mamoncillo mamoncillos
+# guayabal guayabales cafetal cafetales platanutre platanutres chicharrita
+# chicharritas auyama auyamas papelón papelones liquiliqui liquiliquis llanero
+# llanera llaneros llaneras chamos panita panitas asere aseres fajazón
+# fajazones pachanguero pachanguera pachangueros pachangueras rumbero rumbera
+# rumberos rumberas rumbón rumbones parrandero parrandera parranderos
+# parranderas tíguere tígueres tigueraje embullos sabrosura sabrosuras sabrosón
+# sabrosona sabrosones sabrosonas bochinche bochinches bochinchero bochinchera
+# bochincheros bochincheras bululú bululús revolú revolús sínsoras mahón
+# mahones espejuelos chancleta chancletas chancletazo chancletazos chancletero
+# chancletera chancleteros chancleteras lengüilargo lengüilarga sato sata satos
+# satas jutía jutías manjuarí manjuaríes tocororo tocororos bejucal bejucales
+# güije güijes malecones ventolera ventoleras cafecito cafecitos cortadito
+# cortaditos machetero machetera macheteros macheteras macuto macutos jaba
+# jabas jabita jabitas fosforera fosforeras
 
 ## Caribe: verbos (12)
-bochinchar rumbear parquear janguear enchismar engalletar fuetear ñangotar
-chancletear machetear fildear pichar
+# bochinchar rumbear parquear janguear enchismar engalletar fuetear ñangotar
+# chancletear machetear fildear pichar
 
 ## Centroamérica (Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica y Panamá) (227)
-chapín chapina chapines chapinas guanaca guanacas nicas pinolero pinolera
-pinoleros pinoleras canalero canalera canaleros canaleras cipota cipotas patojo
-patoja patojos patojas güila güilas chigüín chigüina chigüines chigüinas chele
-cheles canche canches colocho colocha colochos colochas maes chero chera cheros
-cheras tuanis macanudo macanuda macanudos macanudas gallopinto gallopintos
-pupusa pupusas pupusero pupusera pupuseros pupuseras baleada baleadas nacatamal
-nacatamales vigorón vigorones güirila güirilas rondón rondones chifrijo
-chifrijos patacón patacones carimañola carimañolas tajadita tajaditas loroco
-lorocos ayote ayotes güicoy güicoyes pacaya pacayas pepián pepianes jocón
-jocones chuchitos paches tamalito tamalitos tayuyo tayuyos rellenito rellenitos
-atolito atolitos shuco shucos pinolillo pinolillos tiste tistes chicheme
-chichemes marañón marañones nances pijibay pijibayes guapinol guapinoles
-cuajiniquil cuajiniquiles guaba guabas marquesote marquesotes chompipe
-chompipes chumpe chumpes garrobo garrobos guatusa guatusas guardabarranco
-guardabarrancos torogoz torogoces clarinero clarineros quetzalteco quetzalteca
-quetzaltecos quetzaltecas caite caites champita champitas chamarro chamarros
-chumpa chumpas matate matates comidería comiderías tuctuc tuctucs chunche
-chunches chereque chereques guaros guarero guareros birra birras chilero
-chilera chileros chileras chilillo chilillos chilillazo chilillazos berrinchudo
-berrinchuda berrinchudos berrinchudas chambón chambona chambones chambonas
-bayunco bayunca bayuncos bayuncas diay púchica idiay piscucha piscuchas
-capirucho capiruchos tilapias guanacasteco guanacasteca guanacastecos
-guanacastecas garífuna garífunas misquito misquita misquitos misquitas miskito
-miskita miskitos miskitas lenca lencas cachiquel cachiqueles tamborito
-tamboritos finquero finquera finqueros finqueras cafetalero cafetalera
-cafetaleros cafetaleras bananero bananera bananeros bananeras mandador
-mandadora mandadores mandadoras chimadura chimaduras chichote chichotes charral
-charrales tabanco tabancos
+# chapín chapina chapines chapinas guanaca guanacas nicas pinolero pinolera
+# pinoleros pinoleras canalero canalera canaleros canaleras cipota cipotas
+# patojo patoja patojos patojas güila güilas chigüín chigüina chigüines
+# chigüinas chele cheles canche canches colocho colocha colochos colochas maes
+# chero chera cheros cheras tuanis macanudo macanuda macanudos macanudas
+# gallopinto gallopintos pupusa pupusas pupusero pupusera pupuseros pupuseras
+# baleada baleadas nacatamal nacatamales vigorón vigorones güirila güirilas
+# rondón rondones chifrijo chifrijos patacón patacones carimañola carimañolas
+# tajadita tajaditas loroco lorocos ayote ayotes güicoy güicoyes pacaya pacayas
+# pepián pepianes jocón jocones chuchitos paches tamalito tamalitos tayuyo
+# tayuyos rellenito rellenitos atolito atolitos shuco shucos pinolillo
+# pinolillos tiste tistes chicheme chichemes marañón marañones nances pijibay
+# pijibayes guapinol guapinoles cuajiniquil cuajiniquiles guaba guabas
+# marquesote marquesotes chompipe chompipes chumpe chumpes garrobo garrobos
+# guatusa guatusas guardabarranco guardabarrancos torogoz torogoces clarinero
+# clarineros quetzalteco quetzalteca quetzaltecos quetzaltecas caite caites
+# champita champitas chamarro chamarros chumpa chumpas matate matates comidería
+# comiderías tuctuc tuctucs chunche chunches chereque chereques guaros guarero
+# guareros birra birras chilero chilera chileros chileras chilillo chilillos
+# chilillazo chilillazos berrinchudo berrinchuda berrinchudos berrinchudas
+# chambón chambona chambones chambonas bayunco bayunca bayuncos bayuncas diay
+# púchica idiay piscucha piscuchas capirucho capiruchos tilapias guanacasteco
+# guanacasteca guanacastecos guanacastecas garífuna garífunas misquito misquita
+# misquitos misquitas miskito miskita miskitos miskitas lenca lencas cachiquel
+# cachiqueles tamborito tamboritos finquero finquera finqueros finqueras
+# cafetalero cafetalera cafetaleros cafetaleras bananero bananera bananeros
+# bananeras mandador mandadora mandadores mandadoras chimadura chimaduras
+# chichote chichotes charral charrales tabanco tabancos
 
 ## Centroamérica: verbos (7)
-pistear socar somatar chapiar encuetar pulsear encolochar
+# pistear socar somatar chapiar encuetar pulsear encolochar
 
-## Si las aceptas, el jugador podrá usarlas y el bot no (4)
-nalgada nalgadas jodedera pucha
+## Caribe y Centroamérica: si se confirman, el jugador podrá usarlas y el bot no (2)
+# jodedera pucha

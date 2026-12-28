@@ -537,3 +537,7 @@ exhibicionista exhibicionistas
 narcomenudeo narcomenudeos
 narcocorrido narcocorridos
 ketamina ketaminas
+balacera balaceras
+
+# Pedida por el desarrollador el 28 de diciembre de 2026. El bot sí la usa.
+tortillero tortilleros

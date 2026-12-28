@@ -217,7 +217,7 @@ Generada el 28 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | --- | --- |
 | Wikidata | 497,309 |
 | Participios completados: femenino y plurales | 6,431 |
-| Lista propia: palabras y verbos irregulares | 1,543 |
+| Lista propia: palabras y verbos irregulares | 1,547 |
 | Lista propia: verbos regulares, ya conjugados | 18,824 |
 | Infinitivos con -se de verbos ya aceptados | 1,679 |
 | SCOWL | 111,535 |
@@ -225,7 +225,7 @@ Generada el 28 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | Nombres del INE y la SSA | 11,415 |
 | Lista propia: nombres | 199 |
 | Quitadas por odio | −65 |
-| **Diccionario** | **649,244** |
+| **Diccionario** | **649,248** |
 
 Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.8 MB. Incluye el nivel de frecuencia de cada
 palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,215 palabras y pesa 0.5 MB.
@@ -239,7 +239,7 @@ Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 | Carga del diccionario completo en TypeScript | 2 ms | — |
 | Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
 
-Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 649,244 palabras (RNF-19).
+Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 649,248 palabras (RNF-19).
 
 ### Cobertura
 
@@ -258,6 +258,8 @@ Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript 
 ### Pendiente
 
 1. **Palabras candidatas:** las de `candidatas.txt` se revisan y se agregan en un PR posterior.
-   - **Mexicanismos y regionalismos** del Caribe y Centroamérica: 1,187 en la sección 5 de ese archivo, escritos a mano. Una prueba
-     comprueba una lista mínima de 63 mexicanismos, que ya están en el diccionario.
+   - **Mexicanismos:** 681 en la sección 5, escritos a mano. Los revisa el desarrollador. Una prueba comprueba una lista mínima de 63,
+     que ya están en el diccionario.
+   - **Regionalismos del Caribe y Centroamérica:** 504 en la sección 5 bis, **pendientes de verificar**. No entran al diccionario hasta que
+     los confirmen testers de esas regiones.
 2. **Medición en un teléfono real** de la memoria y el tiempo de carga (H0).
