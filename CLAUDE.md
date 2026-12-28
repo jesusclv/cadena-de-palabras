@@ -80,11 +80,11 @@ Hecho:
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
   `dart test` 68 de 68 y `npm test` 20 de 20.
 
-Configuración pendiente (primera tarea de la primera sesión):
-1. Agregar al `.gitignore` de la raíz, sin borrar lo que generó Flutter:
-   `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
-2. Agregar a `.github/workflows/ci.yml` un trabajo para la app (`flutter pub get`, `flutter analyze`, `flutter test`).
-3. Correr todos los comandos de la sección Comandos, incluido `dart analyze --fatal-infos` del motor, y reportar el resultado.
+Configuración inicial (hecha el 27 de diciembre de 2026):
+- `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
+- `.github/workflows/ci.yml`: trabajo `app` con `flutter pub get`, `flutter analyze` y `flutter test`. También instala las
+  dependencias de `packages/motor`, porque `flutter analyze` en la raíz revisa ese paquete.
+- Todos los comandos de la sección Comandos pasan sin errores ni advertencias.
 
 Siguiente, en este orden:
 1. Validación de palabra JR-04 y JR-05, y cálculo de la siguiente letra JR-06 y JR-07, en el motor.

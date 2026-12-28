@@ -6,6 +6,21 @@ on:
   pull_request:
 
 jobs:
+  app:
+    name: App (Flutter)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      # `flutter analyze` también revisa packages/motor, que necesita sus dependencias.
+      - run: dart pub get
+        working-directory: packages/motor
+      - run: flutter analyze
+      - run: flutter test
+
   motor:
     name: Motor (Dart)
     runs-on: ubuntu-latest

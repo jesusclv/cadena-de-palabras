@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Cloud Functions (TypeScript)
+functions/node_modules/
+functions/dist/
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
