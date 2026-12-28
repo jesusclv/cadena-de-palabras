@@ -118,8 +118,11 @@ Hecho:
 - Bot con 3 niveles (JR-16, RF-14) en `packages/motor/lib/src/bot.dart`: decide la jugada y cuánto esperar; la app pone el
   temporizador. Sus tasas de fallo están en `ConfiguracionBot` (RF-34) y se comprueban con `tools/diccionario/bin/simular_bot.dart`.
 - Base de la app: idioma según el teléfono (RF-28, RF-30) en `lib/idioma.dart`, textos en ARB (RNF-15) y Android 8.0 como mínimo (RNF-16).
+- Carga del diccionario (RF-25) en `lib/diccionario/carga_diccionario.dart`, después del primer cuadro y con reintento. El APK guarda
+  los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms. Falta medirlo en un teléfono (H0).
+- Licencias (RNF-12) en `lib/licencias/licencias.dart`, con `LicenseRegistry`; se abren desde la pantalla de inicio.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 169 de 169 (cobertura: 100 %), herramienta 72 de 72, `npm test` 24 de 24 y app 17 de 17.
+  motor 169 de 169 (cobertura: 100 %), herramienta 72 de 72, `npm test` 24 de 24 y app 28 de 28.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -130,7 +133,6 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 Siguiente, en este orden:
 1. Cerrar los pendientes del diccionario: candidatas y mexicanismos (sección 11 de `docs/fuentes_diccionario.md`).
 2. App, un PR por paso (plan aprobado el 28 de diciembre de 2026):
-   - Carga del diccionario en segundo plano (RF-25, RNF-02) y licencias con `LicenseRegistry` (RNF-12).
    - Partida entre dos personas (RF-12, RF-15, RF-16). Incluye rendirse con confirmación (RF-10), nombres «Jugador 1» y «Jugador 2»
      editables sin guardarlos, una pantalla con botón «Empezar» que dice quién elige la primera letra, y un botón «ñ» junto al campo
      de texto que la inserta en la posición del cursor, con prueba de widget.

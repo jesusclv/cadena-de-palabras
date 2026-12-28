@@ -1,5 +1,16 @@
 {
   "@@locale": "en",
   "nombreApp": "Cadena de Palabras",
-  "idiomasDePalabras": "You can play words in Spanish and English."
+  "idiomasDePalabras": "You can play words in Spanish and English.",
+  "cargandoDiccionario": "Getting the dictionary ready…",
+  "errorDiccionario": "Couldn't open the dictionary.",
+  "reintentar": "Try again",
+  "licencias": "Licenses",
+  "licenciaScowlTitulo": "SCOWL (English words)",
+  "licenciaIneTitulo": "INE (Spanish names)",
+  "licenciaIne": "Names: prepared by the developer with data extracted from the website of INE, Spain's National Statistics Institute: www.ine.es. Data as of January 1, 2025.\n\nCC BY 4.0 license: https://creativecommons.org/licenses/by/4.0/\n\nThe most frequent names were selected and merged with other lists. INE does not take part in this app or endorse it.",
+  "licenciaFrecuenciaTitulo": "Google Books Ngram (word frequency)",
+  "licenciaFrecuencia": "Spanish: based on Google Books Ngram Viewer (http://books.google.com/ngrams), version 20200217, years 2010 to 2019.\n\nEnglish: based on \"Google Books n-gram frequency lists\" by orgtre (https://github.com/orgtre/google-books-ngram-frequency), with data from Google Books Ngram Viewer.\n\nLicense for both, CC BY 3.0: https://creativecommons.org/licenses/by/3.0/\n\nThe lists were filtered and divided into levels.",
+  "licenciaCortesiaTitulo": "Wikidata and SSA (words and names)",
+  "licenciaCortesia": "Spanish words: Wikidata (https://www.wikidata.org), CC0 1.0.\n\nEnglish names: U.S. Social Security Administration (https://www.ssa.gov/oact/babynames/), CC0 1.0."
 }

@@ -3,7 +3,8 @@
 Registro de RNF-12: qué fuentes usa el diccionario, con qué licencia y qué texto debe mostrar la app.
 Los motivos de cada elección están en [fuentes_diccionario.md](fuentes_diccionario.md).
 
-La app mostrará estos textos en su pantalla de licencias, con `LicenseRegistry` de Flutter.
+La app muestra estos textos en su pantalla de licencias, con `LicenseRegistry` de Flutter (`lib/licencias/licencias.dart`).
+Los de INE, frecuencia y cortesía están en `lib/l10n/`, en español e inglés; si cambia uno aquí, cambia también ahí.
 La versión, la fecha y la suma de verificación de cada descarga están en `tools/diccionario/fuentes.json`.
 
 **No agregues una fuente al diccionario sin registrarla aquí y sin que el desarrollador confirme su licencia (R-03).**
@@ -26,6 +27,7 @@ apunta a un commit fijo para que la declaración siga visible aunque el README c
 ### SCOWL
 
 Copiar **completo** el archivo `Copyright` incluido en la versión descargada, sin traducirlo ni resumirlo.
+Está en `assets/licencias/scowl.txt`; una prueba comprueba que no cambie.
 
 ### INE
 
