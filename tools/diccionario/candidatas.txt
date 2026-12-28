@@ -1,0 +1,318 @@
+# Palabras candidatas: frecuentes en Google Books Ngram (libros en español de
+# 2010 a 2019, CC BY 3.0) y ausentes del diccionario (RF-38).
+#
+# NINGUNA está en el diccionario: la herramienta no lee este archivo.
+# Cómo revisarlo: borra las palabras que no quieras. Lo que quede sin "#" al
+# terminar se pasará a propias/palabras.txt, con sus plurales y femeninos.
+# En cada sección van de la más frecuente a la menos.
+
+# 1. Parecen válidas (1835)
+inmortal pensadores priori veloz tiranía ignorante risita cabida mediador
+tremendamente camaradas tirano atuendo portador guardaespaldas lejanía burlona
+matiz ceguera mesilla ídolos subconsciente aras pecadores sentenció omiso
+atisbo descendente ganglios entrever camarada telón polos irguió demandante
+rubor jovencita oyentes genitales estimulante encimera sinfín neutro
+regañadientes burlón pensador biopsia recepcionista excitante autocontrol
+portadores infiel muestreo expectante primogénito idóneo cardinales sabiendas
+deslumbrante doscientas víveres ventanal triunfante ídolo bajito desinterés
+pecador dispersos biliar ventanales tajante séquito fielmente golpecitos
+ignorantes tenencia irrelevante supervisar moribundo contratista incrédulo
+erguida obediente moradores predicador pavor cuidador reconfortante craneal
+cuidadores erguido bocanada gentío cafetera solvencia añicos remos intruso
+mediadores cajita cuclillas excepcionalmente coñac transeúntes musculoso
+oyente suscita tenaz porcentual fariseos humillante eslabón concursal
+desdichado estridente estriba siseó pelotón todoterreno infieles humeante
+señorito aórtica hermanita maravedís majestuosa vinculante calabozo neutra
+vibrante asesoría revelador pertinencia paramilitares confesor derredor copos
+colgante incrédula flamante tensos pasarela quinientas sobrio salita urbe
+padrastro inmortales majestuoso mellitus errante porcentuales picardía
+monotonía encrucijada críos vagos madurar chillido avatares discordia pondrán
+reprendió tentador devoto hermanito lugareños corregidor plexo suscitar desván
+devotos materialista peronista gradiente idónea parabrisas estatutario gélido
+sofocante cuadrante ensordecedor sancionador cabelludo trescientas relajante
+ponencia gratificante dolorido perito cafeína cuasi concurrentes reprochó
+desleal portezuela escanear ruegos indefensión masones rubro fumadores
+reproductor prometedor condicionantes suscitado presagio supino monótona
+posteriori extracelular peritos tocante vesícula monótono biliares
+estimulantes arritmias enésima huestes indulgencia malhumorado impíos gélida
+desdichada complaciente broche crucifijo horcajadas turquesa antoja lacayo
+prodigiosa presumiblemente esteroides ratito casona matones deferencia veloces
+jeque decenios jovencito pestañear querella antojaba tesorero dolorida jadeos
+algarabía lavanda gesta decenio tentadora tetera hueca tiranos perseguidores
+ferviente individualista frustrante risueña reclusos inquietaba obviar
+trocitos psicópata dique conversos inventos sagital contestador traste innovar
+ideado chillidos remanente bellísima callejuelas irradiaba suicidó insolvencia
+dista encorvado hechicera aztecas tiroidea populista distraídamente quejido
+preludio bañador cohorte fugazmente recurrencia pulsos verbalmente electorado
+desorientado suspicacia picaporte recodo sistólica motín statu subalternos
+impío espectral predicadores hurtadillas tumbos racista estresante suscitó
+platillos coleccionista contrincante póquer glúteos pondremos periplo
+anglosajón patronal mugre proverbio quienquiera neutrófilos risueño pestañeó
+rezos llana púas moho trastos golpecito diabólica bolsita comentaristas laudo
+estribillo visir desafortunado temerario conspiradores medallón transmisor
+partidista remitente pausada narcisista adecuar devota carretilla vestidor
+mohín inmanente vilo reses decreciente portadora doliente registral inferencia
+craneales electrólitos congruente intencionada azteca venideros penicilina
+referencial cojeando cariz escalofriante desorbitados matón contratistas
+intrusos primordialmente consorte demandantes racionalista secuaces repudio
+sublevados bulbo godos sobria balanceaba intracraneal muestral autoconciencia
+portafolio frecuentar clienta sicarios profe desamor incrédulos reveladora
+negociador sepulcral ascuas modus envolvente diabólico estresantes
+coincidentes lactato ensimismado austero sinnúmero trastienda tapadera
+lugarteniente cuerdo indolencia desprevenido ávido gutural expectantes
+prodigioso sudoroso braquial sediento indulgente sobrevivencia reacio
+textualmente niñita novato flagrante cohortes mapuche autoayuda jovencitas
+superfluo sexenio divisoria consonantes idear caldero gueto tribales griterío
+temeraria joyero intencionalmente vesículas socorrer evangelista maese hijita
+ejecutor subsecretario irrelevantes ingrato austera angiotensina visionario
+institutriz celtas esfínter sinusal excedencia chakra exultante patronales
+ganglio racistas casaca corpiño pueblecito sobornos macabro sanador resoplido
+demasía bolitas carmín reumatoide pausado diadema sentenciado cabizbajo
+concisa tutoría colgantes semental moribundos ávidos consonante inmutó ingrata
+intervinientes metralla floreciente maltrecho cabezota colegial ejidos ramitas
+marcapasos ensayista barracón comunicador erguía vidriosos mismísima mercadeo
+grandísimo carótida celta derroteros coincidente vivaz congéneres desorientada
+arnés trocito tintero comuneros posadero tersa inspirador servicial
+pervivencia intra vocecita demacrado ejecutante risitas autoconocimiento
+impera idóneos barracones incompetente progesterona pedacitos augurio
+reticente golpeteo miocárdica mimos autosuficiente distaba ahorita espuelas
+frecuentaba aseveró metódica fumador madurado guapísima rebosar tesón pue
+duchó arrendador arcón sarampión sancionadora macabra trapecio inminencia
+irradia ideó morbo mísero suspicaz desinfectante liado indigencia axones
+fólico inferencias rubros ébano transicional guapísimo oportunista guardarropa
+prepotencia chorrito manitas glucocorticoides rechistar letanía vinculantes
+rememorar oportunistas presagios tuerto provocador distales vanguardista
+eunuco lacayos endoteliales bandoleros tramitar moluscos bajita anglosajona
+minorista sonrisita islotes encorvada tendentes elitista hueste cuatrocientas
+peludo despistado ideológicamente anglosajones tendientes veneciano bronquial
+perseverar prestadores tendero pajarito pendón perseguidor poemario claxon
+nucleótidos silicona humeantes pensante fluorescentes pedacito simplista
+errantes chiquito coronario frecuentado flanqueado intranquilo burda mirilla
+obedientes jornal compresor limitante islote nubarrones intencionado recidiva
+pertrechos puntapié kantiana gravilla prometedora mordisqueó ávida duodeno
+sánscrito tamaña tua embates visitador moribunda superiora populistas cayado
+bosquecillo avaro sórdido concubina artimañas encíclica desafortunada sucinta
+durmiente injustificada cauto diastólica funcionalmente sedante endotelial
+balbució conteo minoristas váter tambaleante suscitan sindicalistas esterlinas
+sudorosa triunfador grandísima retahíla pecadora musculosos dirigencia atisbar
+bermellón bloqueantes corsarios sensacional desolador lívido peronistas
+terraplén maña gotitas oidor escollos hombrecito revoloteando cegadora
+colegiales gananciales tortitas reconsiderar metódico jubón santiamén embolia
+remeros teclear limitantes insultante venecianos descubridor receloso
+coleccionistas cualitativamente reconciliar descansillo chelines pulpar
+motivacional espesos embriagador lejía tiroideas calabozos revoloteaban sarta
+mujercita trajín receso tesitura reprocha comentarista ramita atuendos
+arremetió evangelistas límbico paternalista callejuela penosamente partidistas
+saltitos eunucos erario vellón sedientos guisos quejidos tortuoso aymara
+fluorescente voladores autocuidado recelosa tinha indigentes suicidado
+augurios pluralista mediadora inexperto prepotente papelito metaanálisis
+ojillos nórdicos conciso borrón novatos ensimismada patíbulo neutros moralista
+desdichados cucharilla canje prusiano desprevenida bocanadas reformadores
+ponencias malhumorada autoconcepto espartanos onírica sedantes fieros
+parafernalia idílico larguísimo negociadores transeúnte idóneas portafolios
+fantasear cabecero repiqueteo evaluador reacia tibetano aqueos onírico vírica
+fiador concéntricos corredera maravedíes amasar reacios grupa bayoneta sicario
+morral itinerante saloncito muñón artilleros paramilitar hijito cuidadora
+reservorio arcano sacrilegio exponencialmente gerencial serbios trípode
+prestador ondulante doloridos transportador revisor biombo masónica arcén
+inusualmente endoprótesis patitas examinador opresores miopía titubeante
+bolita autosómica cuartito flanqueada esporádicamente volador querellas
+aórtico sinovial replantear colchoneta adueñó artillero prono coyuntural
+efusivamente decimonónico tambaleaba concurrente renuencia calmante
+exasperante mísera estridentes asiduo venidero portadoras muchachito burdo
+diáfana inhóspito deslumbrantes bramido guantera entreguerras urbes
+especuladores aneurismas reprochaba mexicas rímel madeja diques privilegia
+cadetes decomiso penitente suboficial patrio indiscutiblemente provocadora
+chasis radiador moderador declarante azur tajantemente intolerante neumotórax
+estatutaria filosofar decimonónica cuadrantes custodiado larguísima repartidor
+vespertino volandas salmista desencuentros yergue contrincantes terrena bledo
+resonante cedente erguidos maltrecha ejecutores motivador sombreado añoraba
+reformador rebosaba tumbona cabrito fiduciario treta terminante corteses
+aprendían clientas malhumor acetilsalicílico sinsabores excitantes cólico
+osito cadete burlonamente empedernido trigémino saltones despuntar oscilante
+sopera automotriz enjuiciar concursales manita juzgador muchachita
+fibroblastos atronador cuádriceps magistralmente jergón evaluadores sonrosadas
+sedienta opresor huecas diáfano esclavista sorbió animalito inmunoglobulinas
+humareda supersticioso francotirador psicópatas autoinmune bellísimo
+plaquetaria impersonales gestando cadalso situacional chakras oidores
+franquear adenosina locuaz concubinas glúteo inmanencia malecón
+interdependientes faltos trasto hilillo desenmascarar endorfinas censores
+espinos regordeta autogestión titubeos relincho inmunoglobulina traicionero
+inacabado autoconfianza desvalido congruentes usurpador ensancha grupito
+cabezal seiscientas derrotero prometedores proximales camada bebedor
+desbandada apósito exigua venideras redentora cónica chacra amiguito
+deshidrogenasa denunciante financieramente convite porteador custodiaban
+columnista inacabada plenaria riquísimo rabiar voluptuosa indocumentados
+embate grasiento reputado sexista sajones penalmente rencillas registradora
+minimalista custodiar ondeando asirios miope sopetón subunidades sórdida
+chaparrón estresado faldones miocardiopatía relectura litigantes kantiano
+exiguo gestante privilegiar crustáceos despreocupadamente moretones inconclusa
+constructivista renina reproductores orcos desencuentro florero obviando cado
+liras tecleó contrayentes desquiciado suscitaba pitando oclusal viajera
+biopsias graznido procrear reajuste imperaba frontalmente mortecina parejo
+transmisores druida vocero coyunturales libertario idílica desequilibrado
+barquero carestía pecaminosa recluso censal peluda atardeceres desengaños
+enfundado adueñado despiste gestual intranquila salvaguardia plazuela azorado
+suplementario granel leños bitácora superestructura guiños vanguardistas
+paráfrasis tendente indigente dormitaba sonrojada suculento globalidad calesa
+materialistas osaba chaquetón regenerar pasador mundillo bayonetas também
+manicura moralistas reduccionista entrambos prendado descendentes priorización
+silente mágicamente endotraqueal jeringuilla sureño injustificado nahuas
+pecaminoso ensanchar púbico tirosina sonrojado habitus autoinmunes viandantes
+timonel asir tormentosa nailon desgarbado vibrantes regordete restaurador
+mexica mirra secador crecientemente insinuante censales negociadora
+cautivadora animalitos tradicionalistas envés cosacos provinciano
+prostaglandinas entrecortadamente minusvalía inspiradora deshonor magistrales
+parentela contramaestre extenuante gravísimo palpebral raído germinales
+rumoreaba patán transportadora gestas camionero contraluz carretillas
+reveladores tamiz moratones vivaces precozmente relajantes plaguicidas resecos
+pajarillo provinciana veintitantos mímica dolientes despistar tradicionalista
+guinda pajaritos lingüistas nórdico numerito subunidad motines madurando
+velador ornato vasito sanadora mocasines siclos ondeaba socarrona embustero
+sindicalista copita trovador tictac lingüista mutantes ensanchó depurar
+centígrados sudorosos francotiradores pagador flaquear psico tétrico
+prioritariamente normandos subteniente cosita rectoría cesionario mamario
+pareceres detallista altanero mutante pasarelas caldeos nucleicos sedentaria
+disensiones arcanos bebedores motivacionales ribetes desvergonzada piruetas
+mañas libertos apostasía grafito indiano flanqueaban rumiando vericuetos
+nobiliarios sistólico membrete druidas soslayar mesentérica golpistas
+inexperta colegiala calmantes embriagadora estafador galletitas terrones
+atolladero anteroposterior pericárdico pregrado terruño eosinófilos milésima
+discipulado clasista recaudador monada malinterpretado reescritura remanentes
+fosforilación solaz terna parco lacónico reformular perfeccionista presagiaba
+azorada suboficiales reactivar sensacionalista tutorías inconcluso sillita
+rajatabla vocecilla frecuentaban esfínteres tormentoso bandolero bocajarro
+condicionante esperanzador constitucionalistas constitucionalista inerme
+vándalos hermosísima destiempo empréstito cegador lanzador serrín
+inteligentemente sita canturreó escuálido lívida tortuosa samaritano
+incompetentes discordante subjetivamente carísimo amiguita numeradas bautismal
+comunicadores barítono deltoides reprochar pueblito superflua reconfiguración
+salivales sepelio intrusa entrometido leerá tratante reverencial primor
+torniquete autoeficacia cantinela educandos espartano encefálico prolactina
+tambalea secano ministrar cansino psicoterapeuta porteadores adecua pipí
+warfarina fluctuante descalabro indulgencias fariseo tibetanos retinopatía
+sentenciados desinfectantes desvaríos supervisado estigmatización impertérrito
+indiscreta grandullón masónico margarina cuitas estasis fervientes altanera
+traspiés significancia enfundada costumbrista quirúrgicamente individualistas
+centelleo glas recapacitar mantuviese dominicales espectacularmente pusilánime
+imitadores jovencitos empréstitos conspirador fosfatasa desvalida
+ficticiamente bolsitas balancea múltiplo actora desequilibrada rememora
+víricas revascularización genoveses ondulantes nica episódica transportadores
+gravable veneciana arremeter dócilmente mastocitos soperas empujoncito
+nistagmo custodiada cinturilla leninista reprende fílmica organista durmientes
+diáconos jerarcas reconciliado corregidores condenadamente paracaidistas
+sonrojaba numerados candidiasis estatutarias visionarios sonámbulo paseantes
+trovadores qualquier teorización cesante puritanos esparadrapo empaquetado
+renuente supeditada miríada traicionera cólicos fascículo dorar espeta
+recatada follón discordias probador numerador coqueto jerséis cositas
+formalista asiduos subnacionales viejito pastar duramadre rupestre custodiaba
+salvadores encapuchado gerenciales sobrios superfluos tributar maternales
+estatinas ilegítimos cambiario ánforas óbice maduran geranios preeminente
+suspicacias recidivas inexpertos nihilista tul elipsis bulbos tuits féminas
+juntillas explotadores desprevenidos cauta reveladoras sufriente enriquecedor
+renovador ristre gestantes sacarosa desquiciada somnolienta bocio ovárica
+desorientados tramposo respirador melodiosa suculenta innoble desventurado
+demacrada sorpresivamente tumbaga estresada torturador corticoesteroides
+revolcón sufí semivida martilleo personalista inspiradores genovés puritana
+amiloide miau bles chiquitos vespertina rebosa superhombre irradiar desleales
+estancos ínfulas forajidos artimaña deslealmente nacionalsocialista
+colorrectal supervisa neutras autodisciplina estatuilla tiroideo revoloteo
+planilla vancomicina dador boliche selectivamente asevera ventero
+isquiotibiales inmunodeprimidos balanceando triunfadores solutos peludos
+confesores parca sonrosada antoje humillantes retrospectivamente subjetivación
+apósitos expirar bemol deshonesto serbio previsiblemente categorial soñolienta
+depravado niñito gritito pedradas ochocientas egreso majestuosos enriquecedora
+huesuda indiscreto autoimagen enraizada subidón brazada soportales señoritos
+limpiaparabrisas bidones pretorianos aserto llevadero arneses setecientas
+cuidadoras deshonrado puntitos racionalistas visillos vudú gratificantes
+impoluto duermevela excursionistas maltratador sureña microempresas
+despavoridos reconforta refulgente saqueadores nórdica novohispana llevadera
+refilón ferocísimo frecuenta espectrales enraizado cuartucho risilla sanadores
+susurrante banano fascículos tarareando revoltosos primogénitos paredón
+termostato cuerpecito prusiana arteriolas chacras mosquitera mudéjar
+pretendidamente reprender indiscretas exigibilidad múltiplos negociantes
+voladora buñuelos ardea encapuchados pajarillos anomia monopolista garete
+princesita miosina monesterio peroneo noviciado tridente casucha atisbos
+reposabrazos simulador registrales angustiaba impía bellaco postrer
+supersticiosa voluptuoso pregón consistentemente cabizbaja condecorado
+numerario cotilla lisiado mortuoria insomne piquete linealmente pérfida
+puritano muestrario esclavistas olfateó recaptación malsana huesudo
+somnoliento desvalidos orfebre dinerarias rememorando brevísimo pedículo
+encorvados leería sureños risueños enfants encrucijadas inmisericorde
+unificador viejita reinventar temporomandibular cautos pedalear negociante
+expiró salteadores rencoroso mesó riquísima evangelizadora espeté godo
+autosómico tenaces terso cónico sorbiendo angelitos sedentarios cantarina
+sublevado frecuentan desafortunados franquiciado cortafuegos burbujeante
+sabotear tendiente carboncillo cojeaba pacotilla atronadora impulsivamente
+secundó intrafamiliar despampanante atesora detonador fílmico comediante
+majestuosas balancear biopolítica mirones torturadores tecno soplido
+supervisando límpido ralo pleitesía grandote criadores etílico sajón tomista
+decrecientes desalentador quemarropa devorador cascarrabias barbitúricos
+triunfantes berrinche revoloteaba parienta comunicantes marras astutamente
+bonachón lloros voceros porcino obsta megáfono muestrales rupestres relé
+tratadistas linóleo
+
+# 1 bis. Formas que completan palabras ya aceptadas (72)
+astrales boicot camillas campings chicles codones compradora compradores
+compradoras correctora correctores correctoras elixires embarcaderos
+expositora expositores expositoras extensores férulas flexores fractales
+frugales galos gremiales impulsiones incidentales intrigantes jacuzzis
+jarrones jazmines joviales melenas miradores misericordias náhuatl ninfas
+ordinales paladines paisana paisanos paisanas paranormales parietales
+paternales pléyade pretores primordiales punzada punzadas rosarios rotores
+rotundo rotundos samuráis sedanes tampones transfusiones tutora tutores
+tutoras vértice vikingo vikinga vikingos vikingas violetas virginales
+viscerales leeré leerás leerán leerían
+
+# 2. Necesitan tu criterio (47): groserías, posibles insultos, regionalismos
+# y coloquialismos. Quita el "#" inicial de las que quieras aceptar.
+# moros mismísimo impotente puto moriscos braguitas coqueta usté estadunidense
+# ramera impotentes bastardos estadunidenses guay falo bragueta peli puñetera
+# mijo glande morisco leprosos puñetero sarracenos leproso putos escroto burra
+# priista masoquista mulo duchado morisca mamita malnacido profesionistas güey
+# gentuza beis mulos pajita fulana exmujer tarado pija cutre sarraceno
+
+# 3. Parecen ruido (356): otros idiomas, español antiguo, abreviaturas y
+# palabras cortadas por el escaneo. Quita el "#" para rescatar alguna.
+# etc cit sae pág vol núm págs dela der und com est qui pre pos dans esp vols
+# qual ración adj amb quando nes ang enla cfr eds alos fol mos seu mga tur kaj
+# ost mais sua dem exp tra dels cho ras dby cuv ciones lat dir gda ter bilis
+# havia var bbe cas vous quatro cum det mesmo als loc nas ansí slo trans
+# quanto ses dixo coloq vitro dellos ius bla através ist ich assí cio aux tas
+# nin avec các asió rus sig kar bre estava delle spp vul swe quales fazer kou
+# nal nhe igd ylt delas comme itr seus dhe usté zur har sui pyr www aquesta
+# meu tro lhe skal nicht oct auf dho muger cación sich seva mmol quel fra ikke
+# faire ble sont sempre sunt alle dello disse elb jeg nói aprox leur vis dic
+# homme lsg quae mortis foi vna trong ils mrs fait gli coord generis aus
+# dellas núms alo lla cinasa degli uns uando dezir fols cer desus iuris suo
+# omnes dize vel bía mortem sigs dades politique tado seg deux att nov muito
+# vaig lle onde abr operandi quier quem tem cial nie apud vnto pneumoniae delo
+# sensu nem vezes prínci aquest bene sein alii mesma coña adv mientos ppm quam
+# tous pel cette bir quia vers iure nach autem suis sirope gra díjole ili tant
+# clon lidad també desto prnl eius einer raída escribiente yla fuer ipso aut
+# altres tante intr tros nen fos rec ner incl aking aos commo nga iyong cios
+# mediastino tación ciente isso nales vor bem desa voi mugeres inte rls suas
+# ont lege sito habeas yndios minha leurs contre autre princeps anys skall
+# pois oder guerre ral espe priesa quarenta cua teu hrs gue omnia ste tura
+# distan sei enim hom wie ainda segund nec ihr dores cui beis anak mentos
+# perso elfa wir influenzae autres avant aqueste mación icke altra était aussi
+# llo vua homem chos aber questo org altre recogiminto acaudillargentes
+# anticipiación generoisad tudo trai nobis judeo jour avait soluto lor només
+# coachee yel meus diz estu fora elhierro veure peut nues deve haben
+
+# 4. Verbos con pronombres pegados (1973): no se aceptan por decisión del 27 de
+# diciembre de 2026 (docs/fuentes_diccionario.md, sección 10). Los 100 más
+# frecuentes, solo como referencia:
+# hacerlo darle hacerse darse decirle verlo ponerse haberse quedarse
+# convertirse sentirse hacerle encontrarse moverse darme acercarse decirlo
+# sentarse saberlo haberlo casarse verme marcharse hacerme considerarse
+# decirme levantarse serlo dándole mantenerse enfrentarse decirse decirte
+# pedirle haberle asegurarse quedarme preguntarle mirarlo dejarlo presentarse
+# haberme mirarla realizarse darte dirigirse hacerte dejarse referirse
+# llevarse darles alejarse tratarse detenerse contarle volverse mirándola
+# pensarlo hacerla preocuparse ponerme evitarlo producirse tomarse abrirse
+# haberla darnos meterse entenderse dejarla mirándolo verlos concentrarse
+# preguntarse acercándose reunirse dirigiéndose unirse llevarla besarla
+# haberte ayudarte intentarlo conseguirlo llevarlo adaptarse quitarse
+# diciéndole tenerlo vernos hacernos utilizarse retirarse comunicarse perderse
+# despedirse sentirme ocuparse ponerle ayudarme
