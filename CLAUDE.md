@@ -103,9 +103,10 @@ Hecho:
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
   `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
-- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 649,244 palabras (9.8 MB, con su frecuencia) y lista común
+- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 649,248 palabras (9.8 MB, con su frecuencia) y lista común
   de 39,215 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). El desarrollador revisó
-  las listas de exclusión el 28 de diciembre de 2026 (PR #5). Falta que revise `tools/diccionario/candidatas.txt`.
+  las listas de exclusión el 28 de diciembre de 2026 (PR #5). Falta que revise `tools/diccionario/candidatas.txt`; su
+  sección 5 bis (Caribe y Centroamérica) no entra al diccionario hasta que la confirmen testers de esas regiones.
 - Partida local (JR-09 a JR-14, RF-12) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
   acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s en local).
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):

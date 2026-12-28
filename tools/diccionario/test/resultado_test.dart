@@ -91,6 +91,8 @@ void main() {
       'culear', 'culeando', 'madreó', 'madrearon', 'emputado', 'emputé',
       'balacear', 'balacearon', 'valemadrismo', 'pedorrera', 'pedorrientas',
       'emputecer', 'emputezco', 'exhibitionism', 'strangled', 'güey',
+      'huevonada', 'huevonear', 'huevoneando', 'meretricio', 'meretricias',
+      'strangulate', 'strangulation', 'strangleholds', 'balacera', 'balaceras',
     ]) {
       expect(diccionario.nivelDe(normalizar(palabra)!), nivelReservado,
           reason: palabra);
@@ -169,6 +171,7 @@ void main() {
     for (final palabra in [
       'negro', 'indio', 'gitano', 'gringo', 'muerte', 'morir', 'violencia', //
       'guerra', 'adiccion', 'extasis', 'segregacion', 'supremacia',
+      'tortillero', 'tortilleros',
     ]) {
       expect(diccionario.nivelDe(palabra), greaterThan(nivelReservado),
           reason: palabra);
