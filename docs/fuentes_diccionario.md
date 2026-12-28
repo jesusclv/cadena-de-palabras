@@ -201,7 +201,7 @@ Tomadas el 27 de diciembre de 2026:
 | Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías, vocabulario sexual, temas delicados ni palabras raras (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
 | Vocabulario sexual no grosero | Igual que las groserías: el jugador puede usarlo; el bot y las pistas no (`exclusiones/sexual.txt` y `sexual_verbos.txt`) |
 | Temas delicados (*violación*, *suicidio*, *nazi*) | Igual que el vocabulario sexual: el jugador puede usarlos; el bot y las pistas no (`exclusiones/sensibles.txt` y `sensibles_verbos.txt`) |
-| Palabras raras (*ños*) | El jugador puede usarlas; el bot y las pistas no (`exclusiones/raras.txt`). Decidido el 28 de diciembre de 2026 |
+| Palabras raras (*ños*, *ñor*, *ñas*) | El jugador puede usarlas; el bot y las pistas no (`exclusiones/raras.txt`). Decidido el 28 de diciembre de 2026 |
 | Infinitivos con -se | Son la excepción a la regla de pronombres pegados: valen *acurrucar* y *acurrucarse*. Se aplica a los verbos que Wikidata registra con -se y a los verbos ya aceptados cuya forma con -se tiene 1,000 usos o más en Ngram |
 | Participios | El femenino y los plurales se completan solo a partir de participios que ya están en Wikidata |
 | Nombres propios en inglés | Días, meses, idiomas y nacionalidades (`propias/ingles.txt`). Países y ciudades siguen fuera |
@@ -229,7 +229,7 @@ Generada el 28 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | **Diccionario** | **649,248** |
 
 Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.8 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,215 palabras y pesa 0.5 MB.
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,223 palabras y pesa 0.5 MB.
 
 Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 
@@ -240,7 +240,7 @@ Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 | Carga del diccionario completo en TypeScript | 2 ms | — |
 | Buscar la palabra más frecuente de una letra | 0.2 ms o menos | 100 ms (RF-16) |
 
-Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 649,248 palabras (RNF-19).
+En un Samsung Galaxy A17 la carga tardó 0.9 ms en 5 de 6 arranques y 71 ms en el otro (28 de diciembre de 2026). Los lectores de Dart y de TypeScript dieron el mismo resultado en las 649,248 palabras (RNF-19).
 
 ### Cobertura
 
@@ -248,7 +248,8 @@ Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript 
   (*nadar*, *lavar*, *payaso*). Ya están en la lista propia.
 - **Candidatas:** con 10,000 apariciones o más en Ngram faltan 1,625 palabras que parecen válidas (*ignorante*, *tirano*, *ventanal*).
   Por debajo de ese mínimo hay decenas de miles más, con mucho ruido. `dart run bin/candidatas.dart <mínimo>` genera otra tanda.
-- **Letras escasas:** la lista común no tiene palabras con ñ ni con x, y tiene 41 con z y 57 con y. El respaldo de JR-15 y JR-16
+- **Letras escasas:** la lista común no tiene palabras con x, y tiene 41 con z, 57 con y y 8 con ñ. Las de ñ se agregan a mano
+  (`propias/comunes.txt`), porque ninguna alcanza la frecuencia necesaria. El respaldo de JR-15 y JR-16
   cubre esos casos: una prueba comprueba que cada letra tiene más de 60 palabras utilizables, el máximo de una partida (JR-14).
 
 - **Verbos ausentes:** Wikidata no tiene algunos verbos, pronominales o no (*suicidar*, *supervisar*, *sonrojar*). De los que suman 1,000 usos
@@ -263,4 +264,3 @@ Falta repetirlo en un teléfono real (H0). Los lectores de Dart y de TypeScript 
      que ya están en el diccionario.
    - **Regionalismos del Caribe y Centroamérica:** 504 en la sección 5 bis, **pendientes de verificar**. No entran al diccionario hasta que
      los confirmen testers de esas regiones.
-2. **Medición en un teléfono real** de la memoria y el tiempo de carga (H0).

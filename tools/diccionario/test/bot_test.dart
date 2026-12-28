@@ -51,7 +51,7 @@ void main() {
   });
 
   test('responde en menos de 100 ms aunque el rango se agote', () {
-    // Las letras sin palabras comunes (ñ, x) usan el diccionario completo.
+    // Las letras sin palabras comunes (x) usan el diccionario completo.
     for (final nivel in NivelBot.values) {
       final bot =
           Bot(nivel: nivel, comunes: comunes, diccionario: diccionario);

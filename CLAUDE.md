@@ -6,7 +6,7 @@ Un solo desarrollador. Primero Android; iOS después (I5).
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.10) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.11) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -110,7 +110,7 @@ Hecho:
   `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
 - Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 649,248 palabras (9.8 MB, con su frecuencia) y lista común
-  de 39,215 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). El desarrollador revisó
+  de 39,223 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). El desarrollador revisó
   las listas de exclusión el 28 de diciembre de 2026 (PR #5). Falta que revise `tools/diccionario/candidatas.txt`; su
   sección 5 bis (Caribe y Centroamérica) no entra al diccionario hasta que la confirmen testers de esas regiones.
 - Partida local (JR-09 a JR-14, RF-14) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
@@ -129,8 +129,9 @@ Hecho:
   partidas completas contra el bot fácil. Arranque en frío: 0.5 a 0.8 s, y 1.5 s el primero tras instalar (RNF-01: 3 s). Carga del
   diccionario: 0.9 ms en 5 de 6 arranques y 71 ms en el otro (RNF-02: 2 s). Memoria que suma: 6 MB en 5 de 6 y 36 MB en el otro
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
+- COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 161 de 161 (cobertura: 100 %), herramienta 73 de 73, `npm test` 24 de 24 y app 66 de 66.
+  motor 161 de 161 (cobertura: 100 %), herramienta 75 de 75, `npm test` 24 de 24 y app 66 de 66.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -140,7 +141,7 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 
 Siguiente, en este orden:
 1. Cerrar los pendientes del diccionario: candidatas y mexicanismos (sección 11 de `docs/fuentes_diccionario.md`).
-2. Cerrar H0: ya está medido en un teléfono real; falta recalibrar COCOMO con las horas reales del desarrollador (sección 7).
+2. Planear I1, multijugador en vivo (sección 6.2). Al cerrarlo se vuelve a recalibrar COCOMO con las horas reales (sección 7.7).
 
 No hay partida entre dos personas en un mismo teléfono: RF-12 se eliminó el 28 de diciembre de 2026. No la propongas de nuevo.
 

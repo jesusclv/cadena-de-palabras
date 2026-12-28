@@ -16,6 +16,7 @@ void main() {
       'propias/palabras.txt',
       'propias/verbos.txt',
       'propias/ingles.txt',
+      'propias/comunes.txt',
       'exclusiones/groserias.txt',
       'exclusiones/groserias_verbos.txt',
       'exclusiones/sexual.txt',
