@@ -22,6 +22,7 @@ class ControladorPartida extends ChangeNotifier {
   Timer? _temporizador;
   MotivoRechazo? _rechazo;
   String? _palabraDelBot;
+  bool _enPausa = false;
 
   /// Lo que hará el bot y cuándo, si le toca y no va a fallar.
   (DecisionBot, int)? _accionDelBot;
@@ -69,6 +70,9 @@ class ControladorPartida extends ChangeNotifier {
 
   bool get terminada => _partida.estado == EstadoPartida.terminada;
 
+  /// Si el reloj está detenido hasta que la persona toque «Continuar» (RF-14).
+  bool get enPausa => _enPausa && !terminada;
+
   /// Si la persona tiene que escribir una palabra.
   bool get respondeLaPersona =>
       _partida.estado == EstadoPartida.jugando && activo == persona;
@@ -90,7 +94,7 @@ class ControladorPartida extends ChangeNotifier {
   /// La persona escoge la letra del bot (JR-02).
   void elegirLetra(String letra) {
     _ponerAlDia();
-    if (eligeLaPersona) {
+    if (eligeLaPersona && !enPausa) {
       _aplicar(_partida.elegirLetra(letra, ahoraMs: _ahoraMs));
     }
     _avisar();
@@ -101,7 +105,7 @@ class ControladorPartida extends ChangeNotifier {
   bool jugar(String entrada) {
     _ponerAlDia();
     var aceptada = false;
-    if (respondeLaPersona) {
+    if (respondeLaPersona && !enPausa) {
       final resultado = _partida.jugar(entrada, ahoraMs: _ahoraMs);
       aceptada = resultado is AccionAceptada;
       _aplicar(resultado);
@@ -117,13 +121,21 @@ class ControladorPartida extends ChangeNotifier {
     _avisar();
   }
 
-  /// La app dejó de verse. El tiempo sigue corriendo (JR-12).
-  void alSalir() => _reloj.alSalir();
+  /// Detiene el reloj, también el del bot, porque la app dejó de verse (RF-14).
+  void pausar() {
+    if (_enPausa || terminada) return;
+    _reloj.pausar();
+    _ponerAlDia();
+    _enPausa = true;
+    _avisar();
+  }
 
-  /// La app se ve otra vez: ocurre todo lo que tocaba mientras tanto.
-  void alVolver() {
-    _reloj.alVolver();
-    _despertar();
+  /// El turno sigue con el tiempo que le quedaba.
+  void continuar() {
+    if (!enPausa) return;
+    _enPausa = false;
+    _reloj.continuar();
+    _avisar();
   }
 
   void _despertar() {
@@ -132,8 +144,8 @@ class ControladorPartida extends ChangeNotifier {
   }
 
   /// Aplica en orden, cada una a su hora, las acciones del bot y los límites que
-  /// ya llegaron. Si la app estuvo dormida, el resultado es el mismo que si
-  /// hubiera seguido abierta.
+  /// ya llegaron. Si el temporizador se atrasó, el resultado es el mismo que si
+  /// hubiera sonado a tiempo.
   void _ponerAlDia() {
     _ahoraMs = _reloj.ahoraMs;
     while (_limiteMs != null) {
@@ -205,7 +217,7 @@ class ControladorPartida extends ChangeNotifier {
   /// el límite.
   void _programar() {
     _temporizador?.cancel();
-    if (terminada) return;
+    if (terminada || enPausa) return;
     final resto = _faltanMs % 1000;
     var esperaMs = resto == 0 ? 1000 : resto;
     if (_accionDelBot case (_, final cuandoMs)

@@ -198,9 +198,10 @@ Tomadas el 27 de diciembre de 2026:
 | Insultos de odio | Una lista de exclusión los quita del diccionario completo |
 | Frecuencia en español | Los datos originales de Google Books Ngram v3 sustituyen a la lista de 10,000 palabras de `orgtre`. Ordenan el diccionario completo y amplían la lista común a 30,000 palabras en español |
 | Palabras candidatas | Las que Ngram usa mucho y faltan en el diccionario van a `tools/diccionario/candidatas.txt`. Ninguna entra sin la revisión del desarrollador |
-| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías, vocabulario sexual ni temas delicados (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
+| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías, vocabulario sexual, temas delicados ni palabras raras (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
 | Vocabulario sexual no grosero | Igual que las groserías: el jugador puede usarlo; el bot y las pistas no (`exclusiones/sexual.txt` y `sexual_verbos.txt`) |
 | Temas delicados (*violación*, *suicidio*, *nazi*) | Igual que el vocabulario sexual: el jugador puede usarlos; el bot y las pistas no (`exclusiones/sensibles.txt` y `sensibles_verbos.txt`) |
+| Palabras raras (*ños*) | El jugador puede usarlas; el bot y las pistas no (`exclusiones/raras.txt`). Decidido el 28 de diciembre de 2026 |
 | Infinitivos con -se | Son la excepción a la regla de pronombres pegados: valen *acurrucar* y *acurrucarse*. Se aplica a los verbos que Wikidata registra con -se y a los verbos ya aceptados cuya forma con -se tiene 1,000 usos o más en Ngram |
 | Participios | El femenino y los plurales se completan solo a partir de participios que ya están en Wikidata |
 | Nombres propios en inglés | Días, meses, idiomas y nacionalidades (`propias/ingles.txt`). Países y ciudades siguen fuera |

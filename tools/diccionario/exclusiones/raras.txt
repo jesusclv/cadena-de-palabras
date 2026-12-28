@@ -1,0 +1,8 @@
+# Palabras raras que no usan el bot ni las pistas (RF-38, sección 3.3, JR-16).
+#
+# Son válidas y los jugadores sí pueden usarlas, pero en el bot parecen un
+# error. Lo que sigue a "#" es un comentario.
+
+# Decidido el 28 de diciembre de 2026. «ño» también se pidió, pero no hace falta:
+# tiene 2 letras y nadie puede jugarla (JR-04 a).
+ños

@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
@@ -12,6 +13,10 @@ class CampoPalabra extends StatefulWidget {
   /// segundo del turno.
   final bool listo;
 
+  /// Si la partida está en pausa (RF-14). El teclado se cierra y lo escrito se
+  /// conserva; al continuar se abre otra vez.
+  final bool enPausa;
+
   /// Cambia con cada turno, y entonces el campo se vacía.
   final int turno;
 
@@ -25,6 +30,7 @@ class CampoPalabra extends StatefulWidget {
   const CampoPalabra({
     super.key,
     required this.listo,
+    required this.enPausa,
     required this.turno,
     required this.letra,
     required this.rechazo,
@@ -43,6 +49,9 @@ class _CampoPalabraState extends State<CampoPalabra> {
   void didUpdateWidget(CampoPalabra anterior) {
     super.didUpdateWidget(anterior);
     if (widget.turno != anterior.turno) _texto.clear();
+    if (widget.enPausa != anterior.enPausa) {
+      widget.enPausa ? _foco.unfocus() : _foco.requestFocus();
+    }
   }
 
   @override
@@ -80,8 +89,8 @@ class _CampoPalabraState extends State<CampoPalabra> {
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
-    return Offstage(
-      offstage: !widget.listo,
+    return _CampoOculto(
+      oculto: !widget.listo,
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
@@ -152,4 +161,36 @@ class _CampoPalabraState extends State<CampoPalabra> {
     MotivoRechazo.noEstaEnDiccionario => textos.rechazoDiccionario,
     MotivoRechazo.repetida => textos.rechazoRepetida,
   };
+}
+
+/// Un [Offstage] que tampoco desplaza la lista. Al cambiar el texto o el
+/// teclado, el campo pide que se vea su cursor; si está oculto, la lista
+/// bajaría y taparía la letra y el reloj (RF-15).
+class _CampoOculto extends Offstage {
+  const _CampoOculto({required bool oculto, super.child})
+    : super(offstage: oculto);
+
+  @override
+  RenderOffstage createRenderObject(BuildContext context) =>
+      _RenderCampoOculto(offstage: offstage);
+}
+
+class _RenderCampoOculto extends RenderOffstage {
+  _RenderCampoOculto({super.offstage});
+
+  @override
+  void showOnScreen({
+    RenderObject? descendant,
+    Rect? rect,
+    Duration duration = Duration.zero,
+    Curve curve = Curves.ease,
+  }) {
+    if (offstage) return;
+    super.showOnScreen(
+      descendant: descendant,
+      rect: rect,
+      duration: duration,
+      curve: curve,
+    );
+  }
 }

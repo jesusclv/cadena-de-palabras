@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -23,26 +24,41 @@ class PantallaPreparacion extends StatefulWidget {
 }
 
 class _PantallaPreparacionState extends State<PantallaPreparacion> {
-  NivelBot _nivel = NivelBot.facil;
+  static const _guardado = NivelGuardado();
+
+  /// `null` mientras se lee el último nivel elegido.
+  NivelBot? _nivel;
   late Jugador _primerTurno;
 
   @override
   void initState() {
     super.initState();
     _sortear();
+    unawaited(_recordarNivel());
+  }
+
+  Future<void> _recordarNivel() async {
+    final nivel = await _guardado.leer();
+    if (mounted) setState(() => _nivel ??= nivel);
+  }
+
+  void _elegirNivel(NivelBot? nivel) {
+    if (nivel == null) return;
+    setState(() => _nivel = nivel);
+    unawaited(_guardado.guardar(nivel));
   }
 
   // El sorteo no tiene que coincidir con el servidor: es una partida local.
   void _sortear() =>
       _primerTurno = Jugador.values[Random().nextInt(Jugador.values.length)];
 
-  Future<void> _empezar() async {
+  Future<void> _empezar(NivelBot nivel) async {
     final otraVez = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => PantallaPartida(
           diccionario: widget.diccionarios.completo,
           bot: Bot(
-            nivel: _nivel,
+            nivel: nivel,
             comunes: widget.diccionarios.comunes,
             diccionario: widget.diccionarios.completo,
           ),
@@ -61,6 +77,7 @@ class _PantallaPreparacionState extends State<PantallaPreparacion> {
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
+    final elegido = _nivel;
     final estilos = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: Text(textos.jugarContraBot)),
@@ -70,8 +87,8 @@ class _PantallaPreparacionState extends State<PantallaPreparacion> {
           children: [
             Text(textos.nivelDelBot, style: estilos.titleMedium),
             RadioGroup<NivelBot>(
-              groupValue: _nivel,
-              onChanged: (nivel) => setState(() => _nivel = nivel!),
+              groupValue: elegido,
+              onChanged: _elegirNivel,
               child: Column(
                 children: [
                   for (final nivel in NivelBot.values)
@@ -91,7 +108,10 @@ class _PantallaPreparacionState extends State<PantallaPreparacion> {
               style: estilos.titleMedium,
             ),
             const SizedBox(height: 24),
-            FilledButton(onPressed: _empezar, child: Text(textos.empezar)),
+            FilledButton(
+              onPressed: elegido == null ? null : () => _empezar(elegido),
+              child: Text(textos.empezar),
+            ),
           ],
         ),
       ),

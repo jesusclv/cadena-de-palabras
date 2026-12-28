@@ -1,16 +1,25 @@
 import 'package:cadena_de_palabras/app.dart';
 import 'package:cadena_de_palabras/l10n/textos.dart';
 import 'package:cadena_de_palabras/partida/controlador_partida.dart';
+import 'package:cadena_de_palabras/partida/marcador.dart';
 import 'package:cadena_de_palabras/partida/pantalla_partida.dart';
+import 'package:cadena_de_palabras/partida/pantalla_preparacion.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'apoyo/diccionarios.dart';
 
 const _segundo = Duration(seconds: 1);
 
 void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
   Future<void> abrir(
     WidgetTester tester, {
     Jugador primerTurno = jugadorBot,
@@ -296,6 +305,171 @@ void main() {
       }
       expect(find.text('¿Te rindes?'), findsNothing);
       expect(find.text('Jugar otra vez'), findsOneWidget);
+    });
+  });
+
+  testWidgets('cada turno empieza con la letra y el reloj a la vista (RF-15)', (
+    tester,
+  ) async {
+    // Un teléfono de gama media con el teclado abierto.
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.8125;
+    tester.view.viewInsets = const FakeViewPadding(bottom: 1000);
+    addTearDown(tester.view.reset);
+    ScrollPosition lista() => tester
+        .state<ScrollableState>(
+          find.descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable).first,
+          ),
+        )
+        .position;
+
+    // Mientras el bot elige la letra, el campo está oculto y no debe mover la
+    // lista aunque no quepa.
+    await abrir(tester, primerTurno: persona);
+    expect(lista().maxScrollExtent, greaterThan(0));
+    for (var i = 0; i < 300 && !visible(find.byType(TextField)); i++) {
+      expect(lista().pixels, 0);
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Tu turno'), findsOneWidget);
+
+    // Si la persona la movió, el turno siguiente vuelve arriba.
+    final etiqueta = tester
+        .widget<TextField>(find.byType(TextField))
+        .decoration!
+        .labelText!;
+    lista().jumpTo(lista().maxScrollExtent);
+    await enviar(tester, '${etiqueta[etiqueta.length - 1].toLowerCase()}maa');
+    expect(find.text('Turno del bot'), findsOneWidget);
+    expect(lista().pixels, 0);
+  });
+
+  group('pausa al dejar la app (RF-14)', () {
+    Future<void> salir(WidgetTester tester) async {
+      for (final estado in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(estado);
+      }
+      await tester.pump(const Duration(hours: 1));
+    }
+
+    Future<void> volver(WidgetTester tester) async {
+      for (final estado in [
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(estado);
+      }
+      await tester.pump(_segundo);
+    }
+
+    testWidgets('espera a «Continuar» y conserva el tiempo y lo escrito', (
+      tester,
+    ) async {
+      final letra = await llegarAMiTurno(tester);
+      final escrito = '${letra}ma';
+      await tester.enterText(find.byType(TextField), escrito);
+      await tester.pump(const Duration(seconds: 3));
+      final segundos = find.textContaining(RegExp(r'^\d+ s$'));
+      final antes = tester.widget<Text>(segundos).data;
+
+      await salir(tester);
+      await volver(tester);
+      expect(find.text('Partida en pausa'), findsOneWidget);
+      // No se ve la letra ni las palabras, ni hay teclado.
+      expect(segundos, findsNothing);
+      expect(find.byType(LetraGrande), findsNothing);
+      expect(find.byType(Chip), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+      expect(tester.testTextInput.isVisible, isFalse);
+      await tester.pump(const Duration(minutes: 1));
+
+      await tester.tap(find.text('Continuar'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('Tu turno'), findsOneWidget);
+      expect(tester.widget<Text>(segundos).data, antes);
+      expect(campo(tester).text, escrito);
+      expect(tester.testTextInput.isVisible, isTrue);
+      await enviar(tester, '${escrito}a');
+      expect(find.text('Turno del bot'), findsOneWidget);
+    });
+
+    testWidgets('al elegir letra también, y sin abrir el teclado', (
+      tester,
+    ) async {
+      await abrir(tester);
+      await salir(tester);
+      await volver(tester);
+      expect(find.widgetWithText(FilledButton, 'C c'), findsNothing);
+      expect(tester.testTextInput.isVisible, isFalse);
+      await tester.tap(find.text('Continuar'));
+      await tester.pump();
+      expect(find.text('8 s'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'C c'), findsOneWidget);
+    });
+
+    testWidgets('cierra la pregunta de rendirse, y en pausa se puede rendir', (
+      tester,
+    ) async {
+      await abrir(tester);
+      await tester.tap(find.byTooltip('Rendirse'));
+      await tester.pump(_segundo);
+      await salir(tester);
+      await volver(tester);
+      expect(find.text('¿Te rindes?'), findsNothing);
+      expect(find.text('Continuar'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Rendirse'));
+      await tester.pump(_segundo);
+      expect(find.text('El bot gana la partida.'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Rendirse'));
+      await tester.pumpAndSettle();
+      expect(find.text('Te rendiste.'), findsOneWidget);
+    });
+  });
+
+  group('nivel (RF-14)', () {
+    NivelBot? elegido(WidgetTester tester) => tester
+        .widget<RadioGroup<NivelBot>>(find.byType(RadioGroup<NivelBot>))
+        .groupValue;
+
+    Future<void> preparar(WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(), // Como abrir la app otra vez.
+          locale: const Locale('es', 'MX'),
+          localizationsDelegates: Textos.localizationsDelegates,
+          supportedLocales: Textos.supportedLocales,
+          home: PantallaPreparacion(diccionarios: diccionariosDePrueba()),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('la primera vez es fácil y después el último elegido', (
+      tester,
+    ) async {
+      await preparar(tester);
+      expect(elegido(tester), NivelBot.facil);
+      await tester.tap(find.text('Medio'));
+      await tester.tap(find.text('Difícil'));
+      await tester.pumpAndSettle();
+      await preparar(tester);
+      expect(elegido(tester), NivelBot.dificil);
+    });
+
+    testWidgets('si no se puede leer, se juega en fácil', (tester) async {
+      SharedPreferencesAsyncPlatform.instance = null;
+      await preparar(tester);
+      expect(tester.takeException(), isNotNull);
+      expect(elegido(tester), NivelBot.facil);
     });
   });
 

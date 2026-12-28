@@ -269,6 +269,22 @@
   "@rendirseDetalle": {
     "description": "Confirmación antes de rendirse."
   },
+  "rendirseDetallePausa": "El bot gana la partida.",
+  "@rendirseDetallePausa": {
+    "description": "Confirmación antes de rendirse, con la partida en pausa."
+  },
+  "partidaEnPausa": "Partida en pausa",
+  "@partidaEnPausa": {
+    "description": "Título al volver a la app después de dejarla durante una partida contra el bot (RF-14)."
+  },
+  "pausaDetalle": "El reloj sigue desde donde estaba cuando continúes.",
+  "@pausaDetalle": {
+    "description": "Pantalla de pausa."
+  },
+  "continuar": "Continuar",
+  "@continuar": {
+    "description": "Botón que reanuda la partida en pausa."
+  },
   "ganaste": "¡Ganaste!",
   "@ganaste": {
     "description": "Resultado."

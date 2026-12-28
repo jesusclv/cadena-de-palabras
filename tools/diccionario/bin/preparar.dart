@@ -98,6 +98,7 @@ Future<void> main(List<String> argumentos) async {
     ...lista('exclusiones/sexual_verbos.txt').expand(conjugarRegular),
     ...normalizarLista(lista('exclusiones/sensibles.txt')),
     ...lista('exclusiones/sensibles_verbos.txt').expand(conjugarRegular),
+    ...normalizarLista(lista('exclusiones/raras.txt')),
   });
   final quitadas = union.excluir(odio);
 
