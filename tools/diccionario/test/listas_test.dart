@@ -22,6 +22,7 @@ void main() {
       'exclusiones/sexual_verbos.txt',
       'exclusiones/sensibles.txt',
       'exclusiones/sensibles_verbos.txt',
+      'exclusiones/raras.txt',
       'exclusiones/odio.txt',
     ])
       ruta: entradas(ruta),
