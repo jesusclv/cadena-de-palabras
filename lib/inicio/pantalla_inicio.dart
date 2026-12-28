@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../diccionario/carga_diccionario.dart';
 import '../l10n/textos.dart';
+import '../partida/pantalla_preparacion.dart';
 
-/// Primera pantalla. Los modos de juego llegan con RF-12 y RF-14.
+/// Primera pantalla. El modo contra el bot llega con RF-14.
 class PantallaInicio extends StatelessWidget {
   final CargaDiccionario carga;
 
@@ -34,6 +35,24 @@ class PantallaInicio extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 _AvisoDeCarga(carga),
+                ListenableBuilder(
+                  listenable: carga,
+                  builder: (context, _) => FilledButton(
+                    onPressed: switch (carga.estado) {
+                      CargaLista(:final diccionarios) =>
+                        () => Navigator.of(context).push<void>(
+                          MaterialPageRoute(
+                            builder: (_) => PantallaPreparacion(
+                              diccionario: diccionarios.completo,
+                            ),
+                          ),
+                        ),
+                      _ => null,
+                    },
+                    child: Text(textos.dosJugadores),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => showLicensePage(
                     context: context,

@@ -18,3 +18,15 @@ Future<CargaDiccionario> cargaLista() async {
   await carga.iniciar();
   return carga;
 }
+
+/// Un diccionario con cuatro letras viables (a, c, e, n), así que las opciones
+/// de JR-02 son siempre esas cuatro. Trae `caña` y palabras de 4 letras como
+/// `cbaa`: inicial, consonante, a y final.
+DiccionarioCompacto diccionarioDePartida() => DiccionarioCompacto(
+  codificarDiccionario({
+    'caña': 200,
+    for (final inicial in 'acen'.split(''))
+      for (final media in 'bdfghjklm'.split(''))
+        for (final ultima in 'acen'.split('')) '$inicial${media}a$ultima': 100,
+  }, version: 1),
+);
