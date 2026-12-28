@@ -1,0 +1,98 @@
+# Cadena de Palabras
+
+Juego móvil de palabras, multijugador, por turnos y contra reloj. Flutter + Firebase.
+Acepta palabras en español e inglés; la interfaz sigue el idioma del teléfono.
+Un solo desarrollador. Primero Android; iOS después (I5).
+
+## Fuente de verdad
+
+`docs/especificacion.md` (versión 0.4) define reglas, requerimientos, ciclo de vida y
+riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
+tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
+cítalo en el código, en las pruebas y en los mensajes de commit.
+
+Si una tarea exige cambiar una regla o un requerimiento, o la especificación es ambigua,
+**detente y pregunta**. No reinterpretes la especificación por tu cuenta.
+
+## Estructura
+
+Todo vive en este repositorio. La raíz es la app Flutter.
+
+- `lib/`, `test/`, `android/`, `ios/`, `pubspec.yaml`: la app Flutter (creada con `flutter create`).
+- `packages/motor/`: motor del juego en **Dart puro** (RNF-18). Prohibido importar Flutter o Firebase aquí.
+  La app lo usa como dependencia local: `motor: { path: packages/motor }` en el `pubspec.yaml` de la raíz.
+- `functions/`: Cloud Functions en TypeScript. `src/shared/` contiene lógica que debe coincidir con el motor.
+- `test_vectors/`: casos de prueba compartidos entre Dart y TypeScript (RNF-19, RNF-20).
+- `tools/`: herramientas de desarrollo (generador de vectores; aquí irá la preparación de diccionarios, RF-38).
+- `docs/especificacion.md`: la especificación.
+- `.github/workflows/ci.yml`: integración continua.
+
+No crees carpetas fuera de esta estructura sin preguntar.
+
+## Comandos
+
+```bash
+# Motor (Dart)
+cd packages/motor && dart pub get && dart analyze --fatal-infos && dart test
+
+# Código compartido (TypeScript)
+cd functions && npm install && npm test
+
+# App (Flutter), desde la raíz
+flutter pub get && flutter analyze && flutter test
+
+# Regenerar vectores de JR-18 (solo si cambia el algoritmo, en Dart y TS a la vez)
+(cd functions && npm run build) && node tools/generar_vectores_jr18.mjs
+```
+
+Una tarea no está terminada hasta que estos comandos pasan sin errores ni advertencias.
+
+## Reglas que no tienen excepción
+
+- **Normalización (JR-03):** existe una sola función, `normalizar()` en
+  `packages/motor/lib/src/normalizacion.dart`. La app y la herramienta de diccionarios la usan. No escribas otra.
+- **JR-18:** `packages/motor/lib/src/jr18.dart` y `functions/src/shared/jr18.ts` deben dar resultados
+  idénticos. Si cambias uno, cambias el otro y regeneras `test_vectors/jr18.json`. Nunca edites ese JSON a mano.
+- **Enteros de 32 bits en Dart:** reduce con `& 0xFFFFFFFF` y multiplica con `imul32`. Nunca uses `Random` de `dart:math` para nada que deba coincidir con el servidor.
+- **Hora del servidor:** milisegundos truncados hacia abajo. En TypeScript, `Math.floor(ts.toMillis())`.
+- **Firestore:** cada escritura sube `seq` en 1 y guarda `ultimaEscritura == request.time` (JR-17, RF-36).
+  Límites de tiempo sin traslape: acción si `request.time < límite + margen`, vencimiento si `>=` (JR-10, JR-02, JR-19).
+  Cada jugada: máximo 1 escritura y 2 lecturas (RNF-07).
+- **Cada regla de Firestore** tiene pruebas en el emulador, incluidas las que deben rechazar (RNF-09).
+- **Textos visibles:** siempre en archivos ARB, en español e inglés. Nada de cadenas escritas en el código (RNF-15).
+- **Diccionario en memoria:** nunca como `Set<String>`; lista ordenada en un bloque de bytes con búsqueda binaria (RNF-03).
+- **Licencias:** no agregues una lista de palabras o de frecuencias sin que el usuario confirme su licencia (R-03, RNF-12).
+- **Secretos:** no los leas, no los escribas en el código y no los subas al repositorio.
+- **El bot** siempre aparece identificado como bot (JR-16).
+
+## Convenciones
+
+- Código, comentarios, nombres y documentación en español, como el código existente.
+- Commits con Conventional Commits, citando el ID: `feat(motor): validación de palabra (JR-04)`.
+- Ramas cortas por tarea; `main` siempre debe pasar la integración continua.
+- Cada función nueva del motor llega con pruebas. Cobertura del motor: 80 % o más (RNF-18).
+
+## Estado actual (incremento I0)
+
+Hecho:
+- Normalización JR-03 con 45 casos (`test_vectors/normalizacion.json`). Solo acepta acento agudo y diéresis; el grave y el circunflejo se rechazan.
+- Algoritmo JR-18 en Dart y TypeScript con 17 vectores compartidos.
+- Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
+  `dart test` 68 de 68 y `npm test` 20 de 20.
+
+Configuración pendiente (primera tarea de la primera sesión):
+1. Agregar al `.gitignore` de la raíz, sin borrar lo que generó Flutter:
+   `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
+2. Agregar a `.github/workflows/ci.yml` un trabajo para la app (`flutter pub get`, `flutter analyze`, `flutter test`).
+3. Correr todos los comandos de la sección Comandos, incluido `dart analyze --fatal-infos` del motor, y reportar el resultado.
+
+Siguiente, en este orden:
+1. Validación de palabra JR-04 y JR-05, y cálculo de la siguiente letra JR-06 y JR-07, en el motor.
+   El diccionario aún no existe: define una interfaz para consultarlo y usa una implementación falsa en memoria en las pruebas.
+2. Diccionario compacto (RNF-02, RNF-03) y herramienta de preparación (RF-38), cuando el usuario confirme las listas y sus licencias.
+3. Motor de partida local: vidas, puntos, tiempo decreciente, fin por 60 palabras (JR-09 a JR-14).
+4. Bot con 3 niveles (JR-16, RF-14).
+5. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
+
+Criterio para cerrar I0 (hito H0): partida local y contra el bot completas en un teléfono real,
+diccionario medido (memoria y tiempo de carga), licencias registradas.

@@ -1,0 +1,735 @@
+{
+  "descripcion": "RNF-19: vectores compartidos de JR-18. Generados por tools/generar_vectores_jr18.mjs; no editar a mano. Dart y TypeScript deben reproducir cada valor exactamente.",
+  "casos": [
+    {
+      "nota": "semilla en cero, todas las letras",
+      "semilla": {
+        "ultimaEscrituraMs": 0,
+        "seq": 0
+      },
+      "seed32": 0,
+      "primerasSalidas": [
+        1144304738,
+        1416247,
+        958946056,
+        627933444,
+        2007157716
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "z",
+        "c",
+        "i",
+        "o"
+      ],
+      "respaldo": "z"
+    },
+    {
+      "nota": "t = 1, seq = 1",
+      "semilla": {
+        "ultimaEscrituraMs": 1,
+        "seq": 1
+      },
+      "seed32": 2654435768,
+      "primerasSalidas": [
+        814657751,
+        1364887502,
+        3363306467,
+        2296357895,
+        3358359462
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "i",
+        "f",
+        "s",
+        "z"
+      ],
+      "respaldo": "i"
+    },
+    {
+      "nota": "hora realista de 2026, seq inicial",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408644863,
+        "seq": 0
+      },
+      "seed32": 3112315135,
+      "primerasSalidas": [
+        2199166433,
+        2398803843,
+        1530567182,
+        3515983093,
+        4192113817
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "q",
+        "i",
+        "j",
+        "p"
+      ],
+      "respaldo": "q"
+    },
+    {
+      "nota": "hora realista de 2026, seq 7",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408644863,
+        "seq": 7
+      },
+      "seed32": 3926293744,
+      "primerasSalidas": [
+        2811915288,
+        1809174485,
+        2388255390,
+        3826408889,
+        1410593454
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "r",
+        "c",
+        "q",
+        "t"
+      ],
+      "respaldo": "r"
+    },
+    {
+      "nota": "hora realista, sin ñ ni x viables",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408712345,
+        "seq": 23
+      },
+      "seed32": 2407063302,
+      "primerasSalidas": [
+        113244139,
+        2018376961,
+        2240970830,
+        2505925161,
+        2438340437
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "o",
+        "c",
+        "k",
+        "g"
+      ],
+      "respaldo": "o"
+    },
+    {
+      "nota": "t justo debajo de 2^32",
+      "semilla": {
+        "ultimaEscrituraMs": 4294967295,
+        "seq": 3
+      },
+      "seed32": 626627284,
+      "primerasSalidas": [
+        1543732231,
+        1621915778,
+        782688829,
+        1033918889,
+        1463234229
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "v",
+        "d",
+        "g",
+        "t"
+      ],
+      "respaldo": "v"
+    },
+    {
+      "nota": "t exactamente 2^32",
+      "semilla": {
+        "ultimaEscrituraMs": 4294967296,
+        "seq": 3
+      },
+      "seed32": 3668340011,
+      "primerasSalidas": [
+        3187916493,
+        1024765383,
+        3071234964,
+        4153002336,
+        2418448497
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "g",
+        "a",
+        "p",
+        "d"
+      ],
+      "respaldo": "g"
+    },
+    {
+      "nota": "t mayor a 2^41",
+      "semilla": {
+        "ultimaEscrituraMs": 2199023255675,
+        "seq": 59
+      },
+      "seed32": 1992887768,
+      "primerasSalidas": [
+        323184509,
+        871084999,
+        1009590791,
+        3847487467,
+        624271665
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "q",
+        "g",
+        "r",
+        "v"
+      ],
+      "respaldo": "q"
+    },
+    {
+      "nota": "t igual al máximo entero seguro de JavaScript",
+      "semilla": {
+        "ultimaEscrituraMs": 9007199254740991,
+        "seq": 2
+      },
+      "seed32": 3281063053,
+      "primerasSalidas": [
+        3006806606,
+        1014278485,
+        1448905712,
+        2110004530,
+        2562389700
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "q",
+        "z",
+        "ñ",
+        "n"
+      ],
+      "respaldo": "q"
+    },
+    {
+      "nota": "seq grande (2^31 − 1)",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408644863,
+        "seq": 2147483647
+      },
+      "seed32": 1481289400,
+      "primerasSalidas": [
+        1227883938,
+        714834587,
+        3909916934,
+        608524589,
+        465429351
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "x",
+        "z",
+        "l",
+        "i"
+      ],
+      "respaldo": "x"
+    },
+    {
+      "nota": "seq máximo de 32 bits",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408644863,
+        "seq": 4294967295
+      },
+      "seed32": 3628773048,
+      "primerasSalidas": [
+        285645693,
+        2441816274,
+        2836212484,
+        1728898575,
+        4250161871
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "ñ",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "d",
+        "o",
+        "l",
+        "r"
+      ],
+      "respaldo": "d"
+    },
+    {
+      "nota": "viables desordenadas y repetidas",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408650000,
+        "seq": 12
+      },
+      "seed32": 3541797308,
+      "primerasSalidas": [
+        822187421,
+        2034642941,
+        1911704855,
+        4060941979,
+        3151265514
+      ],
+      "viables": [
+        "z",
+        "m",
+        "b",
+        "m",
+        "ñ",
+        "a"
+      ],
+      "opciones": [
+        "b",
+        "m",
+        "z",
+        "a"
+      ],
+      "respaldo": "b"
+    },
+    {
+      "nota": "exactamente 4 viables, con ñ",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408660000,
+        "seq": 31
+      },
+      "seed32": 2436225351,
+      "primerasSalidas": [
+        2962433264,
+        3912160426,
+        129654449,
+        1285589280,
+        1237514284
+      ],
+      "viables": [
+        "a",
+        "e",
+        "ñ",
+        "z"
+      ],
+      "opciones": [
+        "a",
+        "ñ",
+        "z",
+        "e"
+      ],
+      "respaldo": "a"
+    },
+    {
+      "nota": "solo 2 viables",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408670000,
+        "seq": 40
+      },
+      "seed32": 19501016,
+      "primerasSalidas": [
+        1266470384,
+        1897940116,
+        1259448618,
+        172157503,
+        1783574938
+      ],
+      "viables": [
+        "q",
+        "b"
+      ],
+      "opciones": [
+        "b",
+        "q"
+      ],
+      "respaldo": "b"
+    },
+    {
+      "nota": "una sola viable",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408680000,
+        "seq": 41
+      },
+      "seed32": 4016098529,
+      "primerasSalidas": [
+        861920338,
+        1785262119,
+        836982997,
+        4288013681,
+        2254844226
+      ],
+      "viables": [
+        "k"
+      ],
+      "opciones": [
+        "k"
+      ],
+      "respaldo": "k"
+    },
+    {
+      "nota": "sin letras viables",
+      "semilla": {
+        "ultimaEscrituraMs": 1798408690000,
+        "seq": 42
+      },
+      "seed32": 1285234954,
+      "primerasSalidas": [
+        3679270048,
+        3368127746,
+        1377536747,
+        192208463,
+        1298657164
+      ],
+      "viables": [],
+      "opciones": [],
+      "respaldo": null
+    },
+    {
+      "nota": "muchas jugadas seguidas (seq 1000)",
+      "semilla": {
+        "ultimaEscrituraMs": 1798409000000,
+        "seq": 1000
+      },
+      "seed32": 2973036264,
+      "primerasSalidas": [
+        1846036142,
+        1023697531,
+        941791330,
+        1180974983,
+        278240225
+      ],
+      "viables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "y",
+        "z"
+      ],
+      "opciones": [
+        "r",
+        "u",
+        "f",
+        "e"
+      ],
+      "respaldo": "r"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cadena-de-palabras-functions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cloud Functions de Cadena de Palabras. Por ahora, solo el código compartido con el motor en Dart.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test \"dist/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

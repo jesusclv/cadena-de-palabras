@@ -1,0 +1,55 @@
+{
+  "descripcion": "RNF-20: casos de la normalización JR-03. 'esperado' null significa que la entrada se rechaza. Las marcas combinables se escriben con escapes \\u para que se vean.",
+  "casos": [
+    { "nota": "sin cambios", "entrada": "lupita", "esperado": "lupita" },
+    { "nota": "mayúsculas", "entrada": "Lupita", "esperado": "lupita" },
+    { "nota": "todo en mayúsculas", "entrada": "ELEFANTE", "esperado": "elefante" },
+    { "nota": "espacios al inicio y al final", "entrada": "  gato  ", "esperado": "gato" },
+    { "nota": "tabulador y salto de línea", "entrada": "\tgato\n", "esperado": "gato" },
+
+    { "nota": "á precompuesta", "entrada": "\u00e1rbol", "esperado": "arbol" },
+    { "nota": "é precompuesta", "entrada": "\u00e9xito", "esperado": "exito" },
+    { "nota": "í precompuesta", "entrada": "\u00edndice", "esperado": "indice" },
+    { "nota": "ó precompuesta", "entrada": "canci\u00f3n", "esperado": "cancion" },
+    { "nota": "ú precompuesta", "entrada": "\u00fanico", "esperado": "unico" },
+    { "nota": "ü precompuesta", "entrada": "ping\u00fcino", "esperado": "pinguino" },
+    { "nota": "ï precompuesta (inglés)", "entrada": "na\u00efve", "esperado": "naive" },
+
+    { "nota": "Á mayúscula precompuesta", "entrada": "\u00c1RBOL", "esperado": "arbol" },
+    { "nota": "Ó mayúscula precompuesta", "entrada": "CANCI\u00d3N", "esperado": "cancion" },
+    { "nota": "Ü mayúscula precompuesta", "entrada": "PING\u00dcINO", "esperado": "pinguino" },
+
+    { "nota": "a + acento combinable", "entrada": "a\u0301rbol", "esperado": "arbol" },
+    { "nota": "e + acento combinable", "entrada": "e\u0301xito", "esperado": "exito" },
+    { "nota": "i + acento combinable", "entrada": "i\u0301ndice", "esperado": "indice" },
+    { "nota": "o + acento combinable", "entrada": "cancio\u0301n", "esperado": "cancion" },
+    { "nota": "u + acento combinable", "entrada": "u\u0301nico", "esperado": "unico" },
+    { "nota": "u + diéresis combinable", "entrada": "pingu\u0308ino", "esperado": "pinguino" },
+    { "nota": "O mayúscula + acento combinable", "entrada": "CANCIO\u0301N", "esperado": "cancion" },
+
+    { "nota": "ñ precompuesta se conserva", "entrada": "a\u00f1o", "esperado": "a\u00f1o" },
+    { "nota": "Ñ mayúscula precompuesta", "entrada": "A\u00d1O", "esperado": "a\u00f1o" },
+    { "nota": "n + tilde combinable", "entrada": "an\u0303o", "esperado": "a\u00f1o" },
+    { "nota": "N mayúscula + tilde combinable", "entrada": "AN\u0303O", "esperado": "a\u00f1o" },
+    { "nota": "ñ al inicio y acento", "entrada": "\u00d1and\u00fa", "esperado": "\u00f1andu" },
+    { "nota": "año y ano son distintos", "entrada": "ano", "esperado": "ano" },
+
+    { "nota": "vacío", "entrada": "", "esperado": null },
+    { "nota": "solo espacios", "entrada": "   ", "esperado": null },
+    { "nota": "espacio intermedio", "entrada": "dos palabras", "esperado": null },
+    { "nota": "número", "entrada": "abc1", "esperado": null },
+    { "nota": "signo", "entrada": "hola!", "esperado": null },
+    { "nota": "guion", "entrada": "x-ray", "esperado": null },
+    { "nota": "apóstrofo", "entrada": "don't", "esperado": null },
+    { "nota": "acento grave (no se acepta)", "entrada": "cr\u00e8me", "esperado": null },
+    { "nota": "circunflejo (no se acepta)", "entrada": "h\u00f4tel", "esperado": null },
+    { "nota": "cedilla", "entrada": "\u00e7a", "esperado": null },
+    { "nota": "eszett", "entrada": "stra\u00dfe", "esperado": null },
+    { "nota": "emoji", "entrada": "gato\ud83d\ude3a", "esperado": null },
+    { "nota": "acento combinable al inicio", "entrada": "\u0301arbol", "esperado": null },
+    { "nota": "acento combinable sobre consonante", "entrada": "s\u0301ol", "esperado": null },
+    { "nota": "diéresis combinable sobre consonante", "entrada": "x\u0308", "esperado": null },
+    { "nota": "tilde combinable sobre otra letra", "entrada": "s\u0303ol", "esperado": null },
+    { "nota": "tilde combinable al inicio", "entrada": "\u0303no", "esperado": null }
+  ]
+}
