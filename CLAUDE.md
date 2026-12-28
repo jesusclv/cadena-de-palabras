@@ -6,7 +6,7 @@ Un solo desarrollador. Primero Android; iOS después (I5).
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.4) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.6) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -90,7 +90,9 @@ Hecho:
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
   `Diccionario`; por ahora solo la implementa uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  `dart test` 95 de 95 (cobertura del motor: 100 %) y `npm test` 20 de 20.
+  `dart test` 133 de 133 (cobertura del motor: 100 %) y `npm test` 20 de 20.
+- Partida local (JR-09 a JR-14, RF-12) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
+  acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s en local).
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -101,9 +103,8 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 Siguiente, en este orden:
 1. Diccionario compacto (RNF-02, RNF-03), que implementa `Diccionario`, y herramienta de preparación (RF-38). Las listas y
    licencias ya están confirmadas en `docs/fuentes_diccionario.md`.
-2. Motor de partida local: vidas, puntos, tiempo decreciente, fin por 60 palabras (JR-09 a JR-14).
-3. Bot con 3 niveles (JR-16, RF-14).
-4. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
+2. Bot con 3 niveles (JR-16, RF-14).
+3. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
 
 Criterio para cerrar I0 (hito H0): partida local y contra el bot completas en un teléfono real,
 diccionario medido (memoria y tiempo de carga), licencias registradas.
