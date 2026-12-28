@@ -1,4 +1,4 @@
-package com.example.cadena_de_palabras
+package com.jesuscalva.cadenadepalabras
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -3,10 +3,11 @@
 Juego móvil de palabras, multijugador, por turnos y contra reloj. Flutter + Firebase.
 Acepta palabras en español e inglés; la interfaz sigue el idioma del teléfono.
 Un solo desarrollador. Primero Android; iOS después (I5).
+El nombre es definitivo. Identificador en Android e iOS: `com.jesuscalva.cadenadepalabras`. No los cambies.
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.11) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.12) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -144,10 +145,6 @@ Siguiente, en este orden:
 2. Planear I1, multijugador en vivo (sección 6.2). Al cerrarlo se vuelve a recalibrar COCOMO con las horas reales (sección 7.7).
 
 No hay partida entre dos personas en un mismo teléfono: RF-12 se eliminó el 28 de diciembre de 2026. No la propongas de nuevo.
-
-Decisión pendiente del desarrollador, antes de la primera subida a Play Console:
-- El identificador de la app sigue siendo `com.example.cadena_de_palabras`, y Play Console lo rechaza. Lo elige el desarrollador;
-  no lo cambies por tu cuenta.
 
 Criterio para cerrar I0 (hito H0): partida contra el bot completa en un teléfono real,
 diccionario medido (memoria y tiempo de carga), licencias registradas.
