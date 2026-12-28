@@ -45,8 +45,14 @@ cd packages/motor && dart pub get && dart analyze --fatal-infos && dart test
 # Código compartido (TypeScript)
 cd functions && npm install && npm test
 
+# Herramienta del diccionario (Dart)
+cd tools/diccionario && dart pub get && dart analyze --fatal-infos && dart test
+
 # App (Flutter), desde la raíz
 flutter pub get && flutter analyze && flutter test
+
+# Regenerar el diccionario (si cambian las listas o las fuentes; necesita las descargas de tools/diccionario/fuentes/)
+(cd tools/diccionario && dart run bin/preparar.dart)
 
 # Regenerar vectores de JR-18 (solo si cambia el algoritmo, en Dart y TS a la vez)
 (cd functions && npm run build) && node tools/generar_vectores_jr18.mjs
@@ -88,9 +94,12 @@ Hecho:
 - Normalización JR-03 con 45 casos (`test_vectors/normalizacion.json`). Solo acepta acento agudo y diéresis; el grave y el circunflejo se rechazan.
 - Algoritmo JR-18 en Dart y TypeScript con 17 vectores compartidos.
 - Validación de palabra (JR-04, JR-05) y siguiente letra (JR-06, JR-07) en el motor. Consultan el diccionario por la interfaz
-  `Diccionario`; por ahora solo la implementa uno falso en memoria, en `packages/motor/test/apoyo/`.
+  `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
+- Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
+- Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 623,671 palabras (8.7 MB) y lista común
+  de 18,974 (0.2 MB). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  `dart test` 95 de 95 (cobertura del motor: 100 %) y `npm test` 20 de 20.
+  motor 106 de 106, herramienta 40 de 40 y `npm test` 20 de 20.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -99,8 +108,7 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 - Todos los comandos de la sección Comandos pasan sin errores ni advertencias.
 
 Siguiente, en este orden:
-1. Diccionario compacto (RNF-02, RNF-03), que implementa `Diccionario`, y herramienta de preparación (RF-38). Las listas y
-   licencias ya están confirmadas en `docs/fuentes_diccionario.md`.
+1. Cerrar los pendientes del diccionario (sección 11 de `docs/fuentes_diccionario.md`). El de la lista común bloquea el paso 3.
 2. Motor de partida local: vidas, puntos, tiempo decreciente, fin por 60 palabras (JR-09 a JR-14).
 3. Bot con 3 niveles (JR-16, RF-14).
 4. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).

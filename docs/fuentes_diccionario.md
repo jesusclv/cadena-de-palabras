@@ -119,7 +119,9 @@ acumuladas en el INE, con datos al 1 de enero de 2025:
 | Lupita | 28 | No |
 | Xóchitl | 27 | No |
 
-La SSA puede sumar personas a estos nombres, pero no se pudo comprobar: su sitio rechaza las descargas automáticas.
+**Con la SSA, los cinco pasan el mínimo.** Solo en la SSA (nacimientos de 1880 a 2025), *Lupita* suma 5,770 personas; *Guadalupe*, 91,997;
+*Itzel*, 21,431; *Xóchitl*, 6,116, y *Ximena*, 39,669. La lista propia sigue haciendo falta: de los nombres nahuas y mayas
+revisados, la mayoría no llega (*Eréndira*, 817), y casi ningún diminutivo (*Lalo*, *Beto*, *Memo*).
 
 **Bajar el mínimo no lo resuelve:**
 
@@ -177,7 +179,7 @@ Están en [licencias_diccionario.md](licencias_diccionario.md). La app los mostr
 - **Leipzig:** su servidor no respondió. La licencia CC BY-NC viene del extracto de su página de condiciones en un buscador.
 - **SSA:** el CC0 consta en data.gov, el catálogo oficial del gobierno. El sitio de la SSA rechaza las descargas automáticas,
   así que hay que bajar el archivo desde un navegador. La cifra de nombres sale de un análisis de terceros.
-- **Tamaño final:** estimo menos de un millón de palabras en total. La memoria y el peso (RNF-02, RNF-03) se miden con el diccionario real.
+- **Memoria y carga en un teléfono (RNF-02, RNF-03):** el archivo pesa 8.7 MB, pero falta medirlo en un teléfono real (H0).
 
 ## 10. Decisiones
 
@@ -197,3 +199,37 @@ Tomadas el 27 de diciembre de 2026:
 | Licencias | `docs/licencias_diccionario.md` y `LicenseRegistry` en la app |
 
 La lista propia y las dos de exclusión empiezan como borradores, que revisa el desarrollador.
+
+## 11. Resultado de la versión 1
+
+Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
+
+| Aporte | Palabras nuevas |
+| --- | --- |
+| Wikidata | 497,151 |
+| SCOWL | 111,774 |
+| Nombres del INE y la SSA | 11,458 |
+| Lista propia: verbos regulares, ya conjugados | 2,468 |
+| Lista propia: palabras | 685 |
+| Lista propia: nombres | 199 |
+| Quitadas por odio | −64 |
+| **Diccionario** | **623,671** |
+
+La columna cuenta solo lo que no estaba en las fuentes anteriores de la tabla. La lista común tiene 18,974 palabras.
+
+### Huecos encontrados
+
+- **A Wikidata le falta vocabulario corriente.** De 3,159 palabras cotidianas probadas faltaban unas 180, entre el 5 y el 6 %
+  (*nadar*, *lavar*, *payaso*, *prisa*, *suéter*). Ya están en la lista propia, pero la muestra la escribimos a mano:
+  es de esperar que falten otras en el mismo porcentaje del vocabulario no probado.
+- **Participios incompletos:** 2,257 de los 8,583 verbos de Wikidata no tienen el femenino ni los plurales del participio (*tocada*, *tocados*).
+
+### Pendiente de decidir
+
+1. **La lista común no alcanza para algunas letras.** No tiene palabras con ñ ni con x, y tiene 9 con z y 31 con y, entre los tres
+   niveles. El bot (JR-16) y las pistas se quedarían sin respuesta. La sección 6 preveía generar una lista más larga desde
+   Google Books Ngram v3 (CC BY 3.0): para el español son 3 archivos, 3.2 GB en total. También serviría para detectar las palabras que faltan.
+2. **Participios:** completar el femenino y los plurales con la herramienta.
+3. **Días, meses, idiomas y gentilicios en inglés** (*Monday*, *English*): fuera, porque la sección 3.3 de la especificación solo admite
+   nombres de pila como nombres propios.
+4. **Revisión de los borradores** en `tools/diccionario/propias/` y `tools/diccionario/exclusiones/`.

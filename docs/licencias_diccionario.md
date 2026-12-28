@@ -4,7 +4,7 @@ Registro de RNF-12: qué fuentes usa el diccionario, con qué licencia y qué te
 Los motivos de cada elección están en [fuentes_diccionario.md](fuentes_diccionario.md).
 
 La app mostrará estos textos en su pantalla de licencias, con `LicenseRegistry` de Flutter.
-La versión, la fecha y la suma de verificación de cada descarga irán en `tools/diccionario/fuentes.json`.
+La versión, la fecha y la suma de verificación de cada descarga están en `tools/diccionario/fuentes.json`.
 
 **No agregues una fuente al diccionario sin registrarla aquí y sin que el desarrollador confirme su licencia (R-03).**
 
@@ -22,15 +22,13 @@ apunta a un commit fijo para que la declaración siga visible aunque el README c
 
 ## Textos para la app
 
-Lo que está entre `<>` se completa al descargar cada fuente.
-
 ### SCOWL
 
 Copiar **completo** el archivo `Copyright` incluido en la versión descargada, sin traducirlo ni resumirlo.
 
 ### INE
 
-> Nombres: elaboración propia con datos extraídos del sitio web del INE: www.ine.es. Datos a `<fecha de los datos>`.
+> Nombres: elaboración propia con datos extraídos del sitio web del INE: www.ine.es. Datos al 1 de enero de 2025.
 > Licencia CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 > Se seleccionaron los nombres más frecuentes y se unieron a otras listas. El INE no participa en esta app ni la respalda.
 
