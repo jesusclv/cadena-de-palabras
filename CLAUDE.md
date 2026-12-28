@@ -23,8 +23,15 @@ Todo vive en este repositorio. La raíz es la app Flutter.
   La app lo usa como dependencia local: `motor: { path: packages/motor }` en el `pubspec.yaml` de la raíz.
 - `functions/`: Cloud Functions en TypeScript. `src/shared/` contiene lógica que debe coincidir con el motor.
 - `test_vectors/`: casos de prueba compartidos entre Dart y TypeScript (RNF-19, RNF-20).
-- `tools/`: herramientas de desarrollo (generador de vectores; aquí irá la preparación de diccionarios, RF-38).
+- `tools/`: herramientas de desarrollo (generador de vectores).
+- `tools/diccionario/`: preparación del diccionario (RF-38): la herramienta, la lista propia de palabras y nombres, las listas
+  de exclusión y `fuentes.json`, con la versión y la suma de verificación de cada descarga.
+- `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el resultado final.
+- `assets/diccionario/`: resultado de la herramienta: el diccionario completo compacto y la lista común del bot y las pistas.
+  No se edita a mano.
 - `docs/especificacion.md`: la especificación.
+- `docs/fuentes_diccionario.md`: fuentes elegidas para el diccionario y sus motivos.
+- `docs/licencias_diccionario.md`: licencias y textos de atribución (RNF-12). La app los muestra con `LicenseRegistry`.
 - `.github/workflows/ci.yml`: integración continua.
 
 No crees carpetas fuera de esta estructura sin preguntar.
@@ -92,8 +99,8 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 - Todos los comandos de la sección Comandos pasan sin errores ni advertencias.
 
 Siguiente, en este orden:
-1. Diccionario compacto (RNF-02, RNF-03), que implementa `Diccionario`, y herramienta de preparación (RF-38), cuando el usuario
-   confirme las listas y sus licencias.
+1. Diccionario compacto (RNF-02, RNF-03), que implementa `Diccionario`, y herramienta de preparación (RF-38). Las listas y
+   licencias ya están confirmadas en `docs/fuentes_diccionario.md`.
 2. Motor de partida local: vidas, puntos, tiempo decreciente, fin por 60 palabras (JR-09 a JR-14).
 3. Bot con 3 niveles (JR-16, RF-14).
 4. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).

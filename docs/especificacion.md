@@ -138,7 +138,8 @@ Cada fila tiene un valor propuesto, que es el que se usa en este documento. Camb
 | Elección automática al vencer `pickDeadline` | La primera de las 4 opciones | Otra de las 4, con la misma semilla |
 | Umbral de letra viable | 5 palabras sin usar | 1 palabra sin usar |
 | Límite de palabras | 60 | Sin límite |
-| Groserías | Se aceptan si están en el diccionario | Se filtran con una lista negra |
+| Groserías | Se aceptan si están en el diccionario. El bot y las pistas no las usan: una lista de exclusión las quita de la lista común (decidido el 27 de diciembre de 2026) | Se filtran con una lista negra |
+| Insultos de odio (racistas, homófobos, etc.) | Se quitan del diccionario completo con una lista de exclusión, así que nadie puede jugarlos (decidido el 27 de diciembre de 2026) | Se aceptan como las demás groserías |
 | Modo asíncrono (24 h por turno) | Después del lanzamiento, si los jugadores lo piden | Desde el lanzamiento, junto al modo en vivo |
 
 ### 3.4 Máquina de estados de la partida
