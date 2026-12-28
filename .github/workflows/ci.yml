@@ -15,9 +15,6 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
-      # `flutter analyze` también revisa packages/motor, que necesita sus dependencias.
-      - run: dart pub get
-        working-directory: packages/motor
       - run: flutter analyze
       - run: flutter test
 

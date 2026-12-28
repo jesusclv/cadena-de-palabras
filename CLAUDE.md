@@ -94,8 +94,8 @@ Hecho:
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
-- `.github/workflows/ci.yml`: trabajo `app` con `flutter pub get`, `flutter analyze` y `flutter test`. También instala las
-  dependencias de `packages/motor`, porque `flutter analyze` en la raíz revisa ese paquete.
+- `.github/workflows/ci.yml`: trabajo `app` con `flutter pub get`, `flutter analyze` y `flutter test`. El análisis de la raíz
+  excluye `packages/**` y `tools/**`: cada paquete tiene su propio trabajo.
 - Todos los comandos de la sección Comandos pasan sin errores ni advertencias.
 
 Siguiente, en este orden:
