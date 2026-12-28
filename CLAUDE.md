@@ -104,9 +104,9 @@ Hecho:
   `Diccionario`. Las pruebas del motor usan uno falso en memoria, en `packages/motor/test/apoyo/`.
 - Diccionario compacto (RNF-03): `DiccionarioCompacto` y `ListaComun` en `packages/motor/lib/src/diccionario_compacto.dart`.
 - Herramienta de RF-38 en `tools/diccionario/`, con `assets/diccionario/` generado: 630,448 palabras (9.5 MB, con su frecuencia) y lista común
-  de 39,239 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
+  de 39,218 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). Las listas propias y de exclusión son **borradores pendientes de revisión** del desarrollador.
 - Verificado el 27 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 110 de 110, herramienta 57 de 57 y `npm test` 24 de 24.
+  motor 110 de 110, herramienta 59 de 59 y `npm test` 24 de 24.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

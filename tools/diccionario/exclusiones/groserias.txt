@@ -87,13 +87,6 @@ whore whores
 idiot idiots
 stupid
 
-# Por decidir: no son groserías, pero pueden incomodar si las usa el bot.
-# Quita el "#" inicial de las líneas que quieras excluir.
-# violación violaciones violar violada violador
-# rape raped rapes rapist
-# suicidio suicide
-# nazi nazis
-
 # Agregadas al ampliar la lista común con Google Books Ngram
 cabronazo cabronazos
 coñazo coñazos

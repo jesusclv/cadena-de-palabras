@@ -198,8 +198,9 @@ Tomadas el 27 de diciembre de 2026:
 | Insultos de odio | Una lista de exclusión los quita del diccionario completo |
 | Frecuencia en español | Los datos originales de Google Books Ngram v3 sustituyen a la lista de 10,000 palabras de `orgtre`. Ordenan el diccionario completo y amplían la lista común a 30,000 palabras en español |
 | Palabras candidatas | Las que Ngram usa mucho y faltan en el diccionario van a `tools/diccionario/candidatas.txt`. Ninguna entra sin la revisión del desarrollador |
-| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías ni vocabulario sexual (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
+| Bot y pistas sin palabras | Si se agota la lista común para una letra, usan la palabra más frecuente disponible del diccionario completo, sin groserías, vocabulario sexual ni temas delicados (JR-15, JR-16). El bot agota antes los otros dos niveles, del más frecuente al menos |
 | Vocabulario sexual no grosero | Igual que las groserías: el jugador puede usarlo; el bot y las pistas no (`exclusiones/sexual.txt` y `sexual_verbos.txt`) |
+| Temas delicados (*violación*, *suicidio*, *nazi*) | Igual que el vocabulario sexual: el jugador puede usarlos; el bot y las pistas no (`exclusiones/sensibles.txt` y `sensibles_verbos.txt`) |
 | Participios | El femenino y los plurales se completan solo a partir de participios que ya están en Wikidata |
 | Nombres propios en inglés | Días, meses, idiomas y nacionalidades (`propias/ingles.txt`). Países y ciudades siguen fuera |
 | *Kike* y *Quique* | *Kike* queda excluido por ser un insulto antisemita en inglés; *Quique* se acepta |
@@ -225,7 +226,7 @@ Generada el 27 de diciembre de 2026 con `tools/diccionario/bin/preparar.dart`.
 | **Diccionario** | **630,448** |
 
 Cada fila cuenta solo lo que no estaba en las anteriores. El archivo pesa 9.5 MB. Incluye el nivel de frecuencia de cada
-palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,239 palabras y pesa 0.5 MB.
+palabra (un byte), que usa el respaldo del bot y las pistas. La lista común tiene 39,218 palabras y pesa 0.5 MB.
 
 Medido el 27 de diciembre de 2026 en la computadora del desarrollador:
 

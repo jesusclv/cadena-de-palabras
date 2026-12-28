@@ -94,10 +94,13 @@ void main() {
     expect(diccionario.contiene('quique'), isTrue);
   });
 
-  test('el bot y las pistas no tienen groserías ni palabras sexuales (3.3)', () {
+  test('el bot y las pistas no tienen groserías, sexo ni temas delicados (3.3)',
+      () {
     final reservadas = {
       ...lista('exclusiones/sexual.txt'),
       ...lista('exclusiones/sexual_verbos.txt').expand(conjugarRegular),
+      ...lista('exclusiones/sensibles.txt'),
+      ...lista('exclusiones/sensibles_verbos.txt').expand(conjugarRegular),
       ...lista('exclusiones/groserias.txt'),
       ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
     };
@@ -105,6 +108,7 @@ void main() {
     // Los jugadores sí pueden usarlas; el respaldo del bot, no.
     expect(diccionario.contiene('mierda'), isTrue);
     expect(diccionario.contiene('orgasmo'), isTrue);
+    expect(diccionario.contiene('suicidio'), isTrue);
     expect(
         reservadas
             .where(diccionario.contiene)

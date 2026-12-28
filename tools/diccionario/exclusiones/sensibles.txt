@@ -1,0 +1,162 @@
+# Temas delicados que no usan el bot ni las pistas (RF-38, sección 3.3).
+# Los jugadores sí pueden usar estas palabras, igual que el vocabulario sexual.
+#
+# Los verbos en español van en sensibles_verbos.txt, con todas sus formas. Aquí
+# van los sustantivos, los adjetivos y el inglés. Lo que sigue a "#" es un
+# comentario. Los delitos sexuales contra menores ya están en sexual.txt.
+
+# Violencia sexual
+# Fuera a propósito, por su sentido general: violate y violation (infringir
+# una norma), rapero y rapear (música), rapel (deporte).
+violación violaciones violador violadora violadores violadoras
+estupro estupros estuprador estupradora estupradores estupradoras
+rape raped rapes raping rapist rapists rapee rapees raper rapers
+molest molests molested molesting molester molesters
+paedophile paedophiles paedophilia paedophilic pedophilic
+pederastic pedofilias pederastias
+
+# Suicidio y autolesión
+suicida suicidas suicidio suicidios
+suicide suicides suicidal suicidally
+autolesión autolesiones autolesionarse autolesivo autolesiva autolesivos
+autolesivas autolisis
+autoagresión autoagresiones autoagresivo autoagresiva autoagresivos
+autoagresivas
+ahorcado ahorcada ahorcados ahorcadas ahorcamiento ahorcamientos
+hangman noose nooses
+
+# Nazismo y fascismo
+nazi nazis nazismo nazismos nazism
+neonazi neonazis neonazismo neonazismos
+antinazi antinazis antinazismo antinazismos
+feminazi feminazis feminazismo feminazismos
+denazify denazifies denazified denazifying
+hitleriano hitleriana hitlerianos hitlerianas hitlerismo hitlerismos
+führer führers gestapo gestapos
+esvástica esvásticas svástica svásticas swastika swastikas
+fascismo fascismos fascista fascistas fascistizante fascistizantes
+fascism fascist fascists fascistic profascist nonfascist
+neofascismo neofascismos neofascista neofascistas
+antifascismo antifascismos antifascista antifascistas
+antifascism antifascist antifascists
+skinhead skinheads
+
+# Genocidio y exterminio
+genocidio genocidios genocida genocidas
+genocide genocides genocidal genocidally
+etnocidio etnocidios
+holocausto holocaustos holocaust holocausts
+pogromo pogromos pogrom pogroms gulag gulags
+exterminio exterminios exterminación exterminaciones
+exterminador exterminadora exterminadores exterminadoras
+exterminate exterminated exterminates exterminating extermination
+exterminations exterminator exterminators exterminatory
+
+# Racismo y otros odios
+racismo racismos racista racistas racism racist racists
+racialism racialist racialists racialistic
+antirracismo antirracismos antirracista antirracistas
+antisemita antisemitas antisemitismo antisemitismos
+antisemítico antisemítica antisemíticos antisemíticas
+antisemite antisemites antisemitic antisemitism
+neoantisemitismo neoantisemitismos
+xenofobia xenofobias xenófobo xenófoba xenófobos xenófobas
+xenofóbico xenofóbica xenofóbicos xenofóbicas
+xenophobia xenophobe xenophobes xenophobic
+homofobia homofobias homófobo homófoba homófobos homófobas
+homofóbico homofóbica homofóbicos homofóbicas
+homophobia homophobe homophobes homophobic
+transfobia transfobias transphobia transphobic
+misoginia misoginias misógino misógina misóginos misóginas
+misogyny misogynist misogynists misogynistic misogynous
+supremacismo supremacismos supremacista supremacistas
+supremacist supremacists
+segregacionismo segregacionismos segregacionista segregacionistas
+segregationist segregationists apartheid antiapartheid
+
+# Esclavitud
+esclavo esclava esclavos esclavas esclavitud esclavitudes
+esclavismo esclavismos esclavista esclavistas
+esclavización esclavizaciones
+antiesclavismo antiesclavismos antiesclavista antiesclavistas
+slave slaves slaved slavery slaver slavers slaveholder slaveholders
+enslave enslaved enslaves enslaving enslavement enslaver enslavers
+antislavery preslavery proslavery
+
+# Terrorismo
+terrorismo terrorismos terrorista terroristas
+terrorism terrorist terrorists terroristic
+antiterrorismo antiterrorismos antiterrorista antiterroristas
+antiterrorism antiterrorist contraterrorismo contraterrorismos
+yihad yihadismo yihadismos yihadista yihadistas
+jihad jihads jihadist jihadists
+talibán talibana talibanas talibanes
+
+# Asesinato
+asesino asesina asesinos asesinas asesinato asesinatos
+assassin assassins assassinate assassinated assassinates assassinating
+assassination assassinations
+murder murders murdered murdering murderer murderers murderess murderesses
+murderous murderously murderousness murderousnesses manslaughter
+homicidio homicidios homicida homicidas homicide homicides homicidal
+feminicidio feminicidios feminicida feminicidas femicidio femicidios
+infanticidio infanticidios infanticida infanticidas infanticide infanticides
+parricidio parricidios parricida parricidas parricide parricides parricidal
+matricidio matricidios matricida matricidas matricide matricides matricidal
+patricida patricidas patricide patricides patricidal
+filicidio filicidios filicida filicidas filicide
+fratricidio fratricidios fratricida fratricidas fratricide fratricides
+fratricidal
+uxoricidio uxoricidios conyugicidio conyugicidios
+magnicidio magnicidios magnicida magnicidas
+
+# Matanzas, tortura y mutilación
+masacre masacres massacre massacres massacred massacring
+matanza matanzas
+slaughter slaughters slaughtered slaughtering slaughterer slaughterers
+tortura torturas torturador torturadora torturadores torturadoras
+torture tortured tortures torturing torturer torturers
+decapitación decapitaciones decapitate decapitated decapitates decapitating
+decapitation decapitations decapitator decapitators
+behead beheads beheaded beheading
+degüello degüellos degollina degollinas degollación degollaciones
+degollamiento degollamientos degollador degolladora degolladores degolladoras
+degolladura degolladuras degollante degollantes
+degüella degüellas degüellan degüelle degüelles degüellen
+descuartizador descuartizadora descuartizadores descuartizadoras
+descuartizamiento descuartizamientos
+dismember dismembers dismembered dismembering dismemberment
+mutilación mutilaciones mutilate mutilated mutilates mutilating mutilation
+mutilations mutilator mutilators
+linchamiento linchamientos linchador linchadora linchadores linchadoras
+lynch lynched lynches lynching lynchings lyncher lynchers
+
+# Secuestro, maltrato y acoso
+secuestro secuestros secuestrador secuestradora secuestradores secuestradoras
+secuestración secuestraciones
+kidnap kidnaps kidnapped kidnapping kidnappings kidnapper kidnappers
+abduct abducts abducted abducting abduction abductions abductor abductors
+abductee abductees
+rehén rehenes hostage hostages
+maltrato maltratos maltratador maltratadora maltratadores maltratadoras
+maltratamiento maltratamientos
+acoso acosos acosador acosadora acosadores acosadoras acosamiento acosamientos
+ciberacoso ciberacosos ciberacosador ciberacosadora ciberacosadores
+ciberacosadoras
+bully bullied bullies bullying cyberbully cyberbullying
+harass harassed harasses harassing harassingly harasser harassers harassment
+
+# Por decidir: también son temas serios, pero de uso común en noticias, salud o
+# la vida diaria, así que por ahora el bot SÍ puede usarlas. Quita el "#"
+# inicial de las líneas que quieras excluir.
+# aborto abortos abortar abortista abortistas abortion abortions
+# eutanasia eutanasias eutanásico eutanásica euthanasia euthanize euthanized
+# anorexia anoréxico anoréxica bulimia bulímico bulímica anorexic bulimic
+# droga drogas drogado drogados drogadicto drogadicta drogadicción
+# cocaína cocaine heroína heroin metanfetamina fentanilo fentanyl sobredosis overdose
+# narco narcos narcotráfico narcotraficante narcotraficantes
+# violencia violencias violento violenta violentos violentas violence violent violently
+# muerte muertes muerto muerta muertos muertas matar cadáver cadáveres
+# kill killed killer killing
+# segregación segregar segregation supremacía supremacías supremacy
+# franquismo franquista franquistas falangismo falangista falangistas

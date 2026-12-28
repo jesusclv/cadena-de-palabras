@@ -264,6 +264,13 @@ rotundo rotundos samuráis sedanes tampones transfusiones tutora tutores
 tutoras vértice vikingo vikinga vikingos vikingas violetas virginales
 viscerales leeré leerás leerán leerían
 
+# 1 ter. Temas delicados que faltan en el diccionario (17). Hoy nadie puede
+# jugarlas. Si las aceptas, el jugador podrá usarlas y el bot no
+# (exclusiones/sensibles.txt). Usan mucho menos que las de la sección 1.
+suicidar esvástica esvásticas svástica degüello feminicidio feminicidios
+feminicida femicidio femicidios etnocidio torturadora maltratadora
+maltratadores supremacista supremacistas linchador
+
 # 2. Necesitan tu criterio (47): groserías, posibles insultos, regionalismos
 # y coloquialismos. Quita el "#" inicial de las que quieras aceptar.
 # moros mismísimo impotente puto moriscos braguitas coqueta usté estadunidense
