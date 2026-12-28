@@ -18,7 +18,7 @@ List<String> letrasViables({
 }) =>
     [
       for (final letra in alfabeto)
-        if (_sinUsar(letra, diccionario, usadas) >= umbral) letra,
+        if (palabrasSinUsar(letra, diccionario, usadas) >= umbral) letra,
     ];
 
 /// La letra objetivo después de aceptar [palabra], ya normalizada.
@@ -42,7 +42,7 @@ String? siguienteLetra({
   }
 
   final usadasConPalabra = {...usadas, palabra};
-  if (_sinUsar(ultima, diccionario, usadasConPalabra) >= umbral) return ultima;
+  if (palabrasSinUsar(ultima, diccionario, usadasConPalabra) >= umbral) return ultima;
 
   return letraDeRespaldo(
     semilla,
@@ -54,10 +54,12 @@ String? siguienteLetra({
   );
 }
 
-/// Cuántas palabras del diccionario que empiezan con [letra] siguen sin usarse.
+/// Cuántas palabras del diccionario que empiezan con [letra] siguen sin usarse
+/// (JR-07).
+///
 /// Solo resta las usadas que están en el diccionario, porque las demás no
 /// forman parte del total.
-int _sinUsar(String letra, Diccionario diccionario, Set<String> usadas) {
+int palabrasSinUsar(String letra, Diccionario diccionario, Set<String> usadas) {
   final gastadas = usadas
       .where((usada) => usada.startsWith(letra) && diccionario.contiene(usada))
       .length;
