@@ -57,3 +57,6 @@ CLAUDE.local.md
 
 # Descargas originales del diccionario (RF-38)
 tools/diccionario/fuentes/
+
+# Textos generados por `flutter pub get` a partir de los ARB (RNF-15)
+lib/l10n/*.dart

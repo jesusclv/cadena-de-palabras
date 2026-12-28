@@ -1,0 +1,11 @@
+{
+  "@@locale": "es",
+  "nombreApp": "Cadena de Palabras",
+  "@nombreApp": {
+    "description": "Nombre de la app. Es provisional (sección 1 de la especificación)."
+  },
+  "idiomasDePalabras": "Puedes jugar palabras en español y en inglés.",
+  "@idiomasDePalabras": {
+    "description": "Pantalla de inicio: el idioma de la interfaz no limita las palabras (RF-30)."
+  }
+}
