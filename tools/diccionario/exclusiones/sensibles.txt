@@ -146,17 +146,61 @@ ciberacosadoras
 bully bullied bullies bullying cyberbully cyberbullying
 harass harassed harasses harassing harassingly harasser harassers harassment
 
-# Por decidir: también son temas serios, pero de uso común en noticias, salud o
-# la vida diaria, así que por ahora el bot SÍ puede usarlas. Quita el "#"
-# inicial de las líneas que quieras excluir.
-# aborto abortos abortar abortista abortistas abortion abortions
+# Aborto (decidido el 27 de diciembre de 2026)
+aborto abortos aborte abortes abortón abortones abortadura abortaduras
+abortamiento abortamientos abortador abortadora abortadores abortadoras
+abortero abortera aborteros aborteras abortismo abortismos
+abortista abortistas abortivo abortiva abortivos abortivas
+antiaborto antiabortista antiabortistas proaborto
+antiabortivo antiabortiva antiabortivos antiabortivas
+antiabortion antiabortionist antiabortionists proabortion
+abort aborts aborted aborting abortion abortions abortionist abortionists
+abortive abortively aborticide aborticides abortifacient abortifacients
+
+# Trastornos alimentarios (decidido el 27 de diciembre de 2026)
+anorexia anorexias anoréxico anoréxica anoréxicos anoréxicas
+anorexígeno anorexígena anorexígenos anorexígenas
+bulimia bulimias bulímico bulímica bulímicos bulímicas
+anorexic anorexics bulimic bulimics
+
+# Drogas y sobredosis (decidido el 27 de diciembre de 2026)
+# Fuera a propósito: droguería y drugstore (tiendas), estupefacto (asombrado),
+# éxtasis y ecstasy (emoción), adicto y adicción (también a otras cosas),
+# opioides y morfina (también se recetan). Varias están en "Por decidir".
+droga drogas drogata drogatas drogota drogotas
+drogadicto drogadicta drogadictos drogadictas drogadicción drogadicciones
+drogodependencia drogodependencias drogodependiente drogodependientes
+antidroga antidrogas
+drug drugs drugged drugging druggie druggies druggy
+sobredosis overdose overdoses overdosed overdosing
+cocaína cocaínas cocainómano cocainómana cocainómanos cocainómanas
+cocainomanía cocainomanías cocainero cocainera cocaineros cocaineras
+cocaine cocainism cocainise cocainised cocainises cocainising
+cocainize cocainized cocainizes cocainizing
+# Crack también es alguien muy hábil, y heroína, una protagonista: el bot
+# tampoco las usa. Heroine y heroines, en inglés, solo significan lo segundo.
+crack cracks crackhead crackheads
+heroína heroínas
+heroinómano heroinómana heroinómanos heroinómanas heroinomanía heroinomanías
+heroin heroins
+metanfetamina metanfetaminas methamphetamine methamphetamines
+anfetamina anfetaminas anfetamínico anfetamínica anfetamínicos anfetamínicas
+amphetamine amphetamines
+fentanilo fentanilos fentanyl
+yonqui yonquis junkie junkies
+toxicómano toxicómana toxicómanos toxicómanas toxicomanía toxicomanías
+
+# Por decidir: también son temas serios, pero de uso común, así que por ahora el
+# bot SÍ puede usarlas. Quita el "#" inicial de las que quieras excluir.
 # eutanasia eutanasias eutanásico eutanásica euthanasia euthanize euthanized
-# anorexia anoréxico anoréxica bulimia bulímico bulímica anorexic bulimic
-# droga drogas drogado drogados drogadicto drogadicta drogadicción
-# cocaína cocaine heroína heroin metanfetamina fentanilo fentanyl sobredosis overdose
-# narco narcos narcotráfico narcotraficante narcotraficantes
-# violencia violencias violento violenta violentos violentas violence violent violently
-# muerte muertes muerto muerta muertos muertas matar cadáver cadáveres
-# kill killed killer killing
+# opio opios opiáceo opiáceos opioide opioides opium opiate opiates
+# morfina morfinas morphine metadona methadone oxicodona
+# marihuana marihuanas mariguana mariguanas marijuana cannabis hachís hashish
+# éxtasis ecstasy ecstasies alucinógeno alucinógenos estupefaciente estupefacientes
+# adicto adicta adictos adictas adicción addict addicts addiction addictions
+# narco narcos narcotráfico narcotraficante narcotraficantes narcótico narcóticos
 # segregación segregar segregation supremacía supremacías supremacy
 # franquismo franquista franquistas falangismo falangista falangistas
+
+# Decidido el 27 de diciembre de 2026: el bot SÍ puede usar muerte, morir,
+# matar, cadáver, violencia, violento, guerra, kill y violence, con sus formas.
