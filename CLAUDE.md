@@ -51,6 +51,8 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 
 - **Normalización (JR-03):** existe una sola función, `normalizar()` en
   `packages/motor/lib/src/normalizacion.dart`. La app y la herramienta de diccionarios la usan. No escribas otra.
+- **Longitud mínima (JR-04 a):** el valor vive solo en `longitudMinima` (`packages/motor/lib/src/diccionario.dart`). La usan la
+  validación y la herramienta de RF-38, que filtra el diccionario con ella. Si cambia la decisión de la sección 3.3, hay que regenerar el diccionario.
 - **JR-18:** `packages/motor/lib/src/jr18.dart` y `functions/src/shared/jr18.ts` deben dar resultados
   idénticos. Si cambias uno, cambias el otro y regeneras `test_vectors/jr18.json`. Nunca edites ese JSON a mano.
 - **Enteros de 32 bits en Dart:** reduce con `& 0xFFFFFFFF` y multiplica con `imul32`. Nunca uses `Random` de `dart:math` para nada que deba coincidir con el servidor.
@@ -71,6 +73,7 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 - Commits con Conventional Commits, citando el ID: `feat(motor): validación de palabra (JR-04)`.
 - Ramas cortas por tarea; `main` siempre debe pasar la integración continua.
 - Cada función nueva del motor llega con pruebas. Cobertura del motor: 80 % o más (RNF-18).
+- En la app, Material se importa con package:material_ui/material_ui.dart; package:flutter/material.dart está obsoleto desde Flutter 3.47.
 
 ## Estado actual (incremento I0)
 
