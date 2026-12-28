@@ -81,7 +81,8 @@ sealed class DecisionBot {
   const DecisionBot();
 }
 
-/// Juega [palabra] cuando pasa [espera] desde [Partida.inicioTurnoMs].
+/// Juega [palabra] cuando pasa [espera] desde que empezó su turno
+/// ([Partida.ultimaEscrituraMs]).
 final class BotJuega extends DecisionBot {
   final String palabra;
   final Duration espera;
@@ -147,8 +148,8 @@ final class Bot {
           espera: _espera(partida.configuracion.tiempoParaElegir));
     }
 
-    final turno =
-        Duration(milliseconds: partida.deadlineMs! - partida.inicioTurnoMs!);
+    final turno = Duration(
+        milliseconds: partida.deadlineMs! - partida.ultimaEscrituraMs);
     final fallo =
         configuracion.probabilidadDeFallo(turno, partida.configuracion);
     if (_azar.nextDouble() < fallo) return const BotSinRespuesta();

@@ -1,0 +1,308 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:motor/motor.dart';
+
+import '../l10n/textos.dart';
+import 'campo_palabra.dart';
+import 'controlador_partida.dart';
+import 'marcador.dart';
+import 'nivel.dart';
+
+/// Una partida contra el bot (RF-14, RF-15).
+///
+/// Al cerrarse devuelve `true` si la persona quiere jugar otra vez.
+class PantallaPartida extends StatefulWidget {
+  final Diccionario diccionario;
+  final Bot bot;
+  final Jugador primerTurno;
+
+  const PantallaPartida({
+    super.key,
+    required this.diccionario,
+    required this.bot,
+    required this.primerTurno,
+  });
+
+  @override
+  State<PantallaPartida> createState() => _PantallaPartidaState();
+}
+
+class _PantallaPartidaState extends State<PantallaPartida> {
+  late final ControladorPartida _controlador;
+  late final AppLifecycleListener _cicloDeVida;
+  bool _confirmando = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controlador = ControladorPartida(
+      bot: widget.bot,
+      diccionario: widget.diccionario,
+      primerTurno: widget.primerTurno,
+    )..addListener(_cerrarConfirmacion);
+    _cicloDeVida = AppLifecycleListener(
+      onHide: _controlador.alSalir,
+      onShow: _controlador.alVolver,
+    );
+  }
+
+  @override
+  void dispose() {
+    _cicloDeVida.dispose();
+    _controlador.dispose();
+    super.dispose();
+  }
+
+  /// Pregunta antes de rendirse (RF-10). El reloj no se detiene, para que abrir
+  /// la pregunta no sirva de pausa.
+  Future<void> _confirmarRendicion() async {
+    _confirmando = true;
+    final seRinde = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        final textos = Textos.of(context);
+        return AlertDialog(
+          title: Text(textos.rendirsePregunta),
+          content: Text(textos.rendirseDetalle),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(textos.rendirse),
+            ),
+          ],
+        );
+      },
+    );
+    _confirmando = false;
+    if (mounted && (seRinde ?? false)) _controlador.rendirse();
+  }
+
+  /// Si la partida termina con la pregunta abierta, ya no tiene sentido.
+  void _cerrarConfirmacion() {
+    if (_confirmando && _controlador.terminada) {
+      _confirmando = false;
+      Navigator.of(context).pop(false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _controlador,
+    builder: (context, _) {
+      final textos = Textos.of(context);
+      final terminada = _controlador.terminada;
+      return PopScope<bool>(
+        canPop: terminada,
+        onPopInvokedWithResult: (salio, _) {
+          if (!salio) unawaited(_confirmarRendicion());
+        },
+        child: Scaffold(
+          appBar: AppBar(
+            automaticallyImplyLeading: false,
+            title: Text(
+              terminada
+                  ? textos.partidaTerminada
+                  : _controlador.activo == persona
+                  ? textos.tuTurno
+                  : textos.turnoDelBot,
+            ),
+            actions: [
+              if (!terminada)
+                IconButton(
+                  onPressed: _confirmarRendicion,
+                  icon: const Icon(Icons.flag_outlined),
+                  tooltip: textos.rendirse,
+                ),
+            ],
+          ),
+          body: SafeArea(
+            child: ListView(
+              padding: const .all(16),
+              children: [
+                Marcador(
+                  partida: _controlador.partida,
+                  nombres: {
+                    persona: textos.tu,
+                    jugadorBot: textos.bot(widget.bot.nivel.nombre(textos)),
+                  },
+                  activo: terminada ? null : _controlador.activo,
+                ),
+                const SizedBox(height: 16),
+                ...switch (_controlador.partida.estado) {
+                  EstadoPartida.eligiendoLetra => _eleccion(context, textos),
+                  EstadoPartida.jugando => _turno(context, textos),
+                  EstadoPartida.terminada => _resultado(context, textos),
+                },
+                // Mientras actúa el bot el campo no se ve, pero mantiene
+                // abierto el teclado para el turno siguiente.
+                if (!terminada && !_controlador.eligeLaPersona) _campo(),
+                if (_controlador.partida.estado !=
+                    EstadoPartida.eligiendoLetra) ...[
+                  const SizedBox(height: 24),
+                  ..._palabras(context, textos),
+                ],
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+
+  List<Widget> _eleccion(BuildContext context, Textos textos) {
+    final partida = _controlador.partida;
+    final elijo = _controlador.eligeLaPersona;
+    return [
+      // Después de la primera, solo se elige letra tras perder una vida, y
+      // elige quien la perdió (JR-11).
+      if (partida.seq > 1) ...[
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            elijo ? textos.perdisteVida : textos.botPerdioVida,
+            textAlign: .center,
+          ),
+        ),
+        const SizedBox(height: 16),
+      ],
+      Text(
+        elijo ? textos.eligeLetra : textos.botEligeLetra,
+        style: Theme.of(context).textTheme.titleLarge,
+        textAlign: .center,
+      ),
+      const SizedBox(height: 8),
+      CuentaRegresiva(_controlador.segundos, urgente: elijo),
+      const SizedBox(height: 16),
+      Wrap(
+        alignment: .center,
+        spacing: 16,
+        runSpacing: 16,
+        children: [
+          for (final letra in partida.opciones)
+            FilledButton.tonal(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(72, 72),
+                padding: const .symmetric(horizontal: 8),
+                textStyle: Theme.of(context).textTheme.headlineMedium,
+              ),
+              onPressed: elijo ? () => _controlador.elegirLetra(letra) : null,
+              child: LetraGrande(letra),
+            ),
+        ],
+      ),
+    ];
+  }
+
+  List<Widget> _turno(BuildContext context, Textos textos) {
+    final respondo = _controlador.respondeLaPersona;
+    final palabraDelBot = _controlador.palabraDelBot;
+    final aviso = !respondo
+        ? textos.botPiensa
+        : palabraDelBot == null
+        ? null
+        : textos.botJugo(palabraDelBot);
+    return [
+      if (aviso != null)
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            aviso,
+            style: Theme.of(context).textTheme.titleMedium,
+            textAlign: .center,
+          ),
+        ),
+      // Con letra muy grande, la cuenta regresiva baja de línea (RNF-14).
+      Wrap(
+        alignment: .spaceEvenly,
+        crossAxisAlignment: .center,
+        children: [
+          LetraGrande(
+            _controlador.partida.letraObjetivo!,
+            style: Theme.of(context).textTheme.displayLarge,
+          ),
+          CuentaRegresiva(_controlador.segundos, urgente: respondo),
+        ],
+      ),
+      const SizedBox(height: 16),
+    ];
+  }
+
+  Widget _campo() {
+    final partida = _controlador.partida;
+    return CampoPalabra(
+      key: const ValueKey(CampoPalabra),
+      listo: _controlador.respondeLaPersona,
+      turno: partida.seq,
+      letra: partida.letraObjetivo,
+      rechazo: _controlador.rechazo,
+      alEnviar: _controlador.jugar,
+    );
+  }
+
+  List<Widget> _resultado(BuildContext context, Textos textos) {
+    final partida = _controlador.partida;
+    final Desenlace(:ganador, :motivo) = partida.desenlace!;
+    return [
+      Semantics(
+        liveRegion: true,
+        child: Text(
+          switch (ganador) {
+            null => textos.empate,
+            persona => textos.ganaste,
+            _ => textos.ganoElBot,
+          },
+          style: Theme.of(context).textTheme.headlineLarge,
+          textAlign: .center,
+        ),
+      ),
+      const SizedBox(height: 8),
+      Text(switch (motivo) {
+        MotivoFin.sinVidas when ganador == persona => textos.finBotSinVidas,
+        MotivoFin.sinVidas => textos.finSinVidas,
+        MotivoFin.rendicion => textos.finRendicion,
+        MotivoFin.limiteDePalabras => textos.finLimite(
+          partida.configuracion.limiteDePalabras,
+        ),
+        MotivoFin.sinLetrasViables => textos.finSinLetras,
+      }, textAlign: .center),
+      const SizedBox(height: 24),
+      FilledButton(
+        onPressed: () => Navigator.of(context).pop(true),
+        child: Text(textos.jugarOtraVez),
+      ),
+      const SizedBox(height: 8),
+      OutlinedButton(
+        onPressed: () => Navigator.of(context).pop(false),
+        child: Text(textos.volverInicio),
+      ),
+    ];
+  }
+
+  /// Las palabras usadas, de la más reciente a la más antigua (RF-15).
+  List<Widget> _palabras(BuildContext context, Textos textos) {
+    final partida = _controlador.partida;
+    return [
+      Text(
+        textos.palabrasUsadas(
+          partida.palabras.length,
+          partida.configuracion.limiteDePalabras,
+        ),
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final jugada in partida.palabras.reversed)
+            Chip(label: Text(jugada.palabra)),
+        ],
+      ),
+    ];
+  }
+}
