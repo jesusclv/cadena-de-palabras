@@ -88,7 +88,7 @@ void main() {
           Frecuencia('quejarme', 'quejarme', 5000, 0),
           Frecuencia('quejandose', 'quejándose', 5000, 0),
         ], palabras: {
-          'quejar', 'quejaba', 'nadar', 'nadaba', 'ver', 'via', 'mar', //
+          'quejar', 'quejaba', 'nadar', 'nadaba', 'ver', 'veia', 'mar', //
           'quejando',
         }, minimo: 1000),
         {'quejarse', 'verse'});

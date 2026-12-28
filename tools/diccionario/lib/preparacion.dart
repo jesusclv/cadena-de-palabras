@@ -136,16 +136,22 @@ Set<String> infinitivosConSe(Iterable<Frecuencia> resumen,
         if (f.minusculas >= minimo &&
             RegExp(r'[aei]rse$').hasMatch(f.palabra) &&
             palabras.contains(_sinSe(f.palabra)) &&
-            palabras.contains(_imperfecto(_sinSe(f.palabra))))
+            _imperfectos(_sinSe(f.palabra)).any(palabras.contains))
           f.palabra,
     };
 
 String _sinSe(String infinitivo) =>
     infinitivo.substring(0, infinitivo.length - 2);
 
-String _imperfecto(String infinitivo) =>
-    '${infinitivo.substring(0, infinitivo.length - 2)}'
-    '${infinitivo.endsWith('ar') ? 'aba' : 'ia'}';
+/// Los imperfectos posibles de [infinitivo]. Solo tres verbos lo tienen
+/// irregular: *ver* y sus derivados conservan la e (*veía*, *preveía*), y *ser*
+/// e *ir* quedan fuera de la regla. *Irse* va en la lista propia.
+List<String> _imperfectos(String infinitivo) {
+  final raiz = infinitivo.substring(0, infinitivo.length - 2);
+  return infinitivo.endsWith('ar')
+      ? ['${raiz}aba']
+      : ['${raiz}ia', if (infinitivo.endsWith('ver')) '${raiz}eia'];
+}
 
 /// Las [palabras] más el infinitivo con -se de las que terminan en r, para
 /// que *suicidarse* tenga el mismo trato que *suicidar*.
