@@ -1,0 +1,7 @@
+# Textos de la interfaz (RNF-15). `flutter pub get` genera las clases.
+arb-dir: lib/l10n
+template-arb-file: textos_es.arb
+output-localization-file: textos.dart
+output-class: Textos
+nullable-getter: false
+required-resource-attributes: true

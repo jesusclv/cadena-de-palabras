@@ -29,6 +29,8 @@ Todo vive en este repositorio. La raíz es la app Flutter.
 - `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el resultado final.
 - `assets/diccionario/`: resultado de la herramienta: el diccionario completo compacto y la lista común del bot y las pistas.
   No se edita a mano.
+- `assets/licencias/`: textos de licencia que la app debe mostrar completos, como el de SCOWL (RNF-12).
+- `lib/l10n/`: textos de la interfaz en archivos ARB. `flutter pub get` genera ahí las clases de Dart, que git ignora.
 - `tools/diccionario/candidatas.txt`: palabras frecuentes que faltan, para que las revise el desarrollador. La herramienta no lo lee:
   **ninguna palabra de Google Books Ngram entra al diccionario sin su revisión.**
 - `docs/especificacion.md`: la especificación.
@@ -85,6 +87,7 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
   Cada jugada: máximo 1 escritura y 2 lecturas (RNF-07).
 - **Cada regla de Firestore** tiene pruebas en el emulador, incluidas las que deben rechazar (RNF-09).
 - **Textos visibles:** siempre en archivos ARB, en español e inglés. Nada de cadenas escritas en el código (RNF-15).
+  `test/textos_test.dart` lo comprueba; un texto que el jugador nunca ve lleva `// no-visible: motivo` en su misma línea.
 - **Diccionario en memoria:** nunca como `Set<String>`; lista ordenada en un bloque de bytes con búsqueda binaria (RNF-03).
 - **Licencias:** no agregues una lista de palabras o de frecuencias sin que el usuario confirme su licencia (R-03, RNF-12).
 - **Secretos:** no los leas, no los escribas en el código y no los subas al repositorio.
@@ -114,8 +117,9 @@ Hecho:
   acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s en local).
 - Bot con 3 niveles (JR-16, RF-14) en `packages/motor/lib/src/bot.dart`: decide la jugada y cuánto esperar; la app pone el
   temporizador. Sus tasas de fallo están en `ConfiguracionBot` (RF-34) y se comprueban con `tools/diccionario/bin/simular_bot.dart`.
+- Base de la app: idioma según el teléfono (RF-28, RF-30) en `lib/idioma.dart`, textos en ARB (RNF-15) y Android 8.0 como mínimo (RNF-16).
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 169 de 169 (cobertura: 100 %), herramienta 72 de 72 y `npm test` 24 de 24.
+  motor 169 de 169 (cobertura: 100 %), herramienta 72 de 72, `npm test` 24 de 24 y app 17 de 17.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -125,7 +129,12 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 
 Siguiente, en este orden:
 1. Cerrar los pendientes del diccionario: candidatas y mexicanismos (sección 11 de `docs/fuentes_diccionario.md`).
-2. App: idioma según el teléfono (RF-28, RF-30), pantalla de partida (RF-15), juego local (RF-12).
+2. App, un PR por paso (plan aprobado el 28 de diciembre de 2026):
+   - Carga del diccionario en segundo plano (RF-25, RNF-02) y licencias con `LicenseRegistry` (RNF-12).
+   - Partida entre dos personas (RF-12, RF-15, RF-16). Incluye rendirse con confirmación (RF-10), nombres «Jugador 1» y «Jugador 2»
+     editables sin guardarlos, una pantalla con botón «Empezar» que dice quién elige la primera letra, y un botón «ñ» junto al campo
+     de texto que la inserta en la posición del cursor, con prueba de widget.
+   - Partida contra el bot (RF-14, JR-16).
 
 Criterio para cerrar I0 (hito H0): partida local y contra el bot completas en un teléfono real,
 diccionario medido (memoria y tiempo de carga), licencias registradas.
