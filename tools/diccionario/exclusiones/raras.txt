@@ -5,4 +5,4 @@
 
 # Decidido el 28 de diciembre de 2026. «ño» también se pidió, pero no hace falta:
 # tiene 2 letras y nadie puede jugarla (JR-04 a).
-ños
+ños ñor ñas

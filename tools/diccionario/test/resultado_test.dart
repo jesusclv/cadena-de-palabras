@@ -41,6 +41,13 @@ void main() {
     expect(palabras.where((p) => !diccionario.contiene(p)), isEmpty);
   });
 
+  test('la lista común tiene las palabras propias, también con ñ (JR-16)', () {
+    final propias = lista('propias/comunes.txt');
+    expect(comunes.palabras.toSet().containsAll(propias), isTrue);
+    expect(comunes.palabrasCon('ñ', rango: rangosDeFrecuencia),
+        containsAll(['ñandu', 'ñandus', 'ñoño', 'ñoña', 'ñame']));
+  });
+
   test('la lista común es un subconjunto del diccionario (RF-38)', () {
     expect(comunes.palabras.where((p) => !diccionario.contiene(p)), isEmpty);
   });
@@ -150,7 +157,9 @@ void main() {
     expect(diccionario.contiene('mierda'), isTrue);
     expect(diccionario.contiene('orgasmo'), isTrue);
     expect(diccionario.contiene('suicidio'), isTrue);
-    expect(diccionario.contiene('ños'), isTrue);
+    for (final rara in ['ños', 'ñor', 'ñas']) {
+      expect(diccionario.contiene(rara), isTrue);
+    }
     expect(
         reservadas
             .where(diccionario.contiene)

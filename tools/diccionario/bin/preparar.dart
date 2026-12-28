@@ -118,7 +118,13 @@ Future<void> main(List<String> argumentos) async {
       excluidas: excluidas,
     ),
   };
-  final rangos = unirRangos(comunes.values.map((c) => c.rangos));
+  final rangos = unirRangos([
+    ...comunes.values.map((c) => c.rangos),
+    {
+      for (final palabra in normalizarLista(lista('propias/comunes.txt')))
+        palabra: rangosDeFrecuencia,
+    },
+  ]);
 
   final fueraDelDiccionario =
       rangos.keys.where((palabra) => !union.palabras.contains(palabra));

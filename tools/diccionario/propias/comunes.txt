@@ -1,0 +1,8 @@
+# Palabras conocidas que se agregan a la lista común del bot y las pistas
+# (RF-38, JR-15, JR-16), aunque su frecuencia no alcance. Todas deben estar ya
+# en el diccionario: esta lista no agrega palabras nuevas. Van al rango 3, el
+# menos frecuente. Lo que sigue a "#" es un comentario.
+
+# Letra ñ, que no tenía ninguna (28 de diciembre de 2026). «ñandúes» no está en
+# el diccionario; «ñandús», sí.
+ñandú ñandús ñoño ñoña ñoños ñoñas ñame ñames
