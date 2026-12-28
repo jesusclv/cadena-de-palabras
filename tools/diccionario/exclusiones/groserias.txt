@@ -161,6 +161,7 @@ pajero pajera pajeros pajeras
 
 # Ya estaban en el diccionario; excluidas del bot el 28 de diciembre de 2026
 valemadrismo valemadrismos
+huevonada huevonadas
 pedorrero pedorrera pedorreros pedorreras
 pedorriento pedorrienta pedorrientos pedorrientas
 # Emputecer es irregular: cada forma va escrita, sin acentos.
