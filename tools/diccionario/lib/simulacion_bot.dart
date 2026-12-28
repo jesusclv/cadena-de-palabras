@@ -96,7 +96,7 @@ ResumenBot simularBot({
             : BotJuega(palabraDeLaPersona(partida.letraObjetivo!, usadas),
                 espera: espera);
       }
-      final inicio = partida.inicioTurnoMs ?? partida.ultimaEscrituraMs;
+      final inicio = partida.ultimaEscrituraMs;
       switch (decision) {
         case BotSinRespuesta():
           resumen.fallos++;

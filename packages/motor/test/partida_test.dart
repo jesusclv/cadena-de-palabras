@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 import 'apoyo/diccionario_en_memoria.dart';
 
-/// JR-09 a JR-14, RF-10 y RF-12: partida local.
+/// JR-09 a JR-14 y RF-10: partida local.
 void main() {
   const inicio = 1767000000000;
   const a = Jugador.a;
@@ -40,7 +40,7 @@ void main() {
       .elegirLetra(partida.opciones.first, ahoraMs: partida.ultimaEscrituraMs));
 
   Partida jugar(Partida partida, String palabra) =>
-      aceptada(partida.jugar(palabra, ahoraMs: partida.inicioTurnoMs!));
+      aceptada(partida.jugar(palabra, ahoraMs: partida.ultimaEscrituraMs));
 
   /// Juega cualquier palabra válida que no se haya usado.
   Partida jugarAlgo(Partida partida) {
@@ -101,7 +101,7 @@ void main() {
       expect(turno.estado, EstadoPartida.jugando);
       expect(turno.turnoDe, a);
       expect(turno.letraObjetivo, elegida);
-      expect(turno.inicioTurnoMs, inicio + 5000);
+      expect(turno.ultimaEscrituraMs, inicio + 5000);
       expect(turno.deadlineMs, inicio + 25000);
       expect(turno.opciones, isEmpty);
       expect(turno.pickDeadlineMs, isNull);
@@ -148,15 +148,15 @@ void main() {
 
     test('cuenta las palabras de los dos jugadores', () {
       final cuatro = jugarVarias(elegir(iniciar()), 4);
-      expect(cuatro.deadlineMs! - cuatro.inicioTurnoMs!, 20000);
+      expect(cuatro.deadlineMs! - cuatro.ultimaEscrituraMs, 20000);
       final cinco = jugarAlgo(cuatro);
-      expect(cinco.deadlineMs! - cinco.inicioTurnoMs!, 19000);
+      expect(cinco.deadlineMs! - cinco.ultimaEscrituraMs, 19000);
     });
 
     test('perder una vida no reinicia la cuenta', () {
       final partida = perderVida(jugarVarias(elegir(iniciar()), 5));
       expect(partida.vidas.values, contains(2));
-      expect(partida.deadlineMs! - partida.inicioTurnoMs!, 19000);
+      expect(partida.deadlineMs! - partida.ultimaEscrituraMs, 19000);
     });
   });
 
@@ -195,59 +195,8 @@ void main() {
           isA<AccionFueraDeTiempo>());
     });
 
-    test('las partidas locales no tienen margen', () {
-      expect(ConfiguracionPartida.dosPersonas.margen, Duration.zero);
+    test('la partida local contra el bot no tiene margen', () {
       expect(ConfiguracionPartida.contraBot.margen, Duration.zero);
-    });
-  });
-
-  group('transición al pasar el teléfono (RF-12)', () {
-    final turno =
-        elegir(iniciar(configuracion: ConfiguracionPartida.dosPersonas));
-
-    test('después de una palabra, el reloj arranca a los 3 s', () {
-      final siguiente = jugar(turno, '${turno.letraObjetivo}aa');
-      final jugadaMs = siguiente.ultimaEscrituraMs;
-      expect(siguiente.inicioTurnoMs, jugadaMs + 3000);
-      expect(siguiente.deadlineMs, jugadaMs + 23000);
-      expect(() => siguiente.jugar('aba', ahoraMs: jugadaMs + 2999),
-          throwsStateError);
-      expect(siguiente.jugar('aba', ahoraMs: jugadaMs + 3000),
-          isA<AccionAceptada>());
-    });
-
-    test('después de elegir la letra, también', () {
-      expect(turno.inicioTurnoMs, inicio + 3000);
-      expect(turno.deadlineMs, inicio + 23000);
-      expect(() => turno.jugar('${turno.letraObjetivo}aa', ahoraMs: inicio + 2999),
-          throwsStateError);
-    });
-
-    test('después de la elección automática, también', () {
-      final eleccion = iniciar(configuracion: ConfiguracionPartida.dosPersonas);
-      final automatica = eleccion.vencerTiempo(ahoraMs: inicio + 8000);
-      expect(automatica.inicioTurnoMs, inicio + 11000);
-      expect(automatica.deadlineMs, inicio + 31000);
-    });
-
-    test('perder una vida no la provoca: elige quien tiene el teléfono', () {
-      final eleccion = turno.vencerTiempo(ahoraMs: turno.deadlineMs!);
-      expect(eleccion.pickDeadlineMs, turno.deadlineMs! + 8000);
-    });
-
-    test('una palabra rechazada no la provoca', () {
-      final inicioTurnoMs = turno.inicioTurnoMs!;
-      expect(turno.jugar('zzz', ahoraMs: inicioTurnoMs), isA<JugadaRechazada>());
-      expect(
-          turno.jugar('${turno.letraObjetivo}aa', ahoraMs: inicioTurnoMs + 1),
-          isA<AccionAceptada>());
-    });
-
-    test('contra el bot no hay transición', () {
-      final partida = elegir(iniciar());
-      final siguiente = jugar(partida, '${partida.letraObjetivo}aa');
-      expect(partida.inicioTurnoMs, inicio);
-      expect(siguiente.inicioTurnoMs, siguiente.ultimaEscrituraMs);
     });
   });
 
@@ -270,7 +219,7 @@ void main() {
       expect([for (final j in partida.palabras) (j.jugador, j.palabra, j.puntos)],
           [(a, 'lupita', 6), (b, 'apple', 5), (a, 'español', 7)]);
 
-      final repetida = partida.jugar('lupita', ahoraMs: partida.inicioTurnoMs!);
+      final repetida = partida.jugar('lupita', ahoraMs: partida.ultimaEscrituraMs);
       expect((repetida as JugadaRechazada).motivo, MotivoRechazo.repetida);
     });
 
@@ -342,14 +291,11 @@ void main() {
   });
 
   group('rendición (JR-12, RF-10)', () {
-    final eleccion =
-        iniciar(configuracion: ConfiguracionPartida.dosPersonas);
+    final eleccion = iniciar();
     final turno = elegir(eleccion);
-    final transicion = jugar(turno, '${turno.letraObjetivo}aa');
     for (final (nombre, partida) in [
       ('durante la elección de letra', eleccion),
       ('durante un turno', turno),
-      ('durante la transición', transicion),
     ]) {
       test('$nombre gana el rival, sea o no el turno de quien se rinde', () {
         for (final quien in Jugador.values) {
@@ -471,9 +417,7 @@ void main() {
       final azar = Mulberry32(numero);
       // De nunca a casi la mitad de los turnos perdidos por tiempo.
       final porcentajeDeFallos = numero % 5 * 12;
-      var partida = iniciar(
-          primerTurno: Jugador.values[numero % 2],
-          configuracion: ConfiguracionPartida.dosPersonas);
+      var partida = iniciar(primerTurno: Jugador.values[numero % 2]);
       while (partida.estado != EstadoPartida.terminada) {
         final anterior = partida;
         final falla = azar.siguiente() % 100 < porcentajeDeFallos;

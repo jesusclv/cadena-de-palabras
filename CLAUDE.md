@@ -6,7 +6,7 @@ Un solo desarrollador. Primero Android; iOS después (I5).
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.8) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.9) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -113,8 +113,8 @@ Hecho:
   de 39,215 (0.5 MB). TypeScript lee el mismo archivo (`functions/src/shared/diccionario.ts`). El desarrollador revisó
   las listas de exclusión el 28 de diciembre de 2026 (PR #5). Falta que revise `tools/diccionario/candidatas.txt`; su
   sección 5 bis (Caribe y Centroamérica) no entra al diccionario hasta que la confirmen testers de esas regiones.
-- Partida local (JR-09 a JR-14, RF-12) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
-  acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s en local).
+- Partida local (JR-09 a JR-14, RF-14) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
+  acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s contra el bot).
 - Bot con 3 niveles (JR-16, RF-14) en `packages/motor/lib/src/bot.dart`: decide la jugada y cuánto esperar; la app pone el
   temporizador. Sus tasas de fallo están en `ConfiguracionBot` (RF-34) y se comprueban con `tools/diccionario/bin/simular_bot.dart`.
 - Base de la app: idioma según el teléfono (RF-28, RF-30) en `lib/idioma.dart`, textos en ARB (RNF-15) y Android 8.0 como mínimo (RNF-16).
@@ -122,7 +122,7 @@ Hecho:
   los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms. Falta medirlo en un teléfono (H0).
 - Licencias (RNF-12) en `lib/licencias/licencias.dart`, con `LicenseRegistry`; se abren desde la pantalla de inicio.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 169 de 169 (cobertura: 100 %), herramienta 72 de 72, `npm test` 24 de 24 y app 28 de 28.
+  motor 161 de 161 (cobertura: 100 %), herramienta 72 de 72, `npm test` 24 de 24 y app 28 de 28.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -133,14 +133,14 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 Siguiente, en este orden:
 1. Cerrar los pendientes del diccionario: candidatas y mexicanismos (sección 11 de `docs/fuentes_diccionario.md`).
 2. App, un PR por paso (plan aprobado el 28 de diciembre de 2026):
-   - Partida entre dos personas (RF-12, RF-15, RF-16). Incluye rendirse con confirmación (RF-10), nombres «Jugador 1» y «Jugador 2»
-     editables sin guardarlos, una pantalla con botón «Empezar» que dice quién elige la primera letra, y un botón «ñ» junto al campo
-     de texto que la inserta en la posición del cursor, con prueba de widget.
-   - Partida contra el bot (RF-14, JR-16).
+   - Partida contra el bot (RF-14, RF-15, RF-16, JR-16): tres niveles, un botón «Empezar» antes de que corran los 8 s de la primera
+     letra, rendirse con confirmación (RF-10), autocorrector desactivado y un botón «ñ» junto al campo de texto que la inserta en la
+     posición del cursor, con prueba de widget.
+   - No hay partida entre dos personas en un mismo teléfono: RF-12 se eliminó el 28 de diciembre de 2026. No la propongas de nuevo.
 
 Decisión pendiente del desarrollador, antes de la primera subida a Play Console:
 - El identificador de la app sigue siendo `com.example.cadena_de_palabras`, y Play Console lo rechaza. Lo elige el desarrollador;
   no lo cambies por tu cuenta.
 
-Criterio para cerrar I0 (hito H0): partida local y contra el bot completas en un teléfono real,
+Criterio para cerrar I0 (hito H0): partida contra el bot completa en un teléfono real,
 diccionario medido (memoria y tiempo de carga), licencias registradas.
