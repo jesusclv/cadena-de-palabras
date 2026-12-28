@@ -1,0 +1,77 @@
+# Vocabulario sexual no grosero que no usan el bot ni las pistas (RF-38,
+# sección 3.3). Los jugadores sí pueden usarlo, igual que las groserías.
+#
+# No incluye palabras de uso general (desnudo, excitado, penetrar), de salud
+# (menstruación) ni de orientación (gay, homosexual). Lo que sigue a "#" es un
+# comentario. Los verbos van en sexual_verbos.txt.
+
+# Sexo y actos
+sexo sexos sexual sexuales sexualidad sexualidades sexualmente sexy
+sexualización sexualizado sexualizada sexualizados sexualizadas
+sex sexed sexes sexier sexiest sexily sexiness sexing sexuality sexually
+coito coitos coital coitales coitus intercourse
+cópula cópulas copulación copulaciones copulate copulated copulates copulating
+copulation copulations
+eyaculación eyaculaciones eyaculatorio eyaculatoria ejaculate ejaculated ejaculates ejaculating
+ejaculation ejaculations
+erección erecciones eréctil eréctiles erectile erection erections
+felación felaciones fellatio fellation cunnilingus
+masturbación masturbaciones masturbatorio masturbatoria masturbatorios
+masturbatorias masturbate masturbated masturbates masturbating
+masturbation
+orgasmo orgasmos orgásmico orgásmica orgásmicos orgásmicas orgasm orgasms
+orgasmic
+orgía orgías orgiástico orgiástica orgiásticos orgiásticas orgy orgies
+fornicación fornicaciones fornicate fornicated fornicates fornicating
+fornication
+sodomía sodomías sodomita sodomitas sodomy sodomite sodomites
+incesto incestos incestuoso incestuosa incestuosos incestuosas incest
+incestuous
+
+# Deseo
+erótico erótica eróticos eróticas erotismo erotismos erotización erotic
+erotically eroticism
+libido libidos libidinoso libidinosa libidinosos libidinosas libidinal
+libidinous
+lujuria lujurias lujurioso lujuriosa lujuriosos lujuriosas lust lustful lusts
+lascivia lascivias lascivo lasciva lascivos lascivas lascivious
+fetiche fetiches fetichismo fetichista fetichistas fetish fetishes fetishism
+fetishist
+masoquismo masoquista masoquistas masochism masochist masochistic masochists
+sadomasoquismo sadomasoquista sadomasoquistas
+ninfómana ninfómanas ninfomanía nymphomaniac nymphomaniacs
+cachondo cachonda cachondos cachondas
+afrodisíaco afrodisíaca afrodisíacos afrodisíacas aphrodisiac aphrodisiacs
+voyeur voyeurs voyeurismo voyeurista voyeuristas voyeurism
+
+# Cuerpo
+ano anos anal anales anally anus anuses
+clítoris clitoral
+escroto escrotos escrotal scrotum
+esperma espermas espermatozoide espermatozoides semen sperm sperms
+falo falos fálico fálica fálicos fálicas phallic phallus
+genital genitales genitalia genitals
+glande glandes prepucio prepucios
+himen hímenes hymen hymens
+pezón pezones nipple nipples
+testicular testiculares testículo testículos testicle testicles
+vaginal vaginales vulva vulvas vulvar
+
+# Objetos, comercio y pornografía
+condón condones preservativo preservativos condom condoms
+burdel burdeles brothel brothels
+pornografía pornografías pornógrafo pornógrafa pornográfico pornográfica pornográficos
+pornográficas pornographic pornography
+prostitución prostituciones prostituta prostitutas prostituto prostitutos
+prostitute prostituted prostitutes prostituting prostitution
+prostituir prostituyo prostituyes prostituye prostituyen prostituía
+prostituían prostituyeron prostituya prostituyan prostituyendo
+prostituido prostituida prostituidos prostituidas
+proxeneta proxenetas proxenetismo pimp pimps hooker hookers
+gigoló gigolós
+striptease stripteases stripper strippers
+
+# Delitos sexuales contra menores
+pederasta pederastas pederastia pederast pederasts pederasty
+pedofilia pedófilo pedófila pedófilos pedófilas pedophile pedophiles
+pedophilia

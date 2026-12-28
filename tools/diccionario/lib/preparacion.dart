@@ -1,6 +1,7 @@
 /// Unión, filtros y rangos: de las fuentes a los dos archivos de RF-38.
 library;
 
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:motor/motor.dart';
@@ -139,6 +140,35 @@ Map<String, int> nivelesDeFrecuencia(Set<String> diccionario,
         _ => nivelMinimo,
       },
   };
+}
+
+/// Casos compartidos entre Dart y TypeScript para leer el diccionario (RNF-19).
+///
+/// Salen de [niveles], antes de codificar, así que sirven para comprobar a los
+/// dos lectores. Incluye las palabras [probadas], estén o no en el
+/// diccionario, y la primera, la del medio y la última de cada letra.
+String vectoresDelDiccionario(Map<String, int> niveles,
+    {required int version, required Iterable<String> probadas}) {
+  final porLetra = {for (final letra in alfabeto) letra: <String>[]};
+  for (final palabra in niveles.keys.toList()..sort()) {
+    porLetra[palabra[0]]!.add(palabra);
+  }
+  final casos = {
+    ...probadas,
+    for (final lista in porLetra.values)
+      if (lista.isNotEmpty) ...[lista.first, lista[lista.length ~/ 2], lista.last],
+  };
+  return '${const JsonEncoder.withIndent('  ').convert({
+        'nota': 'Generado por tools/diccionario/bin/preparar.dart. '
+            'No se edita a mano.',
+        'version': version,
+        'cantidad': niveles.length,
+        'porInicial': {
+          for (final MapEntry(key: letra, value: lista) in porLetra.entries)
+            letra: lista.length,
+        },
+        'palabras': {for (final palabra in casos) palabra: niveles[palabra]},
+      })}\n';
 }
 
 /// Une los rangos de los dos idiomas. Si una palabra está en ambos, queda el

@@ -18,6 +18,8 @@ void main() {
       'propias/ingles.txt',
       'exclusiones/groserias.txt',
       'exclusiones/groserias_verbos.txt',
+      'exclusiones/sexual.txt',
+      'exclusiones/sexual_verbos.txt',
       'exclusiones/odio.txt',
     ])
       ruta: entradas(ruta),
@@ -37,11 +39,14 @@ void main() {
     }
   });
 
-  test('las dos listas de exclusión no se repiten', () {
-    expect(
-        normalizarLista(listas['exclusiones/odio.txt']!).intersection(
-            normalizarLista(listas['exclusiones/groserias.txt']!)),
-        isEmpty);
+  test('las listas de palabras excluidas no se repiten entre sí', () {
+    // Las de verbos sí pueden repetir un infinitivo de las otras.
+    final todas = [
+      for (final MapEntry(key: ruta, value: palabras) in listas.entries)
+        if (ruta.startsWith('exclusiones/') && !ruta.endsWith('_verbos.txt'))
+          ...normalizarLista(palabras),
+    ];
+    expect(todas.toSet(), hasLength(todas.length));
   });
 
   test('los nombres obligatorios están en la lista propia', () {

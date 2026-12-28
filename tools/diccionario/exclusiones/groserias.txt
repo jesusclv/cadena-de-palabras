@@ -92,7 +92,6 @@ stupid
 # violación violaciones violar violada violador
 # rape raped rapes rapist
 # suicidio suicide
-# sexo sexos sex sexy sexual
 # nazi nazis
 
 # Agregadas al ampliar la lista común con Google Books Ngram
@@ -103,10 +102,3 @@ jodidamente
 meados
 puteros
 vergazo vergazos
-
-# Por decidir: vocabulario sexual que no es grosero. Quita el "#" inicial de
-# las líneas que quieras excluir.
-# orgasmo orgasmos semen eyaculación
-# masturbación pornografía pornográfico
-# prostituta prostitutas burdel burdeles
-# anal vaginal clítoris testículo testículos

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -44,6 +45,18 @@ void main() {
     expect(comunes.palabras.where((p) => !diccionario.contiene(p)), isEmpty);
   });
 
+  test('RNF-19: pasa los casos compartidos con TypeScript', () {
+    final vectores =
+        jsonDecode(File('../../test_vectors/diccionario.json').readAsStringSync())
+            as Map<String, dynamic>;
+    expect(diccionario.version, vectores['version']);
+    expect(diccionario.cantidad, vectores['cantidad']);
+    expect({for (final l in alfabeto) l: diccionario.contarPorInicial(l)},
+        vectores['porInicial']);
+    final casos = vectores['palabras'] as Map<String, dynamic>;
+    expect({for (final p in casos.keys) p: diccionario.nivelDe(p)}, casos);
+  });
+
   test('acepta los nombres obligatorios', () {
     for (final nombre in ['Lupita', 'Guadalupe', 'Itzel', 'Xóchitl', 'Ximena']) {
       expect(diccionario.contiene(normalizar(nombre)!), isTrue, reason: nombre);
@@ -81,16 +94,19 @@ void main() {
     expect(diccionario.contiene('quique'), isTrue);
   });
 
-  test('el bot y las pistas no tienen groserías (3.3)', () {
-    final groserias = {
+  test('el bot y las pistas no tienen groserías ni palabras sexuales (3.3)', () {
+    final reservadas = {
+      ...lista('exclusiones/sexual.txt'),
+      ...lista('exclusiones/sexual_verbos.txt').expand(conjugarRegular),
       ...lista('exclusiones/groserias.txt'),
       ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
     };
-    expect(comunes.palabras.toSet().intersection(groserias), isEmpty);
+    expect(comunes.palabras.toSet().intersection(reservadas), isEmpty);
     // Los jugadores sí pueden usarlas; el respaldo del bot, no.
     expect(diccionario.contiene('mierda'), isTrue);
+    expect(diccionario.contiene('orgasmo'), isTrue);
     expect(
-        groserias
+        reservadas
             .where(diccionario.contiene)
             .where((p) => diccionario.nivelDe(p) != nivelReservado),
         isEmpty);

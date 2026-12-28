@@ -19,6 +19,9 @@ import 'package:preparar_diccionario/preparacion.dart';
 const String _descargas = 'fuentes';
 const String _salida = '../../assets/diccionario';
 
+/// Casos que leen las pruebas de Dart y de TypeScript (RNF-19).
+const String _vectores = '../../test_vectors/diccionario.json';
+
 /// Decisiones de la sección 10 de `docs/fuentes_diccionario.md`.
 const int _tamanoScowl = 70;
 const int _minimoDePersonas = 1000;
@@ -78,15 +81,17 @@ Future<void> main(List<String> argumentos) async {
   union.agregar('nombres propios', normalizarLista(lista('propias/nombres.txt')));
 
   final odio = normalizarLista(lista('exclusiones/odio.txt'));
-  final groserias = {
+  final reservadas = {
     ...normalizarLista(lista('exclusiones/groserias.txt')),
     ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
+    ...normalizarLista(lista('exclusiones/sexual.txt')),
+    ...lista('exclusiones/sexual_verbos.txt').expand(conjugarRegular),
   };
   final quitadas = union.excluir(odio);
 
   final resumen =
       leerResumen(File(rutas['frecuencia_espanol']!).readAsStringSync());
-  final excluidas = {...odio, ...groserias};
+  final excluidas = {...odio, ...reservadas};
   final comunes = {
     'espanol': clasificar(
       resumen
@@ -111,15 +116,16 @@ Future<void> main(List<String> argumentos) async {
   }
 
   final version = registro.versionDiccionario;
-  final diccionario = codificarDiccionario(
-      nivelesDeFrecuencia(union.palabras,
-          apariciones: {for (final f in resumen) f.palabra: f.minusculas},
-          reservadas: groserias),
-      version: version);
+  final niveles = nivelesDeFrecuencia(union.palabras,
+      apariciones: {for (final f in resumen) f.palabra: f.minusculas},
+      reservadas: reservadas);
+  final diccionario = codificarDiccionario(niveles, version: version);
   final listaComun = codificarListaComun(rangos, version: version);
   Directory(_salida).createSync(recursive: true);
   File('$_salida/diccionario.bin').writeAsBytesSync(diccionario);
   File('$_salida/comunes.bin').writeAsBytesSync(listaComun);
+  File(_vectores).writeAsStringSync(vectoresDelDiccionario(niveles,
+      version: version, probadas: lista('test/vectores.txt')));
 
   _informar(union, quitadas, comunes, DiccionarioCompacto(diccionario),
       ListaComun(listaComun));
