@@ -1,3 +1,4 @@
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
@@ -8,6 +9,10 @@ class Marcador extends StatelessWidget {
   final Partida partida;
   final Map<Jugador, String> nombres;
 
+  /// Quién no es una persona, o `null` si lo son los dos. Lleva un robot junto a
+  /// su nombre, para que siempre se sepa (JR-16).
+  final Jugador? automatico;
+
   /// A quién se resalta, o `null` si la partida terminó.
   final Jugador? activo;
 
@@ -15,6 +20,7 @@ class Marcador extends StatelessWidget {
     super.key,
     required this.partida,
     required this.nombres,
+    required this.automatico,
     required this.activo,
   });
 
@@ -35,6 +41,17 @@ class Marcador extends StatelessWidget {
                 padding: const .all(12),
                 child: Column(
                   children: [
+                    Semantics(
+                      label: jugador == automatico
+                          ? textos.jugadorAutomatico
+                          : null,
+                      excludeSemantics: true,
+                      child: HugeIcon(
+                        icon: jugador == automatico
+                            ? HugeIcons.strokeRoundedRobot01
+                            : HugeIcons.strokeRoundedUser,
+                      ),
+                    ),
                     Text(
                       nombres[jugador]!,
                       style: tema.textTheme.titleMedium,
@@ -43,6 +60,7 @@ class Marcador extends StatelessWidget {
                     const SizedBox(height: 4),
                     Semantics(
                       label: textos.vidas(partida.vidas[jugador]!),
+                      excludeSemantics: true,
                       child: Wrap(
                         alignment: .center,
                         children: [
@@ -51,12 +69,18 @@ class Marcador extends StatelessWidget {
                             i < partida.configuracion.vidasIniciales;
                             i++
                           )
-                            Icon(
-                              i < partida.vidas[jugador]!
-                                  ? Icons.favorite
-                                  : Icons.favorite_border,
-                              size: 20,
-                            ),
+                            // Una vida perdida cambia de forma, no solo de
+                            // color (RNF-14).
+                            i < partida.vidas[jugador]!
+                                ? HugeIcon(
+                                    icon: HugeIcons.strokeRoundedFavourite,
+                                    color: tema.colorScheme.error,
+                                    size: 20,
+                                  )
+                                : const HugeIcon(
+                                    icon: HugeIcons.strokeRoundedHeartbreak,
+                                    size: 20,
+                                  ),
                         ],
                       ),
                     ),

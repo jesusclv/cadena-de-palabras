@@ -5,6 +5,7 @@ import 'package:cadena_de_palabras/partida/marcador.dart';
 import 'package:cadena_de_palabras/partida/pantalla_partida.dart';
 import 'package:cadena_de_palabras/partida/pantalla_preparacion.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -77,9 +78,11 @@ void main() {
     tester,
   ) async {
     await abrir(tester);
-    // El bot siempre aparece como bot, con su nivel (JR-16).
-    expect(find.text('Bot (Fácil)'), findsOneWidget);
-    expect(find.text('Elige la letra para el bot'), findsOneWidget);
+    // Leo siempre aparece como jugador automático, con su nivel (JR-16).
+    expect(find.bySemanticsLabel(RegExp('Jugador automático')), findsOneWidget);
+    expect(find.byType(Icon), findsNothing, reason: 'todos de Hugeicons');
+    expect(find.text('Leo (Fácil)'), findsOneWidget);
+    expect(find.text('Elige la letra para Leo'), findsOneWidget);
     expect(find.text('8 s'), findsOneWidget);
     for (final letra in ['A a', 'C c', 'E e', 'N n']) {
       expect(find.widgetWithText(FilledButton, letra), findsOneWidget);
@@ -87,14 +90,14 @@ void main() {
 
     await tester.tap(find.widgetWithText(FilledButton, 'C c'));
     await tester.pump();
-    expect(find.text('Turno del bot'), findsOneWidget);
-    expect(find.text('El bot está pensando…'), findsOneWidget);
+    expect(find.text('Turno de Leo'), findsOneWidget);
+    expect(find.text('Leo está pensando…'), findsOneWidget);
     expect(find.text('C c'), findsOneWidget);
     expect(find.text('20 s'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
 
     await esperar(tester, find.text('Tu turno'));
-    expect(find.textContaining('El bot jugó «c'), findsOneWidget);
+    expect(find.textContaining('Leo jugó «c'), findsOneWidget);
     expect(find.byType(Chip), findsOneWidget);
     expect(find.text('Palabras usadas: 1'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
@@ -104,13 +107,13 @@ void main() {
     tester,
   ) async {
     await abrir(tester, primerTurno: persona);
-    expect(find.text('El bot está eligiendo tu letra…'), findsOneWidget);
+    expect(find.text('Leo está eligiendo tu letra…'), findsOneWidget);
     final boton = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'C c'),
     );
     expect(boton.onPressed, isNull);
     await esperar(tester, find.text('Tu turno'));
-    expect(find.textContaining('El bot jugó'), findsNothing);
+    expect(find.textContaining('Leo jugó'), findsNothing);
   });
 
   testWidgets('dice por qué rechaza cada palabra (JR-04, JR-08)', (
@@ -213,14 +216,14 @@ void main() {
     final letra = await llegarAMiTurno(tester);
     expect(tester.testTextInput.isVisible, isTrue);
     await enviar(tester, '${letra}maa');
-    expect(find.text('Turno del bot'), findsOneWidget);
+    expect(find.text('Turno de Leo'), findsOneWidget);
     expect(tester.testTextInput.isVisible, isTrue);
 
     // Lo que se escriba o envíe en el turno del bot no cuenta.
     tester.testTextInput.enterText('caña');
     await tester.testTextInput.receiveAction(TextInputAction.send);
     await tester.pump();
-    expect(find.text('Turno del bot'), findsOneWidget);
+    expect(find.text('Turno de Leo'), findsOneWidget);
     await esperar(tester, find.text('Tu turno'));
     expect(campo(tester).text, isEmpty);
     expect(tester.testTextInput.isVisible, isTrue);
@@ -238,11 +241,11 @@ void main() {
   ) async {
     await abrir(tester, primerTurno: persona);
     await esperar(tester, find.text('Se acabó el tiempo. Pierdes una vida.'));
-    expect(find.text('Elige la letra para el bot'), findsOneWidget);
-    for (var i = 0; i < 200 && !visible(find.text('Ganó el bot')); i++) {
+    expect(find.text('Elige la letra para Leo'), findsOneWidget);
+    for (var i = 0; i < 200 && !visible(find.text('Ganó Leo')); i++) {
       await tester.pump(_segundo);
     }
-    expect(find.text('Ganó el bot'), findsOneWidget);
+    expect(find.text('Ganó Leo'), findsOneWidget);
     expect(find.text('Te quedaste sin vidas.'), findsOneWidget);
     expect(find.byTooltip('Rendirse'), findsNothing);
   });
@@ -255,7 +258,7 @@ void main() {
     for (var vida = 0; vida < 2; vida++) {
       await esperar(
         tester,
-        find.text('Al bot se le acabó el tiempo y pierde una vida.'),
+        find.text('A Leo se le acabó el tiempo y pierde una vida.'),
       );
       await esperar(tester, find.text('Tu turno'));
       final etiqueta = tester
@@ -266,7 +269,7 @@ void main() {
       await enviar(tester, '$letra${vida == 0 ? 'b' : 'd'}aa');
     }
     await esperar(tester, find.text('¡Ganaste!'));
-    expect(find.text('El bot se quedó sin vidas.'), findsOneWidget);
+    expect(find.text('Leo se quedó sin vidas.'), findsOneWidget);
   });
 
   group('rendirse (RF-10)', () {
@@ -277,13 +280,13 @@ void main() {
       expect(find.text('¿Te rindes?'), findsOneWidget);
       await tester.tap(find.text('Cancelar'));
       await tester.pump(_segundo);
-      expect(find.text('Elige la letra para el bot'), findsOneWidget);
+      expect(find.text('Elige la letra para Leo'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Rendirse'));
       await tester.pump(_segundo);
       await tester.tap(find.widgetWithText(FilledButton, 'Rendirse'));
       await tester.pumpAndSettle();
-      expect(find.text('Ganó el bot'), findsOneWidget);
+      expect(find.text('Ganó Leo'), findsOneWidget);
       expect(find.text('Te rendiste.'), findsOneWidget);
     });
 
@@ -341,7 +344,7 @@ void main() {
         .labelText!;
     lista().jumpTo(lista().maxScrollExtent);
     await enviar(tester, '${etiqueta[etiqueta.length - 1].toLowerCase()}maa');
-    expect(find.text('Turno del bot'), findsOneWidget);
+    expect(find.text('Turno de Leo'), findsOneWidget);
     expect(lista().pixels, 0);
   });
 
@@ -397,7 +400,7 @@ void main() {
       expect(campo(tester).text, escrito);
       expect(tester.testTextInput.isVisible, isTrue);
       await enviar(tester, '${escrito}a');
-      expect(find.text('Turno del bot'), findsOneWidget);
+      expect(find.text('Turno de Leo'), findsOneWidget);
     });
 
     testWidgets('al elegir letra también, y sin abrir el teclado', (
@@ -427,7 +430,7 @@ void main() {
 
       await tester.tap(find.byTooltip('Rendirse'));
       await tester.pump(_segundo);
-      expect(find.text('El bot gana la partida.'), findsOneWidget);
+      expect(find.text('Leo gana la partida.'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Rendirse'));
       await tester.pumpAndSettle();
       expect(find.text('Te rendiste.'), findsOneWidget);
@@ -479,8 +482,18 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(CadenaDePalabras(carga: await cargaLista()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Jugar contra el bot'));
+    // Los iconos son de Hugeicons, también la flecha para volver.
+    expect(find.byType(HugeIcon), findsOneWidget);
+    await tester.tap(find.text('Jugar contra Leo'));
     await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(BackButton),
+        matching: find.byType(HugeIcon),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(Icon), findsNothing);
     for (final nivel in ['Fácil', 'Medio', 'Difícil']) {
       expect(find.text(nivel), findsOneWidget);
     }
@@ -495,14 +508,14 @@ void main() {
     await tester.tap(find.text('Empezar'));
     await tester.pumpAndSettle();
     expect(find.text('Empate'), findsOneWidget);
-    expect(find.text('Bot (Difícil)'), findsOneWidget);
+    expect(find.text('Leo (Difícil)'), findsOneWidget);
 
     // Conserva el nivel.
     await tester.tap(find.text('Jugar otra vez'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Empezar'));
     await tester.pumpAndSettle();
-    expect(find.text('Bot (Difícil)'), findsOneWidget);
+    expect(find.text('Leo (Difícil)'), findsOneWidget);
     await tester.tap(find.text('Volver al inicio'));
     await tester.pumpAndSettle();
     expect(find.text('Licencias'), findsOneWidget);

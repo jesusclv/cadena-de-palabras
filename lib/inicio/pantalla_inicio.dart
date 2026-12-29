@@ -1,3 +1,4 @@
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../diccionario/carga_diccionario.dart';
@@ -37,7 +38,7 @@ class PantallaInicio extends StatelessWidget {
                 _AvisoDeCarga(carga),
                 ListenableBuilder(
                   listenable: carga,
-                  builder: (context, _) => FilledButton(
+                  builder: (context, _) => FilledButton.icon(
                     onPressed: switch (carga.estado) {
                       CargaLista(:final diccionarios) =>
                         () => Navigator.of(context).push<void>(
@@ -48,7 +49,8 @@ class PantallaInicio extends StatelessWidget {
                         ),
                       _ => null,
                     },
-                    child: Text(textos.jugarContraBot),
+                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedRobot01),
+                    label: Text(textos.jugarContraBot),
                   ),
                 ),
                 const SizedBox(height: 8),
