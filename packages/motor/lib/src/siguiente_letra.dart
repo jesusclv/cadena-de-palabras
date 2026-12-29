@@ -22,10 +22,10 @@ List<String> letrasViables({
 
 /// Con qué debe empezar la palabra que sigue a [palabra], ya normalizada.
 ///
-/// Son sus últimas letras (JR-06): tantas como [letras], si ese inicio tiene
-/// [minimoConVarias] palabras sin usar o más. Si no, una letra menos, y así
-/// hasta llegar a una, que solo necesita [umbral] palabras. Si ni la última
-/// letra es viable, se elige entre las viables con [semilla] y el algoritmo de
+/// Son sus últimas letras (JR-06): tantas como [letras], si a [comunes] le quedan
+/// [minimoConVarias] palabras sin usar o más con ese inicio. Si no, una letra
+/// menos, y así hasta llegar a una, que solo necesita [umbral] palabras de
+/// [diccionario]. Si ni la última letra es viable, se elige entre las viables con [semilla] y el algoritmo de
 /// JR-18, para que ambos teléfonos obtengan la misma (JR-07). Devuelve `null` si
 /// no queda ninguna letra viable: la partida termina (JR-14).
 ///
@@ -34,6 +34,7 @@ String? siguienteInicio({
   required String palabra,
   required int letras,
   required Diccionario diccionario,
+  required ConjuntoDePalabras comunes,
   required Set<String> usadas,
   required Semilla semilla,
   required int minimoConVarias,
@@ -46,10 +47,10 @@ String? siguienteInicio({
   final usadasConPalabra = {...usadas, palabra};
   for (var n = min(letras, palabra.length); n >= 1; n--) {
     final inicio = palabra.substring(palabra.length - n);
-    if (palabrasSinUsar(inicio, diccionario, usadasConPalabra) >=
-        (n == 1 ? umbral : minimoConVarias)) {
-      return inicio;
-    }
+    final alcanza = n == 1
+        ? palabrasSinUsar(inicio, diccionario, usadasConPalabra) >= umbral
+        : palabrasSinUsar(inicio, comunes, usadasConPalabra) >= minimoConVarias;
+    if (alcanza) return inicio;
   }
 
   return letraDeRespaldo(
@@ -62,15 +63,15 @@ String? siguienteInicio({
   );
 }
 
-/// Cuántas palabras del diccionario que empiezan con [inicio] siguen sin usarse
+/// Cuántas palabras de [conjunto] que empiezan con [inicio] siguen sin usarse
 /// (JR-07).
 ///
-/// Solo resta las usadas que están en el diccionario, porque las demás no
-/// forman parte del total.
+/// Solo resta las usadas que están en [conjunto], porque las demás no forman
+/// parte del total.
 int palabrasSinUsar(
-    String inicio, Diccionario diccionario, Set<String> usadas) {
+    String inicio, ConjuntoDePalabras conjunto, Set<String> usadas) {
   final gastadas = usadas
-      .where((usada) => usada.startsWith(inicio) && diccionario.contiene(usada))
+      .where((usada) => usada.startsWith(inicio) && conjunto.contiene(usada))
       .length;
-  return diccionario.contarPorInicio(inicio) - gastadas;
+  return conjunto.contarPorInicio(inicio) - gastadas;
 }

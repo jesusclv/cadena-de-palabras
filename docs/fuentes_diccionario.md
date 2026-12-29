@@ -252,8 +252,8 @@ En un Samsung Galaxy A17 la carga tardó 0.9 ms en 5 de 6 arranques y 71 ms en e
   Por debajo de ese mínimo hay decenas de miles más, con mucho ruido. `dart run bin/candidatas.dart <mínimo>` genera otra tanda.
 - **Letras escasas:** por frecuencia, la lista común no tenía palabras con x, y tenía 57 con y y 41 con z. Se completaron a mano hasta pasar de
   60: hoy tiene 62 con k, 63 con y, 65 con x y 65 con z. Con ñ tiene 8, y basta: ninguna palabra del diccionario termina en ñ.
-  La herramienta falla si otra letra baja de 60. Ese mínimo no cubre los inicios de 2 y 3 letras (JR-07): con *ia* hay 24 palabras en el
-  diccionario y ninguna en la lista común. La fila `truco` de `dart run bin/simular_bot.dart` simula dejarle al bot esos inicios.
+  La herramienta falla si otra letra baja de 60. Un inicio de 2 o 3 letras solo se pide si la lista común tiene 15 palabras sin
+  usar con él (JR-07). La fila `truco` de `dart run bin/simular_bot.dart` simula dejarle siempre al bot los finales con menos palabras.
 
 - **Verbos ausentes:** Wikidata no tiene algunos verbos, pronominales o no (*suicidar*, *supervisar*, *sonrojar*). De los que suman 1,000 usos
   o más en Ngram se agregaron 354 regulares y 11 irregulares. Otros 41 dudosos esperan revisión en `candidatas.txt`.

@@ -45,6 +45,7 @@ class ControladorPartida extends ChangeNotifier {
       ahoraMs,
       Partida.iniciar(
         diccionario: diccionario,
+        comunes: bot.comunes,
         primerTurno: primerTurno,
         ahoraMs: ahoraMs,
         configuracion: configuracion,

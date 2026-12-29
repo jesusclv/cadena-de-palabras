@@ -62,7 +62,7 @@ flutter pub get && flutter analyze && flutter test
 # Resumir de nuevo Google Books Ngram (solo si cambia esa descarga) y listar palabras candidatas para revisión
 (cd tools/diccionario && dart run bin/ngram.dart && dart run bin/candidatas.dart)
 
-# Simular partidas contra el bot, y el truco de dejarle inicios sin palabras comunes (solo si cambian la configuración o la lista común)
+# Simular partidas contra el bot, y el truco de dejarle los finales con menos palabras (solo si cambian la configuración o la lista común)
 (cd tools/diccionario && dart run bin/simular_bot.dart)
 
 # Regenerar vectores de JR-18 (solo si cambia el algoritmo, en Dart y TS a la vez)
@@ -125,10 +125,11 @@ Hecho:
 - Partida local (JR-09 a JR-12, JR-14, RF-14) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
   acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s contra el bot).
 - Dificultad progresiva (JR-06, JR-07, JR-09): 1, 2 o hasta 3 letras y menos tiempo según las palabras de la partida. No hay niveles ni
-  pantalla para elegirlos: el botón de inicio abre la partida.
+  pantalla para elegirlos: el botón de inicio abre la partida. Las 15 palabras de JR-07 se cuentan en la lista común (`ListaComun`);
+  TypeScript todavía no la lee, y la necesitará para arbitrar en línea (RF-39).
 - Bot (JR-16, RF-14) en `packages/motor/lib/src/bot.dart`: decide la jugada y cuánto esperar; la app pone el temporizador. Mejora en
-  cada etapa. Según `tools/diccionario/bin/simular_bot.dart`, un jugador promedio le gana el 52 % de las veces, y la partida mediana
-  dura 20 palabras (3.3 minutos).
+  cada etapa. Según `tools/diccionario/bin/simular_bot.dart`, un jugador promedio le gana el 50 % de las veces, y la partida mediana
+  dura 24 palabras (3.6 minutos).
 - Base de la app: idioma según el teléfono (RF-28, RF-30) en `lib/idioma.dart`, textos en ARB (RNF-15) y Android 8.0 como mínimo (RNF-16).
 - Carga del diccionario (RF-25) en `lib/diccionario/carga_diccionario.dart`, después del primer cuadro y con reintento. El APK guarda
   los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms.
@@ -142,7 +143,7 @@ Hecho:
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 164 de 164 (cobertura: 100 %), herramienta 81 de 81, `npm test` 24 de 24 y app 69 de 69.
+  motor 166 de 166 (cobertura: 100 %), herramienta 82 de 82, `npm test` 24 de 24 y app 69 de 69.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

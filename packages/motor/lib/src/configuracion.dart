@@ -64,11 +64,12 @@ final class ConfiguracionPartida {
   /// El tiempo por turno nunca baja de este valor (JR-09).
   final Duration tiempoMinimo;
 
-  /// Palabras sin usar que debe tener un inicio de 2 letras o más para pedirlo.
-  /// Si no llega, se pide una letra menos (JR-07).
+  /// Palabras comunes sin usar que debe tener un inicio de 2 letras o más para
+  /// pedirlo. Si no llega, se pide una letra menos (JR-07).
   final int minimoConVariasLetras;
 
-  /// Palabras sin usar que necesita una letra para ser viable (JR-07).
+  /// Palabras sin usar del diccionario completo que necesita una letra para ser
+  /// viable (JR-07).
   final int umbralViable;
 
   /// Tiempo para elegir letra (JR-02).
