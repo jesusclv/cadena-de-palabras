@@ -20,8 +20,8 @@ class CampoPalabra extends StatefulWidget {
   /// Cambia con cada turno, y entonces el campo se vacía.
   final int turno;
 
-  /// La letra objetivo, o `null` si el bot aún no la elige.
-  final String? letra;
+  /// Con qué debe empezar la palabra, o `null` si el bot aún no elige letra.
+  final String? inicio;
   final MotivoRechazo? rechazo;
 
   /// Devuelve si la palabra se aceptó.
@@ -32,7 +32,7 @@ class CampoPalabra extends StatefulWidget {
     required this.listo,
     required this.enPausa,
     required this.turno,
-    required this.letra,
+    required this.inicio,
     required this.rechazo,
     required this.alEnviar,
   });
@@ -117,7 +117,7 @@ class _CampoPalabraState extends State<CampoPalabra> {
                   onEditingComplete: () {},
                   onSubmitted: (_) => _enviar(),
                   decoration: InputDecoration(
-                    labelText: textos.palabraCon(_letra),
+                    labelText: textos.palabraCon(_inicio),
                     border: const OutlineInputBorder(),
                     errorText: _motivo(textos),
                     errorMaxLines: 3,
@@ -151,13 +151,13 @@ class _CampoPalabraState extends State<CampoPalabra> {
     );
   }
 
-  String get _letra => widget.letra?.toUpperCase() ?? '';
+  String get _inicio => widget.inicio?.toUpperCase() ?? '';
 
   String? _motivo(Textos textos) => switch (widget.rechazo) {
     null => null,
     MotivoRechazo.caracteresInvalidos => textos.rechazoCaracteres,
     MotivoRechazo.muyCorta => textos.rechazoCorta(longitudMinima),
-    MotivoRechazo.letraIncorrecta => textos.rechazoLetra(_letra),
+    MotivoRechazo.inicioIncorrecto => textos.rechazoLetra(_inicio),
     MotivoRechazo.noEstaEnDiccionario => textos.rechazoDiccionario,
     MotivoRechazo.repetida => textos.rechazoRepetida,
   };

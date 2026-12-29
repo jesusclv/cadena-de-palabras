@@ -8,7 +8,6 @@ import '../l10n/textos.dart';
 import 'campo_palabra.dart';
 import 'controlador_partida.dart';
 import 'marcador.dart';
-import 'nivel.dart';
 
 /// Una partida contra el bot (RF-14, RF-15).
 ///
@@ -17,12 +16,14 @@ class PantallaPartida extends StatefulWidget {
   final Diccionario diccionario;
   final Bot bot;
   final Jugador primerTurno;
+  final ConfiguracionPartida configuracion;
 
   const PantallaPartida({
     super.key,
     required this.diccionario,
     required this.bot,
     required this.primerTurno,
+    this.configuracion = ConfiguracionPartida.contraBot,
   });
 
   @override
@@ -43,6 +44,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       bot: widget.bot,
       diccionario: widget.diccionario,
       primerTurno: widget.primerTurno,
+      configuracion: widget.configuracion,
     )..addListener(_alCambiar);
     _seq = _controlador.partida.seq;
     // En segundo plano o con la pantalla apagada (RF-14).
@@ -141,35 +143,41 @@ class _PantallaPartidaState extends State<PantallaPartida> {
             ],
           ),
           body: SafeArea(
-            child: ListView(
-              controller: _lista,
-              padding: const .all(16),
+            child: Stack(
+              alignment: .topCenter,
               children: [
-                Marcador(
-                  partida: _controlador.partida,
-                  nombres: {
-                    persona: textos.tu,
-                    jugadorBot: textos.bot(widget.bot.nivel.nombre(textos)),
-                  },
-                  automatico: jugadorBot,
-                  activo: terminada ? null : _controlador.activo,
+                ListView(
+                  controller: _lista,
+                  padding: const .all(16),
+                  children: [
+                    Marcador(
+                      partida: _controlador.partida,
+                      nombres: {persona: textos.tu, jugadorBot: textos.bot},
+                      automatico: jugadorBot,
+                      activo: terminada ? null : _controlador.activo,
+                    ),
+                    const SizedBox(height: 16),
+                    ...switch (_controlador.partida.estado) {
+                      _ when enPausa => _pausa(textos),
+                      EstadoPartida.eligiendoLetra => _eleccion(
+                        context,
+                        textos,
+                      ),
+                      EstadoPartida.jugando => _turno(context, textos),
+                      EstadoPartida.terminada => _resultado(context, textos),
+                    },
+                    // Mientras actúa el bot, o en pausa, el campo no se ve, pero mantiene
+                    // abierto el teclado para el turno siguiente, o lo escrito.
+                    if (!terminada && !_controlador.eligeLaPersona) _campo(),
+                    if (!enPausa &&
+                        _controlador.partida.estado !=
+                            EstadoPartida.eligiendoLetra) ...[
+                      const SizedBox(height: 24),
+                      ..._palabras(context, textos),
+                    ],
+                  ],
                 ),
-                const SizedBox(height: 16),
-                ...switch (_controlador.partida.estado) {
-                  _ when enPausa => _pausa(textos),
-                  EstadoPartida.eligiendoLetra => _eleccion(context, textos),
-                  EstadoPartida.jugando => _turno(context, textos),
-                  EstadoPartida.terminada => _resultado(context, textos),
-                },
-                // Mientras actúa el bot, o en pausa, el campo no se ve, pero mantiene
-                // abierto el teclado para el turno siguiente, o lo escrito.
-                if (!terminada && !_controlador.eligeLaPersona) _campo(),
-                if (!enPausa &&
-                    _controlador.partida.estado !=
-                        EstadoPartida.eligiendoLetra) ...[
-                  const SizedBox(height: 24),
-                  ..._palabras(context, textos),
-                ],
+                AvisoDeEtapa(_avisoDeEtapa(textos)),
               ],
             ),
           ),
@@ -177,6 +185,15 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       );
     },
   );
+
+  String? _avisoDeEtapa(Textos textos) {
+    final cambio = _controlador.cambioDeEtapa;
+    if (cambio == null) return null;
+    final (:nueva, :anterior) = cambio;
+    return nueva.letras > anterior.letras
+        ? textos.avisoLetras(nueva.letras)
+        : textos.avisoTiempo(nueva.tiempo.inSeconds);
+  }
 
   /// La letra y las palabras no se ven, para que la pausa no dé tiempo de
   /// pensar la jugada.
@@ -239,19 +256,23 @@ class _PantallaPartidaState extends State<PantallaPartida> {
   List<Widget> _turno(BuildContext context, Textos textos) {
     final respondo = _controlador.respondeLaPersona;
     final palabraDelBot = _controlador.palabraDelBot;
-    final aviso = !respondo
-        ? textos.botPiensa
-        : palabraDelBot == null
-        ? null
-        : textos.botJugo(palabraDelBot);
     return [
-      if (aviso != null)
+      if (!respondo)
         Semantics(
           liveRegion: true,
           child: Text(
-            aviso,
-            style: Theme.of(context).textTheme.titleMedium,
+            textos.botPiensa,
+            style: Theme.of(context).textTheme.titleLarge,
             textAlign: .center,
+          ),
+        )
+      else if (palabraDelBot != null)
+        Semantics(
+          liveRegion: true,
+          child: PalabraAnterior(
+            frase: textos.botJugo(palabraDelBot),
+            palabra: palabraDelBot,
+            inicio: _controlador.partida.inicioObjetivo!,
           ),
         ),
       // Con letra muy grande, la cuenta regresiva baja de línea (RNF-14).
@@ -260,7 +281,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
         crossAxisAlignment: .center,
         children: [
           LetraGrande(
-            _controlador.partida.letraObjetivo!,
+            _controlador.partida.inicioObjetivo!,
             style: Theme.of(context).textTheme.displayLarge,
           ),
           CuentaRegresiva(_controlador.segundos, urgente: respondo),
@@ -277,7 +298,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
       listo: _controlador.respondeLaPersona && !_controlador.enPausa,
       enPausa: _controlador.enPausa,
       turno: partida.seq,
-      letra: partida.letraObjetivo,
+      inicio: partida.inicioObjetivo,
       rechazo: _controlador.rechazo,
       alEnviar: _controlador.jugar,
     );

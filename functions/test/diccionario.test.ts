@@ -7,7 +7,8 @@ import { DiccionarioCompacto } from "../src/shared/diccionario";
 interface Vectores {
   version: number;
   cantidad: number;
-  porInicial: Record<string, number>;
+  /** Cuántas palabras empiezan con cada letra y con varios inicios de 2 y 3. */
+  porInicio: Record<string, number>;
   /** Si cada palabra está en el diccionario. */
   palabras: Record<string, boolean>;
 }
@@ -23,9 +24,12 @@ test("RNF-19: lee el diccionario versionado igual que Dart", () => {
   const diccionario = new DiccionarioCompacto(bytes);
   assert.equal(diccionario.version, vectores.version);
   assert.equal(diccionario.cantidad, vectores.cantidad);
-  assert.equal(Object.keys(vectores.porInicial).length, 27);
-  for (const [letra, cuantas] of Object.entries(vectores.porInicial)) {
-    assert.equal(diccionario.contarPorInicial(letra), cuantas, letra);
+  for (const largo of [1, 2, 3]) {
+    const inicios = Object.keys(vectores.porInicio).filter((i) => i.length === largo);
+    assert.ok(inicios.length >= 27, `inicios de ${largo}`);
+  }
+  for (const [inicio, cuantas] of Object.entries(vectores.porInicio)) {
+    assert.equal(diccionario.contarPorInicio(inicio), cuantas, inicio);
   }
   assert.ok(Object.keys(vectores.palabras).length >= 100);
   for (const [palabra, esta] of Object.entries(vectores.palabras)) {
@@ -51,6 +55,6 @@ test("rechaza otra firma, otro formato y archivos dañados", () => {
   assert.throws(() => new DiccionarioCompacto(otroFormato), /desconocida/);
 });
 
-test("contarPorInicial solo admite una letra", () => {
-  assert.throws(() => new DiccionarioCompacto(bytes).contarPorInicial("ab"), RangeError);
+test("contarPorInicio exige una letra o más", () => {
+  assert.throws(() => new DiccionarioCompacto(bytes).contarPorInicio(""), RangeError);
 });

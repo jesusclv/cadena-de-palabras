@@ -1,12 +1,11 @@
-/// Cálculo de la siguiente letra objetivo (JR-06, JR-07).
+/// Con qué letras debe empezar la siguiente palabra (JR-06, JR-07).
 library;
+
+import 'dart:math';
 
 import 'diccionario.dart';
 import 'jr18.dart';
-
-/// Palabras sin usar que necesita una letra para ser viable (JR-07). Es el
-/// valor inicial: el administrador puede cambiarlo con Remote Config (RF-34).
-const int umbralViablePredeterminado = 5;
+import 'normalizacion.dart';
 
 /// Las letras viables (JR-07), en el orden de [alfabeto].
 ///
@@ -14,35 +13,44 @@ const int umbralViablePredeterminado = 5;
 List<String> letrasViables({
   required Diccionario diccionario,
   required Set<String> usadas,
-  int umbral = umbralViablePredeterminado,
+  required int umbral,
 }) =>
     [
       for (final letra in alfabeto)
         if (palabrasSinUsar(letra, diccionario, usadas) >= umbral) letra,
     ];
 
-/// La letra objetivo después de aceptar [palabra], ya normalizada.
+/// Con qué debe empezar la palabra que sigue a [palabra], ya normalizada.
 ///
-/// Es la última letra de la palabra (JR-06). Si no es viable, se elige entre
-/// las viables con [semilla] y el algoritmo de JR-18, para que ambos teléfonos
-/// obtengan la misma (JR-07). Devuelve `null` si no queda ninguna letra viable:
-/// la partida termina (JR-14).
+/// Son sus últimas letras (JR-06): tantas como [letras], si ese inicio tiene
+/// [minimoConVarias] palabras sin usar o más. Si no, una letra menos, y así
+/// hasta llegar a una, que solo necesita [umbral] palabras. Si ni la última
+/// letra es viable, se elige entre las viables con [semilla] y el algoritmo de
+/// JR-18, para que ambos teléfonos obtengan la misma (JR-07). Devuelve `null` si
+/// no queda ninguna letra viable: la partida termina (JR-14).
 ///
 /// [palabra] siempre cuenta como usada, esté o no en [usadas].
-String? siguienteLetra({
+String? siguienteInicio({
   required String palabra,
+  required int letras,
   required Diccionario diccionario,
   required Set<String> usadas,
   required Semilla semilla,
-  int umbral = umbralViablePredeterminado,
+  required int minimoConVarias,
+  required int umbral,
 }) {
-  final ultima = palabra.isEmpty ? '' : palabra[palabra.length - 1];
-  if (!alfabeto.contains(ultima)) {
+  if (palabra.isEmpty || normalizar(palabra) != palabra) {
     throw ArgumentError.value(palabra, 'palabra', 'no está normalizada');
   }
 
   final usadasConPalabra = {...usadas, palabra};
-  if (palabrasSinUsar(ultima, diccionario, usadasConPalabra) >= umbral) return ultima;
+  for (var n = min(letras, palabra.length); n >= 1; n--) {
+    final inicio = palabra.substring(palabra.length - n);
+    if (palabrasSinUsar(inicio, diccionario, usadasConPalabra) >=
+        (n == 1 ? umbral : minimoConVarias)) {
+      return inicio;
+    }
+  }
 
   return letraDeRespaldo(
     semilla,
@@ -54,14 +62,15 @@ String? siguienteLetra({
   );
 }
 
-/// Cuántas palabras del diccionario que empiezan con [letra] siguen sin usarse
+/// Cuántas palabras del diccionario que empiezan con [inicio] siguen sin usarse
 /// (JR-07).
 ///
 /// Solo resta las usadas que están en el diccionario, porque las demás no
 /// forman parte del total.
-int palabrasSinUsar(String letra, Diccionario diccionario, Set<String> usadas) {
+int palabrasSinUsar(
+    String inicio, Diccionario diccionario, Set<String> usadas) {
   final gastadas = usadas
-      .where((usada) => usada.startsWith(letra) && diccionario.contiene(usada))
+      .where((usada) => usada.startsWith(inicio) && diccionario.contiene(usada))
       .length;
-  return diccionario.contarPorInicial(letra) - gastadas;
+  return diccionario.contarPorInicio(inicio) - gastadas;
 }

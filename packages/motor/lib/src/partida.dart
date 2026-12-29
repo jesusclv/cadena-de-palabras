@@ -7,6 +7,7 @@
 /// al iniciar y sumarle después el tiempo de un `Stopwatch`.
 library;
 
+import 'configuracion.dart';
 import 'diccionario.dart';
 import 'jr18.dart';
 import 'siguiente_letra.dart';
@@ -63,52 +64,6 @@ final class Jugada {
   const Jugada({required this.jugador, required this.palabra});
 }
 
-/// Valores de la partida. Los predeterminados son los de la sección 3.3.
-final class ConfiguracionPartida {
-  /// Tiempo del primer turno (JR-09).
-  final Duration tiempoInicial;
-
-  /// El tiempo por turno nunca baja de este valor (JR-09).
-  final Duration tiempoMinimo;
-
-  /// Cada cuántas palabras aceptadas baja 1 s el tiempo por turno (JR-09).
-  final int palabrasPorBaja;
-
-  /// Tiempo para elegir letra (JR-02).
-  final Duration tiempoParaElegir;
-
-  /// Margen de JR-10 para absorber la latencia. En una partida local es cero.
-  final Duration margen;
-
-  final int vidasIniciales;
-
-  /// Palabras sin usar que necesita una letra para ser viable (JR-07).
-  final int umbralViable;
-
-  const ConfiguracionPartida({
-    this.tiempoInicial = const Duration(seconds: 20),
-    this.tiempoMinimo = const Duration(seconds: 8),
-    this.palabrasPorBaja = 5,
-    this.tiempoParaElegir = const Duration(seconds: 8),
-    this.margen = Duration.zero,
-    this.vidasIniciales = 3,
-    this.umbralViable = umbralViablePredeterminado,
-  })  : assert(palabrasPorBaja > 0),
-        assert(vidasIniciales > 0),
-        assert(umbralViable > 0);
-
-  /// Una persona contra el bot (RF-14), sin servidor y por eso sin margen
-  /// (JR-10).
-  static const contraBot = ConfiguracionPartida();
-
-  /// Tiempo del turno cuando ya hay [aceptadas] palabras entre los dos (JR-09).
-  Duration tiempoDeTurno(int aceptadas) {
-    final tiempo =
-        tiempoInicial - Duration(seconds: aceptadas ~/ palabrasPorBaja);
-    return tiempo < tiempoMinimo ? tiempoMinimo : tiempo;
-  }
-}
-
 /// Resultado de [Partida.elegirLetra] y [Partida.jugar].
 sealed class ResultadoAccion {
   const ResultadoAccion();
@@ -158,8 +113,9 @@ final class Partida {
   /// Quién debe responder, también mientras se elige la letra.
   final Jugador turnoDe;
 
-  /// `null` si no hay un turno en curso.
-  final String? letraObjetivo;
+  /// Con qué debe empezar la palabra: de 1 a 3 letras (JR-06, JR-07). Es `null` si
+  /// no hay un turno en curso.
+  final String? inicioObjetivo;
 
   /// Cuándo llega a cero el reloj del turno, que arranca en
   /// [ultimaEscrituraMs] (JR-10).
@@ -190,7 +146,7 @@ final class Partida {
     required this.turnoDe,
     required Map<Jugador, int> vidas,
     required List<Jugada> palabras,
-    this.letraObjetivo,
+    this.inicioObjetivo,
     this.deadlineMs,
     List<String> opciones = const [],
     this.pickDeadlineMs,
@@ -247,7 +203,7 @@ final class Partida {
     final usadas = {for (final jugada in palabras) jugada.palabra};
     final validacion = validarPalabra(
       entrada: entrada,
-      letraObjetivo: letraObjetivo!,
+      inicioObjetivo: inicioObjetivo!,
       diccionario: _diccionario,
       usadas: usadas,
     );
@@ -290,21 +246,23 @@ final class Partida {
   Partida _aceptar(String palabra, Set<String> usadas, int ahoraMs) {
     final jugadas = [...palabras, Jugada(jugador: turnoDe, palabra: palabra)];
     final semillaNueva = _semillaSiguiente;
-    final letra = siguienteLetra(
+    final siguiente = siguienteInicio(
       palabra: palabra,
+      letras: configuracion.etapa(jugadas.length).letras,
       diccionario: _diccionario,
       usadas: usadas,
       semilla: semillaNueva,
+      minimoConVarias: configuracion.minimoConVariasLetras,
       umbral: configuracion.umbralViable,
     );
-    if (letra == null) return _terminarSinLetras(ahoraMs, palabras: jugadas);
+    if (siguiente == null) return _terminarSinLetras(ahoraMs, palabras: jugadas);
     return _cambiar(
       ahoraMs,
       estado: EstadoPartida.jugando,
       turnoDe: turnoDe.rival,
-      letraObjetivo: letra,
+      inicioObjetivo: siguiente,
       // Solo cambia si hizo falta la letra de respaldo (JR-07).
-      semilla: palabra.endsWith(letra) ? semilla : semillaNueva,
+      semilla: palabra.endsWith(siguiente) ? semilla : semillaNueva,
       palabras: jugadas,
     );
   }
@@ -312,7 +270,7 @@ final class Partida {
   Partida _empezarTurno(String letra, int ahoraMs) => _cambiar(
         ahoraMs,
         estado: EstadoPartida.jugando,
-        letraObjetivo: letra,
+        inicioObjetivo: letra,
       );
 
   /// Ofrece letras nuevas (JR-02), o termina si no queda ninguna (JR-14).
@@ -373,7 +331,7 @@ final class Partida {
     required EstadoPartida estado,
     Jugador? turnoDe,
     Semilla? semilla,
-    String? letraObjetivo,
+    String? inicioObjetivo,
     List<String> opciones = const [],
     Map<Jugador, int>? vidas,
     List<Jugada>? palabras,
@@ -388,7 +346,7 @@ final class Partida {
       ultimaEscrituraMs: ahoraMs,
       semilla: semilla ?? this.semilla,
       turnoDe: turnoDe ?? this.turnoDe,
-      letraObjetivo: letraObjetivo,
+      inicioObjetivo: inicioObjetivo,
       deadlineMs: estado == EstadoPartida.jugando
           ? ahoraMs + configuracion.tiempoDeTurno(jugadas.length).inMilliseconds
           : null,

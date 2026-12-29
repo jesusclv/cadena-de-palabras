@@ -58,8 +58,10 @@ void main() {
             as Map<String, dynamic>;
     expect(diccionario.version, vectores['version']);
     expect(diccionario.cantidad, vectores['cantidad']);
-    expect({for (final l in alfabeto) l: diccionario.contarPorInicial(l)},
-        vectores['porInicial']);
+    final porInicio = vectores['porInicio'] as Map<String, dynamic>;
+    expect(porInicio.keys, containsAll(alfabeto));
+    expect({for (final i in porInicio.keys) i: diccionario.contarPorInicio(i)},
+        porInicio);
     final casos = vectores['palabras'] as Map<String, dynamic>;
     expect({for (final p in casos.keys) p: diccionario.contiene(p)}, casos);
   });
@@ -273,7 +275,7 @@ void main() {
 
   test('cada letra tiene palabras para jugar (JR-07)', () {
     for (final letra in alfabeto) {
-      expect(diccionario.contarPorInicial(letra), greaterThan(100),
+      expect(diccionario.contarPorInicio(letra), greaterThan(100),
           reason: letra);
     }
   });

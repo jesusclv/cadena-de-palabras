@@ -14,13 +14,14 @@ const int longitudMinima = 1;
 ///
 /// - Solo contiene palabras ya normalizadas con `normalizar()` (JR-03).
 /// - Solo contiene palabras de al menos [longitudMinima] letras, para que
-///   [contarPorInicial] cuente únicamente palabras que se pueden jugar (JR-07).
+///   [contarPorInicio] cuente únicamente palabras que se pueden jugar (JR-07).
 /// - No tiene repetidas: una palabra que existe en los dos idiomas aparece una
 ///   sola vez (JR-05).
 abstract interface class Diccionario {
   /// Indica si [palabra], ya normalizada, está en el diccionario.
   bool contiene(String palabra);
 
-  /// Cuántas palabras empiezan con [letra], usadas o no.
-  int contarPorInicial(String letra);
+  /// Cuántas palabras empiezan con [inicio], que tiene una letra o más, usadas o
+  /// no.
+  int contarPorInicio(String inicio);
 }

@@ -48,19 +48,19 @@ void main() {
       // Sin transición: el turno del bot arranca enseguida.
       c.elegirLetra('c');
       expect(c.activo, jugadorBot);
-      expect(c.segundos, 20);
+      expect(c.segundos, 15);
       // No se puede jugar por él.
       expect(c.jugar('cbaa'), isFalse);
 
       final tardo = esperar(tiempo, () => c.respondeLaPersona);
       expect(tardo, greaterThanOrEqualTo(const Duration(seconds: 2)));
-      expect(tardo, lessThanOrEqualTo(const Duration(seconds: 12)));
+      expect(tardo, lessThanOrEqualTo(const Duration(seconds: 9)));
       expect(c.partida.palabras.single.jugador, jugadorBot);
       expect(c.palabraDelBot, c.partida.palabras.single.palabra);
       expect(c.palabraDelBot, startsWith('c'));
-      expect(c.segundos, 20);
+      expect(c.segundos, 15);
 
-      final palabra = '${c.partida.letraObjetivo}maa';
+      final palabra = '${c.partida.inicioObjetivo}maa';
       expect(c.jugar(palabra), isTrue);
       expect(c.activo, jugadorBot);
       expect(c.palabraDelBot, isNull);
@@ -82,7 +82,7 @@ void main() {
       final primera = c.partida.opciones.first;
       tiempo.elapse(const Duration(seconds: 8));
       expect(c.activo, jugadorBot);
-      expect(c.partida.letraObjetivo, primera);
+      expect(c.partida.inicioObjetivo, primera);
     });
   });
 
@@ -103,7 +103,7 @@ void main() {
   test('si el bot falla, espera el límite, pierde una vida y elige', () {
     conPartida(fallo: 1, (tiempo, c) {
       c.elegirLetra('c');
-      tiempo.elapse(const Duration(milliseconds: 19999));
+      tiempo.elapse(const Duration(milliseconds: 14999));
       expect(c.partida.vidas[jugadorBot], 3);
       tiempo.elapse(const Duration(milliseconds: 1));
       expect(c.partida.vidas[jugadorBot], 2);
@@ -116,10 +116,10 @@ void main() {
     conPartida(primerTurno: persona, (tiempo, c) {
       esperar(tiempo, () => c.respondeLaPersona);
       expect(c.jugar('zzz'), isFalse);
-      expect(c.rechazo, MotivoRechazo.letraIncorrecta);
+      expect(c.rechazo, MotivoRechazo.inicioIncorrecto);
       expect(c.respondeLaPersona, isTrue);
       // El motivo no pasa a la fase siguiente.
-      tiempo.elapse(const Duration(seconds: 20));
+      tiempo.elapse(const Duration(seconds: 15));
       expect(c.rechazo, isNull);
     });
   });
@@ -178,9 +178,9 @@ void main() {
     test('el turno sigue con el tiempo que le quedaba', () {
       conPartida(primerTurno: persona, (tiempo, c) {
         esperar(tiempo, () => c.respondeLaPersona);
-        tiempo.elapse(const Duration(seconds: 5));
+        tiempo.elapse(const Duration(seconds: 3));
         final segundos = c.segundos;
-        final letra = c.partida.letraObjetivo!;
+        final letra = c.partida.inicioObjetivo!;
 
         c.pausar();
         expect(c.enPausa, isTrue);
@@ -214,7 +214,7 @@ void main() {
         c.pausar();
         tiempo.elapse(unaHora);
         expect(c.partida.palabras, isEmpty);
-        expect(c.segundos, 19);
+        expect(c.segundos, 14);
         c.continuar();
         esperar(tiempo, () => c.respondeLaPersona);
         expect(c.partida.palabras, hasLength(1));
@@ -265,28 +265,94 @@ void main() {
     });
   });
 
-  test('una partida entera contra cada nivel termina', () {
-    for (final nivel in NivelBot.values) {
-      fakeAsync((tiempo) {
-        final diccionario = diccionarioDePartida();
-        final c = ControladorPartida(
-          bot: botDePrueba(nivel: nivel, fallo: 0.1),
-          diccionario: diccionario,
-          primerTurno: persona,
-        );
-        for (var paso = 0; paso < 5000 && !c.terminada; paso++) {
-          tiempo.elapse(const Duration(milliseconds: 500));
-          if (c.eligeLaPersona) c.elegirLetra(c.partida.opciones.last);
-          if (c.respondeLaPersona) {
-            final usadas = {for (final j in c.partida.palabras) j.palabra};
-            final letra = c.partida.letraObjetivo!;
-            expect(c.jugar(sinUsar(diccionario, letra, usadas)), isTrue);
-          }
+  test('una partida entera termina', () {
+    fakeAsync((tiempo) {
+      final diccionario = diccionarioDePartida();
+      final c = ControladorPartida(
+        bot: botDePrueba(fallo: 0.1),
+        diccionario: diccionario,
+        primerTurno: persona,
+      );
+      for (var paso = 0; paso < 5000 && !c.terminada; paso++) {
+        tiempo.elapse(const Duration(milliseconds: 500));
+        if (c.eligeLaPersona) c.elegirLetra(c.partida.opciones.last);
+        if (c.respondeLaPersona) {
+          final usadas = {for (final j in c.partida.palabras) j.palabra};
+          final inicio = c.partida.inicioObjetivo!;
+          expect(c.jugar(sinUsar(diccionario, inicio, usadas)), isTrue);
         }
-        expect(c.terminada, isTrue);
-        c.dispose();
-      });
-    }
+      }
+      expect(c.terminada, isTrue);
+      c.dispose();
+    });
+  });
+
+  test('avisa 3 s al subir de etapa, y la pausa lo quita (JR-09)', () {
+    fakeAsync((tiempo) {
+      final diccionario = DiccionarioCompacto(
+        codificarDiccionario(palabrasDeVariasLetras, version: 1),
+      );
+      final c = ControladorPartida(
+        bot: Bot(
+          comunes: ListaComun(
+            codificarListaComun({
+              for (final p in palabrasDeVariasLetras) p: 1,
+            }, version: 1),
+          ),
+          diccionario: diccionario,
+          configuracion: const ConfiguracionBot(
+            etapas: [EtapaBot(fallo: 0, rango: 1, candidatas: 1)],
+          ),
+        ),
+        diccionario: diccionario,
+        primerTurno: persona,
+        configuracion: const ConfiguracionPartida(minimoConVariasLetras: 1),
+      );
+      final avisos = <(int, int, int)>[];
+      while (c.partida.palabras.length < 32) {
+        esperar(tiempo, () => c.respondeLaPersona);
+        final usadas = {for (final j in c.partida.palabras) j.palabra};
+        final inicio = c.partida.inicioObjetivo!;
+        final antes = c.partida.palabras.length;
+        expect(c.jugar(sinUsar(diccionario, inicio, usadas)), isTrue);
+        // La persona juega las pares: cada etapa empieza en una impar.
+        final cambio = c.cambioDeEtapa;
+        if (cambio != null) {
+          avisos.add((antes + 2, cambio.nueva.letras, cambio.nueva.desde));
+          expect(cambio.anterior.desde, cambio.nueva.desde - 10);
+        }
+      }
+      expect(avisos.map((a) => a.$3).toSet(), {11, 21, 31});
+      c.dispose();
+    });
+
+    conPartida((tiempo, c) => expect(c.cambioDeEtapa, isNull));
+
+    fakeAsync((tiempo) {
+      final c = ControladorPartida(
+        bot: botDePrueba(),
+        diccionario: diccionarioDePartida(),
+        primerTurno: persona,
+        configuracion: const ConfiguracionPartida(
+          etapas: [
+            Etapa(desde: 1, letras: 1, tiempo: Duration(seconds: 15)),
+            Etapa(desde: 2, letras: 1, tiempo: Duration(seconds: 12)),
+          ],
+        ),
+      );
+      esperar(tiempo, () => c.respondeLaPersona);
+      expect(c.cambioDeEtapa, isNull);
+      expect(c.jugar('${c.partida.inicioObjetivo}maa'), isTrue);
+      expect(c.cambioDeEtapa!.nueva.tiempo.inSeconds, 12);
+      c.pausar();
+      expect(c.cambioDeEtapa, isNull);
+      c.continuar();
+      tiempo.elapse(const Duration(milliseconds: 1500));
+      expect(c.cambioDeEtapa, isNotNull);
+      tiempo.elapse(const Duration(milliseconds: 1600));
+      expect(c.cambioDeEtapa, isNull);
+      c.dispose();
+    });
   });
 
   group('reloj', () {
@@ -310,19 +376,22 @@ void main() {
     final comunes = ListaComun(
       File('assets/diccionario/comunes.bin').readAsBytesSync(),
     );
-    // El difícil es el que más calcula, y decide al aceptarse la palabra.
+    // El que busca finales difíciles es el que más calcula, y decide al aceptarse
+    // la palabra.
     fakeAsync((tiempo) {
       final c = ControladorPartida(
         bot: Bot(
-          nivel: NivelBot.dificil,
           comunes: comunes,
           diccionario: diccionario,
+          configuracion: ConfiguracionBot(
+            etapas: [const ConfiguracionBot().etapas.last],
+          ),
         ),
         diccionario: diccionario,
         primerTurno: persona,
       );
       esperar(tiempo, () => c.respondeLaPersona);
-      final letra = c.partida.letraObjetivo!;
+      final letra = c.partida.inicioObjetivo!;
       final palabra = sinUsar(diccionario, letra, const {});
       final reloj = Stopwatch()..start();
       expect(c.jugar('${letra}zzzz'), isFalse);

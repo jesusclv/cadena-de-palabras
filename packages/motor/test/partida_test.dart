@@ -13,9 +13,18 @@ void main() {
   List<String> palabrasCon(String primera, String ultima, int cantidad) =>
       [for (var i = 0; i < cantidad; i++) '$primera${alfabeto[i]}$ultima'];
 
-  /// Todas las palabras de 3 letras con a, b, c, d, e y f en los extremos.
+  /// Todas las palabras de 4 letras con a, b, c, d, e y f: hay 36 con cada inicio
+  /// de 2 letras, y 6 con cada uno de 3. También las de 3 letras con cualquiera
+  /// en medio.
   const extremos = ['a', 'b', 'c', 'd', 'e', 'f'];
+  final deCuatro = [
+    for (final primera in extremos)
+      for (final segunda in extremos)
+        for (final tercera in extremos)
+          for (final ultima in extremos) '$primera$segunda$tercera$ultima',
+  ];
   final amplio = DiccionarioEnMemoria([
+    ...deCuatro,
     for (final primera in extremos)
       for (final ultima in extremos) ...palabrasCon(primera, ultima, 27),
   ]);
@@ -45,12 +54,11 @@ void main() {
   /// Juega cualquier palabra válida que no se haya usado.
   Partida jugarAlgo(Partida partida) {
     final usadas = {for (final jugada in partida.palabras) jugada.palabra};
-    for (final ultima in extremos) {
-      for (final palabra in palabrasCon(partida.letraObjetivo!, ultima, 27)) {
-        if (!usadas.contains(palabra)) return jugar(partida, palabra);
-      }
-    }
-    throw StateError('No quedan palabras.');
+    return jugar(
+        partida,
+        deCuatro.firstWhere((palabra) =>
+            palabra.startsWith(partida.inicioObjetivo!) &&
+            !usadas.contains(palabra)));
   }
 
   Partida jugarVarias(Partida partida, int cantidad) {
@@ -78,7 +86,7 @@ void main() {
       expect(partida.opciones, hasLength(4));
       expect(partida.pickDeadlineMs, inicio + 8000);
       expect(partida.deadlineMs, isNull);
-      expect(partida.letraObjetivo, isNull);
+      expect(partida.inicioObjetivo, isNull);
       expect(partida.vidas, {a: 3, b: 3});
     });
 
@@ -99,9 +107,9 @@ void main() {
           aceptada(partida.elegirLetra(elegida, ahoraMs: inicio + 5000));
       expect(turno.estado, EstadoPartida.jugando);
       expect(turno.turnoDe, a);
-      expect(turno.letraObjetivo, elegida);
+      expect(turno.inicioObjetivo, elegida);
       expect(turno.ultimaEscrituraMs, inicio + 5000);
-      expect(turno.deadlineMs, inicio + 25000);
+      expect(turno.deadlineMs, inicio + 20000);
       expect(turno.opciones, isEmpty);
       expect(turno.pickDeadlineMs, isNull);
     });
@@ -116,7 +124,7 @@ void main() {
 
       expect(partida.vencerTiempo(ahoraMs: inicio + 7999), same(partida));
       final turno = partida.vencerTiempo(ahoraMs: inicio + 8000);
-      expect(turno.letraObjetivo, partida.opciones.first);
+      expect(turno.inicioObjetivo, partida.opciones.first);
       expect(turno.vidas, {a: 3, b: 3});
     });
 
@@ -133,42 +141,93 @@ void main() {
     });
   });
 
-  group('tiempo por turno (JR-09)', () {
-    test('baja 1 s cada 5 palabras, con mínimo de 8 s', () {
+  group('etapas (JR-09)', () {
+    test('letras y segundos de cada palabra, por etapa', () {
       const configuracion = ConfiguracionPartida();
-      for (final (aceptadas, segundos) in [
-        (0, 20), (4, 20), (5, 19), (9, 19), (10, 18), //
-        (55, 9), (59, 9), (60, 8), (65, 8), (500, 8),
+      for (final (numero, etapa, letras, segundos) in [
+        (1, 0, 1, 15), (10, 0, 1, 15), //
+        (11, 1, 2, 15), (20, 1, 2, 15),
+        (21, 2, 2, 12), (30, 2, 2, 12),
+        (31, 3, 3, 12), (35, 3, 3, 12), (36, 3, 3, 11), (41, 3, 3, 10),
+        (46, 3, 3, 9), (50, 3, 3, 9), (51, 3, 3, 8), (56, 3, 3, 8),
+        (500, 3, 3, 8),
       ]) {
+        // Al jugar la palabra N ya hay N - 1 aceptadas.
+        final aceptadas = numero - 1;
+        expect(configuracion.indiceDeEtapa(aceptadas), etapa,
+            reason: 'palabra $numero');
+        expect(configuracion.etapa(aceptadas).letras, letras,
+            reason: 'palabra $numero');
         expect(configuracion.tiempoDeTurno(aceptadas).inSeconds, segundos,
-            reason: '$aceptadas palabras');
+            reason: 'palabra $numero');
       }
     });
 
+    int segundos(Partida partida) =>
+        (partida.deadlineMs! - partida.ultimaEscrituraMs) ~/ 1000;
+
     test('cuenta las palabras de los dos jugadores', () {
-      final cuatro = jugarVarias(elegir(iniciar()), 4);
-      expect(cuatro.deadlineMs! - cuatro.ultimaEscrituraMs, 20000);
-      final cinco = jugarAlgo(cuatro);
-      expect(cinco.deadlineMs! - cinco.ultimaEscrituraMs, 19000);
+      final diecinueve = jugarVarias(elegir(iniciar()), 19);
+      expect(segundos(diecinueve), 15);
+      expect(segundos(jugarAlgo(diecinueve)), 12);
     });
 
-    test('perder una vida no reinicia la cuenta', () {
-      final partida = perderVida(jugarVarias(elegir(iniciar()), 5));
+    test('perder una vida no baja de etapa', () {
+      final partida = perderVida(jugarVarias(elegir(iniciar()), 20));
       expect(partida.vidas.values, contains(2));
-      expect(partida.deadlineMs! - partida.ultimaEscrituraMs, 19000);
+      expect(segundos(partida), 12);
+    });
+  });
+
+  group('letras que se piden (JR-06, JR-07)', () {
+    test('1 letra hasta la palabra 10 y 2 desde la 11', () {
+      var partida = elegir(iniciar());
+      for (var numero = 1; numero <= 30; numero++) {
+        expect(partida.inicioObjetivo, hasLength(numero <= 10 ? 1 : 2),
+            reason: 'palabra $numero');
+        final palabra = partida.palabras.lastOrNull?.palabra;
+        if (palabra != null) {
+          expect(palabra, endsWith(partida.inicioObjetivo!));
+        }
+        partida = jugarAlgo(partida);
+      }
+    });
+
+    test('después de perder una vida se responde con la letra elegida', () {
+      final partida = perderVida(jugarVarias(elegir(iniciar()), 14));
+      expect(partida.inicioObjetivo, hasLength(1));
+      expect(jugarAlgo(partida).inicioObjetivo, hasLength(2));
+    });
+
+    test('3 letras desde la 31, si hay 15 palabras con ellas', () {
+      final partida = jugarVarias(elegir(iniciar()), 30);
+      expect(partida.configuracion.etapa(30).letras, 3);
+      // Con cada inicio de 3 letras hay 7 palabras como máximo.
+      expect(partida.inicioObjetivo, hasLength(2));
+      final larga = Partida.iniciar(
+        diccionario: DiccionarioEnMemoria([
+          'aaa', for (final l in alfabeto) 'aaa$l', //
+        ]),
+        primerTurno: a,
+        ahoraMs: inicio,
+        configuracion: const ConfiguracionPartida(etapas: [
+          Etapa(desde: 1, letras: 3, tiempo: Duration(seconds: 12)),
+        ]),
+      );
+      expect(jugar(elegir(larga), 'aaa').inicioObjetivo, 'aaa');
     });
   });
 
   group('límite del turno (JR-10)', () {
-    for (final (margen, corte) in [(0, 20000), (1000, 21000)]) {
+    for (final (margen, corte) in [(0, 15000), (1000, 16000)]) {
       test('con margen de $margen ms, nunca valen las dos acciones ni ninguna',
           () {
         final turno = elegir(iniciar(
             configuracion:
                 ConfiguracionPartida(margen: Duration(milliseconds: margen))));
-        final palabra = '${turno.letraObjetivo}aa';
+        final palabra = '${turno.inicioObjetivo}aa';
         // El margen no cambia lo que muestra la cuenta en pantalla.
-        expect(turno.deadlineMs, inicio + 20000);
+        expect(turno.deadlineMs, inicio + 15000);
         for (final (transcurrido, vale) in [
           (0, true), (corte - 1, true), (corte, false), (corte + 1, false), //
         ]) {
@@ -209,11 +268,11 @@ void main() {
       var partida =
           aceptada(eleccion.elegirLetra('l', ahoraMs: inicio));
       partida = jugar(partida, 'Lupita');
-      expect(partida.letraObjetivo, 'a');
+      expect(partida.inicioObjetivo, 'a');
       partida = jugar(partida, 'apple');
-      expect(partida.letraObjetivo, 'e');
+      expect(partida.inicioObjetivo, 'e');
       partida = jugar(partida, 'español');
-      expect(partida.letraObjetivo, 'l');
+      expect(partida.inicioObjetivo, 'l');
       expect(partida.turnoDe, b);
       expect([for (final j in partida.palabras) (j.jugador, j.palabra)],
           [(a, 'lupita'), (b, 'apple'), (a, 'español')]);
@@ -225,8 +284,8 @@ void main() {
     test('JR-08: tras un rechazo se puede reintentar con el mismo reloj', () {
       final turno = elegir(iniciar());
       final rechazo = turno.jugar('zzz', ahoraMs: inicio + 1000);
-      expect((rechazo as JugadaRechazada).motivo, MotivoRechazo.letraIncorrecta);
-      expect(turno.jugar('${turno.letraObjetivo}aa', ahoraMs: inicio + 19999),
+      expect((rechazo as JugadaRechazada).motivo, MotivoRechazo.inicioIncorrecto);
+      expect(turno.jugar('${turno.inicioObjetivo}aa', ahoraMs: inicio + 14999),
           isA<AccionAceptada>());
     });
 
@@ -242,7 +301,7 @@ void main() {
       final siguiente = jugar(turno, 'aaz');
       expect(siguiente.semilla.ultimaEscrituraMs, turno.ultimaEscrituraMs);
       expect(siguiente.semilla.seq, turno.seq);
-      expect(siguiente.letraObjetivo,
+      expect(siguiente.inicioObjetivo,
           letraDeRespaldo(siguiente.semilla, ['a', 'b']));
     });
   });
@@ -250,20 +309,20 @@ void main() {
   group('vidas (JR-11, JR-12)', () {
     test('quien pierde una vida elige la letra que le toca al rival', () {
       final turno = elegir(iniciar());
-      final vencida = turno.vencerTiempo(ahoraMs: inicio + 20000);
+      final vencida = turno.vencerTiempo(ahoraMs: inicio + 15000);
       expect(vencida.estado, EstadoPartida.eligiendoLetra);
       expect(vencida.vidas, {a: 2, b: 3});
       expect(vencida.eligeLetra, a);
       expect(vencida.turnoDe, b);
-      expect(vencida.pickDeadlineMs, inicio + 28000);
+      expect(vencida.pickDeadlineMs, inicio + 23000);
       expect(vencida.semilla.ultimaEscrituraMs, turno.ultimaEscrituraMs);
       expect(vencida.semilla.seq, turno.seq);
     });
 
     test('las palabras usadas siguen usadas después de reiniciar la cadena', () {
       final turno = elegir(iniciar());
-      final palabra = '${turno.letraObjetivo}${turno.letraObjetivo}'
-          '${turno.letraObjetivo}';
+      final palabra = '${turno.inicioObjetivo}${turno.inicioObjetivo}'
+          '${turno.inicioObjetivo}';
       final vencida = jugar(turno, palabra);
       final reinicio =
           vencida.vencerTiempo(ahoraMs: vencida.deadlineMs!);
@@ -318,8 +377,8 @@ void main() {
 
     test('con las mismas vidas es empate', () {
       final turno = elegir(iniciar(
-          diccionario: DiccionarioEnMemoria(palabrasCon('a', 'b', 5))));
-      final fin = jugar(turno, 'aab');
+          diccionario: DiccionarioEnMemoria(['ab'])));
+      final fin = jugar(turno, 'ab');
       expect(fin.estado, EstadoPartida.terminada);
       expect(fin.desenlace!.motivo, MotivoFin.sinLetrasViables);
       expect(fin.desenlace!.ganador, isNull);
@@ -328,16 +387,16 @@ void main() {
 
     test('gana quien tenga más vidas, aunque el rival jugara la última', () {
       final partida = perderVida(elegir(iniciar(
-          diccionario: DiccionarioEnMemoria(palabrasCon('a', 'b', 5)))));
+          diccionario: DiccionarioEnMemoria(['ab']))));
       expect(partida.vidas, {a: 2, b: 3});
-      final fin = jugar(partida, 'aab');
+      final fin = jugar(partida, 'ab');
       expect(fin.palabras.single.jugador, b);
       expect(fin.desenlace!.motivo, MotivoFin.sinLetrasViables);
       expect(fin.desenlace!.ganador, b);
     });
 
     test('un diccionario sin letras viables termina en empate al iniciar', () {
-      final partida = iniciar(diccionario: DiccionarioEnMemoria(['sol']));
+      final partida = iniciar(diccionario: DiccionarioEnMemoria([]));
       expect(partida.estado, EstadoPartida.terminada);
       expect(partida.desenlace!.motivo, MotivoFin.sinLetrasViables);
       expect(partida.desenlace!.ganador, isNull);
@@ -352,7 +411,7 @@ void main() {
           .elegirLetra(eleccion.opciones.first, ahoraMs: inicio + 10));
       expect((turno.seq, turno.ultimaEscrituraMs), (2, inicio + 10));
       final jugada = aceptada(
-          turno.jugar('${turno.letraObjetivo}aa', ahoraMs: inicio + 20));
+          turno.jugar('${turno.inicioObjetivo}aa', ahoraMs: inicio + 20));
       expect((jugada.seq, jugada.ultimaEscrituraMs), (3, inicio + 20));
       final vencida = jugada.vencerTiempo(ahoraMs: jugada.deadlineMs!);
       expect((vencida.seq, vencida.ultimaEscrituraMs), (4, jugada.deadlineMs));

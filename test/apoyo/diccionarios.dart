@@ -36,19 +36,21 @@ DiccionarioCompacto diccionarioDePartida() =>
 
 /// Un bot que juega con [diccionarioDePartida], siempre igual con la misma
 /// [semilla]. [fallo] es la probabilidad de que se le acabe el tiempo.
-Bot botDePrueba({
-  double fallo = 0,
-  int semilla = 1,
-  NivelBot nivel = NivelBot.facil,
-}) => Bot(
-  nivel: nivel,
+Bot botDePrueba({double fallo = 0, int semilla = 1}) => Bot(
   comunes: ListaComun(
     codificarListaComun({for (final p in _palabras) p: 1}, version: 1),
   ),
   diccionario: diccionarioDePartida(),
   configuracion: ConfiguracionBot(
-    falloConTurnoLargo: fallo,
-    falloConTurnoCorto: fallo,
+    etapas: [EtapaBot(fallo: fallo, rango: 1, candidatas: 1)],
   ),
   azar: Random(semilla),
 );
+
+/// Las 256 palabras de 4 letras con a, c, e y n: 16 con cada inicio de 2 letras.
+final palabrasDeVariasLetras = [
+  for (final a in 'acen'.split(''))
+    for (final b in 'acen'.split(''))
+      for (final c in 'acen'.split(''))
+        for (final d in 'acen'.split('')) '$a$b$c$d',
+];

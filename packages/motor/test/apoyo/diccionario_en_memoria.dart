@@ -22,6 +22,6 @@ class DiccionarioEnMemoria implements Diccionario {
   bool contiene(String palabra) => _palabras.contains(palabra);
 
   @override
-  int contarPorInicial(String letra) =>
+  int contarPorInicio(String letra) =>
       _palabras.where((palabra) => palabra.startsWith(letra)).length;
 }

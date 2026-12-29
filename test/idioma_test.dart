@@ -80,7 +80,7 @@ void main() {
       expect(
         validarPalabra(
           entrada: palabra,
-          letraObjetivo: normalizar(palabra)![0],
+          inicioObjetivo: normalizar(palabra)![0],
           diccionario: diccionario,
           usadas: const {},
         ),
