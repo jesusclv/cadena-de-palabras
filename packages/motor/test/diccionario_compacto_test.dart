@@ -37,12 +37,17 @@ void main() {
 
     test('JR-07: cuenta igual que el diccionario en memoria', () {
       final enMemoria = DiccionarioEnMemoria(palabras);
-      for (final letra in alfabeto) {
-        expect(diccionario.contarPorInicial(letra),
-            enMemoria.contarPorInicial(letra),
-            reason: letra);
+      for (final inicio in [
+        ...alfabeto,
+        for (final palabra in palabras)
+          for (var n = 2; n <= palabra.length; n++) palabra.substring(0, n),
+        'zz', 'ñz', 'casasa', 'aña', //
+      ]) {
+        expect(diccionario.contarPorInicio(inicio),
+            enMemoria.contarPorInicio(inicio),
+            reason: inicio);
       }
-      expect(() => diccionario.contarPorInicial('ab'), throwsArgumentError);
+      expect(() => diccionario.contarPorInicio(''), throwsArgumentError);
     });
 
     test('lee una vista que no empieza en una posición múltiplo de 4', () {
@@ -50,14 +55,14 @@ void main() {
       final corrido = Uint8List(original.length + 1)..setAll(1, original);
       final vista = DiccionarioCompacto(Uint8List.sublistView(corrido, 1));
       expect(vista.contiene('zorro'), isTrue);
-      expect(vista.contarPorInicial('c'), 3);
+      expect(vista.contarPorInicio('c'), 3);
     });
 
     test('admite un diccionario vacío', () {
       final vacio = DiccionarioCompacto(codificar([]));
       expect(vacio.cantidad, 0);
       expect(vacio.contiene('sol'), isFalse);
-      expect(vacio.contarPorInicial('s'), 0);
+      expect(vacio.contarPorInicio('s'), 0);
     });
 
     test('JR-04 a: admite palabras de 1 y 2 letras', () {
@@ -65,8 +70,8 @@ void main() {
       expect(cortas.contiene('a'), isTrue);
       expect(cortas.contiene('an'), isTrue);
       expect(cortas.contiene('n'), isFalse);
-      expect(cortas.contarPorInicial('a'), 3);
-      expect(cortas.contarPorInicial('y'), 1);
+      expect(cortas.contarPorInicio('a'), 3);
+      expect(cortas.contarPorInicio('y'), 1);
     });
 
     test('el mismo contenido produce los mismos bytes, en cualquier orden', () {

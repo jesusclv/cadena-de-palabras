@@ -56,10 +56,6 @@
   "@licenciaCortesia": {
     "description": "Atribución por cortesía. El texto aprobado está en docs/licencias_diccionario.md."
   },
-  "empezar": "Empezar",
-  "@empezar": {
-    "description": "Botón que inicia la partida y su reloj."
-  },
   "palabraCon": "Palabra con {letra}",
   "@palabraCon": {
     "description": "Etiqueta del campo donde se escribe la palabra.",
@@ -160,48 +156,37 @@
   },
   "jugarContraBot": "Jugar contra Leo",
   "@jugarContraBot": {
-    "description": "Botón de la pantalla de inicio y título de la preparación (RF-14)."
-  },
-  "nivelDelBot": "Nivel de Leo",
-  "@nivelDelBot": {
-    "description": "Preparación: elección del nivel (RF-14)."
-  },
-  "nivelFacil": "Fácil",
-  "@nivelFacil": {
-    "description": "Nivel del bot."
-  },
-  "nivelMedio": "Medio",
-  "@nivelMedio": {
-    "description": "Nivel del bot."
-  },
-  "nivelDificil": "Difícil",
-  "@nivelDificil": {
-    "description": "Nivel del bot."
-  },
-  "primeraLetraPersona": "Tú eliges la primera letra y Leo responde. Tienes 8 segundos para elegirla.",
-  "@primeraLetraPersona": {
-    "description": "Preparación, si la persona elige la primera letra (JR-01, JR-02)."
-  },
-  "primeraLetraBot": "Leo elige la primera letra y tú respondes.",
-  "@primeraLetraBot": {
-    "description": "Preparación, si el bot elige la primera letra (JR-01, JR-02)."
+    "description": "Botón de la pantalla de inicio: empieza la partida (RF-14)."
   },
   "tu": "Tú",
   "@tu": {
     "description": "Nombre de la persona en el marcador."
   },
-  "bot": "Leo ({nivel})",
+  "bot": "Leo",
   "@bot": {
-    "description": "Nombre del bot en el marcador. Se llama Leo, por «leer»; la app no usa la palabra «bot» (JR-16).",
-    "placeholders": {
-      "nivel": {
-        "type": "String"
-      }
-    }
+    "description": "Nombre del bot en el marcador. Se llama Leo, por «leer»; la app no usa la palabra «bot» (JR-16)."
   },
   "jugadorAutomatico": "Jugador automático",
   "@jugadorAutomatico": {
     "description": "Lo que TalkBack dice del icono de robot junto al nombre de Leo (JR-16, RNF-14)."
+  },
+  "avisoLetras": "{letras, plural, =2{¡Ahora con 2 letras!} other{¡Ahora con hasta {letras} letras!}}",
+  "@avisoLetras": {
+    "description": "Aviso breve cuando sube el número de letras que se piden (JR-09).",
+    "placeholders": {
+      "letras": {
+        "type": "int"
+      }
+    }
+  },
+  "avisoTiempo": "¡Ahora tienes {segundos} segundos!",
+  "@avisoTiempo": {
+    "description": "Aviso breve cuando baja el tiempo por turno (JR-09).",
+    "placeholders": {
+      "segundos": {
+        "type": "int"
+      }
+    }
   },
   "tuTurno": "Tu turno",
   "@tuTurno": {

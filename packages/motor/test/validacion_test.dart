@@ -13,7 +13,7 @@ void main() {
           [Set<String> usadas = const {}]) =>
       validarPalabra(
         entrada: entrada,
-        letraObjetivo: letra,
+        inicioObjetivo: letra,
         diccionario: diccionario,
         usadas: usadas,
       );
@@ -55,8 +55,8 @@ void main() {
     });
 
     test('JR-04 c: otra letra inicial, y n no es ñ', () {
-      expect(validar('sol', 'a'), rechaza(MotivoRechazo.letraIncorrecta));
-      expect(validar('ñandú', 'n'), rechaza(MotivoRechazo.letraIncorrecta));
+      expect(validar('sol', 'a'), rechaza(MotivoRechazo.inicioIncorrecto));
+      expect(validar('ñandú', 'n'), rechaza(MotivoRechazo.inicioIncorrecto));
     });
 
     test('JR-04 d: palabras que no están en el diccionario', () {
@@ -75,12 +75,22 @@ void main() {
 
   test('si fallan varias condiciones, informa la primera', () {
     expect(validar('x1', 's'), rechaza(MotivoRechazo.caracteresInvalidos));
-    expect(validar('xyz', 's'), rechaza(MotivoRechazo.letraIncorrecta));
-    expect(validar('sol', 'a', {'sol'}), rechaza(MotivoRechazo.letraIncorrecta));
+    expect(validar('xyz', 's'), rechaza(MotivoRechazo.inicioIncorrecto));
+    expect(validar('sol', 'a', {'sol'}), rechaza(MotivoRechazo.inicioIncorrecto));
   });
 
-  test('rechaza una letra objetivo fuera del alfabeto', () {
+  test('pide varias letras; ignora los acentos, pero la ñ es otra letra', () {
+    expect(validar('Lupita', 'lup'), acepta('lupita'));
+    expect(validar('ESPAÑÓL', 'esp'), acepta('español'));
+    expect(validar('ANIMAL', 'an'), acepta('animal'));
+    expect(validar('animal', 'ap'), rechaza(MotivoRechazo.inicioIncorrecto));
+    expect(validar('año', 'an'), rechaza(MotivoRechazo.inicioIncorrecto));
+    expect(validar('ano', 'añ'), rechaza(MotivoRechazo.inicioIncorrecto));
+  });
+
+  test('rechaza un inicio sin normalizar o vacío', () {
     expect(() => validar('sol', 'S'), throwsArgumentError);
+    expect(() => validar('sol', 'só'), throwsArgumentError);
     expect(() => validar('sol', ''), throwsArgumentError);
   });
 }

@@ -1,15 +1,45 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:motor/motor.dart';
 
 import '../diccionario/carga_diccionario.dart';
 import '../l10n/textos.dart';
-import '../partida/pantalla_preparacion.dart';
+import '../partida/pantalla_partida.dart';
 
 /// Primera pantalla. Los retos y el rival al azar llegan con RF-08.
 class PantallaInicio extends StatelessWidget {
   final CargaDiccionario carga;
 
   const PantallaInicio({super.key, required this.carga});
+
+  /// Empieza una partida contra el bot y, si la persona lo pide al terminar,
+  /// otra (RF-14).
+  Future<void> _jugar(
+    NavigatorState navegador,
+    Diccionarios diccionarios,
+  ) async {
+    bool? otraVez;
+    do {
+      otraVez = await navegador.push<bool>(
+        MaterialPageRoute(
+          builder: (_) => PantallaPartida(
+            diccionario: diccionarios.completo,
+            bot: Bot(
+              comunes: diccionarios.comunes,
+              diccionario: diccionarios.completo,
+            ),
+            // El sorteo no tiene que coincidir con el servidor: es una partida
+            // local (JR-01).
+            primerTurno:
+                Jugador.values[Random().nextInt(Jugador.values.length)],
+          ),
+        ),
+      );
+    } while ((otraVez ?? false) && navegador.mounted);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,13 +70,9 @@ class PantallaInicio extends StatelessWidget {
                   listenable: carga,
                   builder: (context, _) => FilledButton.icon(
                     onPressed: switch (carga.estado) {
-                      CargaLista(:final diccionarios) =>
-                        () => Navigator.of(context).push<void>(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                PantallaPreparacion(diccionarios: diccionarios),
-                          ),
-                        ),
+                      CargaLista(:final diccionarios) => () => unawaited(
+                        _jugar(Navigator.of(context), diccionarios),
+                      ),
                       _ => null,
                     },
                     icon: const HugeIcon(icon: HugeIcons.strokeRoundedRobot01),

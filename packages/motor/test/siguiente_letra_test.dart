@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 import 'apoyo/diccionario_en_memoria.dart';
 
-/// JR-06 y JR-07: siguiente letra objetivo.
+/// JR-06 y JR-07: con qué debe empezar la siguiente palabra.
 void main() {
   // Primera salida del generador con esta semilla: 1144304738
   // (test_vectors/jr18.json, "semilla en cero, todas las letras").
@@ -19,18 +19,18 @@ void main() {
         ...palabrasCon('z', 5), ...palabrasCon('ñ', 5), //
         ...palabrasCon('n', 4), ...palabrasCon('b', 6),
       ]);
-      expect(letrasViables(diccionario: diccionario, usadas: {}), ['b', 'ñ', 'z']);
+      expect(letrasViables(diccionario: diccionario, usadas: {}, umbral: 5), ['b', 'ñ', 'z']);
     });
 
     test('descuenta las usadas', () {
       final diccionario =
           DiccionarioEnMemoria([...palabrasCon('b', 6), ...palabrasCon('c', 5)]);
-      expect(letrasViables(diccionario: diccionario, usadas: {'baa', 'caa'}), ['b']);
+      expect(letrasViables(diccionario: diccionario, usadas: {'baa', 'caa'}, umbral: 5), ['b']);
     });
 
     test('no descuenta usadas que no están en el diccionario', () {
       final diccionario = DiccionarioEnMemoria(palabrasCon('b', 5));
-      expect(letrasViables(diccionario: diccionario, usadas: {'bzzz'}), ['b']);
+      expect(letrasViables(diccionario: diccionario, usadas: {'bzzz'}, umbral: 5), ['b']);
     });
 
     test('RF-34: el umbral se puede cambiar', () {
@@ -41,14 +41,17 @@ void main() {
     });
   });
 
-  group('siguienteLetra', () {
+  group('siguienteInicio con 1 letra', () {
     String? siguiente(String palabra, Diccionario diccionario,
             [Set<String> usadas = const {}]) =>
-        siguienteLetra(
+        siguienteInicio(
           palabra: palabra,
+          letras: 1,
           diccionario: diccionario,
           usadas: usadas,
           semilla: semilla,
+          minimoConVarias: 15,
+          umbral: 5,
         );
 
     test('JR-06: es la última letra si es viable', () {
@@ -69,7 +72,7 @@ void main() {
       for (final (entrada, esperada) in [('Lupita', 'a'), ('apple', 'e'), ('español', 'l')]) {
         final resultado = validarPalabra(
           entrada: entrada,
-          letraObjetivo: letra,
+          inicioObjetivo: letra,
           diccionario: diccionario,
           usadas: usadas,
         );
@@ -107,11 +110,13 @@ void main() {
     test('RF-34: respeta el umbral indicado', () {
       final diccionario = DiccionarioEnMemoria(['sol', 'luz']);
       expect(
-        siguienteLetra(
+        siguienteInicio(
           palabra: 'sol',
+          letras: 1,
           diccionario: diccionario,
           usadas: {},
           semilla: semilla,
+          minimoConVarias: 15,
           umbral: 1,
         ),
         'l',
@@ -122,6 +127,62 @@ void main() {
       final diccionario = DiccionarioEnMemoria(['sol']);
       expect(() => siguiente('', diccionario), throwsArgumentError);
       expect(() => siguiente('SOL', diccionario), throwsArgumentError);
+    });
+  });
+
+  group('siguienteInicio con varias letras (JR-06, JR-07)', () {
+    /// [cantidad] palabras inventadas que empiezan con [inicio].
+    List<String> con(String inicio, int cantidad) =>
+        [for (var i = 0; i < cantidad; i++) '$inicio${alfabeto[i]}z'];
+
+    String? siguiente(String palabra, int letras, List<String> palabras,
+            {Set<String> usadas = const {}}) =>
+        siguienteInicio(
+          palabra: palabra,
+          letras: letras,
+          diccionario: DiccionarioEnMemoria(palabras),
+          usadas: usadas,
+          semilla: semilla,
+          minimoConVarias: 15,
+          umbral: 1,
+        );
+
+    test('pide las últimas 2 o 3 letras si hay 15 palabras sin usar', () {
+      final palabras = [...con('asa', 15), ...con('sa', 15)];
+      expect(siguiente('casa', 3, palabras), 'asa');
+      expect(siguiente('casa', 2, palabras), 'sa');
+      expect(siguiente('casa', 1, palabras), 'a');
+    });
+
+    test('con 14 pide una letra menos: de 3 a 2 y de 2 a 1', () {
+      expect(siguiente('casa', 3, [...con('asa', 14), ...con('sa', 15)]), 'sa');
+      expect(siguiente('casa', 3, [...con('asa', 14), ...con('sa', 14)]), 'a');
+      expect(siguiente('casa', 2, [...con('sa', 14), 'ala']), 'a');
+    });
+
+    test('las usadas no cuentan, tampoco la recién jugada', () {
+      final palabras = [...con('sa', 15), 'ala'];
+      expect(siguiente('casa', 2, palabras), 'sa');
+      expect(siguiente('casa', 2, palabras, usadas: {palabras.first}), 'a');
+      // «sasa» empieza y termina con sa: al jugarla quedan 14.
+      expect(siguiente('sasa', 2, [...con('sa', 14), 'sasa', 'ala']), 'a');
+    });
+
+    test('con 1 letra basta una palabra', () {
+      expect(siguiente('casa', 3, ['ala']), 'a');
+      expect(siguiente('casa', 3, ['ala', 'bola'], usadas: {'ala'}), 'b');
+    });
+
+    test('una palabra corta no puede pedir más letras de las que tiene', () {
+      expect(siguiente('yo', 3, con('yo', 15)), 'yo');
+      expect(siguiente('y', 3, con('y', 2)), 'y');
+    });
+
+    test('la ñ es distinta de la n (JR-03)', () {
+      final palabras = [...con('no', 15), ...con('ño', 14), 'oso'];
+      expect(siguiente('año', 2, palabras), 'o');
+      expect(siguiente('mano', 2, palabras), 'no');
+      expect(siguiente('año', 2, [...palabras, 'ñoño']), 'ño');
     });
   });
 }

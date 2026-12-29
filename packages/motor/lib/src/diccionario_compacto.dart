@@ -27,8 +27,8 @@ import 'normalizacion.dart';
 /// Versión del formato que escriben y leen estas funciones.
 const int formatoCompacto = 3;
 
-/// Rangos de frecuencia de la lista común, uno por nivel del bot (JR-16). El 1
-/// tiene las palabras más frecuentes.
+/// Rangos de frecuencia de la lista común (JR-16). El 1 tiene las palabras más
+/// frecuentes.
 const int rangosDeFrecuencia = 3;
 
 /// Letras que tiene, como mínimo, una palabra de la lista común: el bot y las
@@ -62,8 +62,8 @@ class DiccionarioCompacto implements Diccionario {
   bool contiene(String palabra) => _bloque.indiceDe(palabra) != null;
 
   @override
-  int contarPorInicial(String letra) {
-    final (desde, hasta) = _bloque.rangoDeInicial(letra);
+  int contarPorInicio(String inicio) {
+    final (desde, hasta) = _bloque.rangoDeInicio(inicio);
     return hasta - desde;
   }
 }
@@ -93,9 +93,9 @@ class ListaComun {
     return indice == null ? null : _bloque.rango(indice);
   }
 
-  /// Las palabras que empiezan con [letra] y tienen ese [rango].
-  Iterable<String> palabrasCon(String letra, {required int rango}) sync* {
-    final (desde, hasta) = _bloque.rangoDeInicial(letra);
+  /// Las palabras que empiezan con [inicio] y tienen ese [rango].
+  Iterable<String> palabrasCon(String inicio, {required int rango}) sync* {
+    final (desde, hasta) = _bloque.rangoDeInicio(inicio);
     for (var i = desde; i < hasta; i++) {
       if (_bloque.rango(i) == rango) yield _bloque.palabra(i);
     }
@@ -214,14 +214,15 @@ class _Bloque {
     return indice < cantidad && _comparar(indice, codigos) == 0 ? indice : null;
   }
 
-  /// Primera palabra que empieza con [letra] y primera que ya no: dos
+  /// Primera palabra que empieza con [inicio] y primera que ya no: dos
   /// búsquedas binarias (JR-07).
-  (int, int) rangoDeInicial(String letra) {
-    if (letra.length != 1) {
-      throw ArgumentError.value(letra, 'letra', 'debe ser una sola letra');
+  (int, int) rangoDeInicio(String inicio) {
+    if (inicio.isEmpty) {
+      throw ArgumentError.value(inicio, 'inicio', 'está vacío');
     }
-    final codigo = letra.codeUnitAt(0);
-    return (_primeraDesde([codigo]), _primeraDesde([codigo + 1]));
+    final codigos = inicio.codeUnits;
+    final siguiente = [...codigos]..last += 1;
+    return (_primeraDesde(codigos), _primeraDesde(siguiente));
   }
 
   /// Búsqueda binaria: índice de la primera palabra mayor o igual a [codigos].

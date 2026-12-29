@@ -24,6 +24,9 @@ class ControladorPartida extends ChangeNotifier {
   String? _palabraDelBot;
   bool _enPausa = false;
 
+  /// Hasta cuándo se ve el aviso de la etapa nueva.
+  int _avisoHastaMs = 0;
+
   /// Lo que hará el bot y cuándo, si le toca y no va a fallar.
   (DecisionBot, int)? _accionDelBot;
 
@@ -62,6 +65,17 @@ class ControladorPartida extends ChangeNotifier {
   /// La palabra que acaba de jugar el bot, durante el turno de la persona. Es
   /// `null` si la cadena se reinició.
   String? get palabraDelBot => _palabraDelBot;
+
+  /// La etapa que acaba de empezar y la anterior, mientras dura el aviso (JR-09).
+  ({Etapa nueva, Etapa anterior})? get cambioDeEtapa {
+    if (_ahoraMs >= _avisoHastaMs || terminada || enPausa) return null;
+    final configuracion = _partida.configuracion;
+    final indice = configuracion.indiceDeEtapa(_partida.palabras.length);
+    return (
+      nueva: configuracion.etapas[indice],
+      anterior: configuracion.etapas[indice - 1],
+    );
+  }
 
   /// Quién debe actuar: elegir letra o responder.
   Jugador get activo => _partida.estado == EstadoPartida.eligiendoLetra
@@ -185,6 +199,13 @@ class ControladorPartida extends ChangeNotifier {
   }
 
   void _cambiar(Partida partida) {
+    final configuracion = partida.configuracion;
+    if (configuracion.indiceDeEtapa(partida.palabras.length) >
+        configuracion.indiceDeEtapa(_partida.palabras.length)) {
+      _avisoHastaMs =
+          partida.ultimaEscrituraMs +
+          configuracion.duracionDelAviso.inMilliseconds;
+    }
     _partida = partida;
     _rechazo = null;
     _palabraDelBot = null;
@@ -213,8 +234,8 @@ class ControladorPartida extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Despierta cuando actúa el bot o cambia el segundo que se ve, que incluye
-  /// el límite.
+  /// Despierta cuando actúa el bot, se quita el aviso de etapa o cambia el
+  /// segundo que se ve, que incluye el límite.
   void _programar() {
     _temporizador?.cancel();
     if (terminada || enPausa) return;
@@ -224,6 +245,8 @@ class ControladorPartida extends ChangeNotifier {
         when cuandoMs - _ahoraMs < esperaMs) {
       esperaMs = cuandoMs - _ahoraMs;
     }
+    final avisoMs = _avisoHastaMs - _ahoraMs;
+    if (avisoMs > 0 && avisoMs < esperaMs) esperaMs = avisoMs;
     _temporizador = Timer(Duration(milliseconds: esperaMs), _despertar);
   }
 

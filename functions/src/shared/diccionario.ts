@@ -54,13 +54,17 @@ export class DiccionarioCompacto {
     return indice < this.cantidad && this.comparar(indice, codigos) === 0;
   }
 
-  /** Cuántas palabras empiezan con `letra`: dos búsquedas binarias (JR-07). */
-  contarPorInicial(letra: string): number {
-    if (letra.length !== 1) {
-      throw new RangeError(`"${letra}" debe ser una sola letra`);
+  /**
+   * Cuántas palabras empiezan con `inicio`, que tiene una letra o más: dos
+   * búsquedas binarias (JR-07).
+   */
+  contarPorInicio(inicio: string): number {
+    if (inicio.length === 0) {
+      throw new RangeError("El inicio está vacío");
     }
-    const codigo = letra.charCodeAt(0);
-    return this.primeraDesde([codigo + 1]) - this.primeraDesde([codigo]);
+    const codigos = codigosDe(inicio);
+    const siguiente = [...codigos.slice(0, -1), codigos[codigos.length - 1]! + 1];
+    return this.primeraDesde(siguiente) - this.primeraDesde(codigos);
   }
 
   private posicion(indice: number): number {

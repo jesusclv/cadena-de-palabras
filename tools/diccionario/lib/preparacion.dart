@@ -210,14 +210,23 @@ String vectoresDelDiccionario(Set<String> palabras,
     for (final lista in porLetra.values)
       if (lista.isNotEmpty) ...[lista.first, lista[lista.length ~/ 2], lista.last],
   };
+  // Las 27 letras y las 2 y 3 primeras letras de cada caso (JR-07).
+  final inicios = {
+    ...alfabeto,
+    for (final caso in casos)
+      if (normalizar(caso) == caso)
+        for (var n = 2; n <= 3 && n <= caso.length; n++) caso.substring(0, n),
+  };
   return '${const JsonEncoder.withIndent('  ').convert({
         'nota': 'Generado por tools/diccionario/bin/preparar.dart. '
             'No se edita a mano.',
         'version': version,
         'cantidad': palabras.length,
-        'porInicial': {
-          for (final MapEntry(key: letra, value: lista) in porLetra.entries)
-            letra: lista.length,
+        'porInicio': {
+          for (final inicio in inicios)
+            inicio: porLetra[inicio[0]]!
+                .where((palabra) => palabra.startsWith(inicio))
+                .length,
         },
         'palabras': {
           for (final palabra in casos) palabra: palabras.contains(palabra),

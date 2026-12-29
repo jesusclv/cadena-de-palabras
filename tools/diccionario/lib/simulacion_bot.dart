@@ -1,146 +1,170 @@
-/// Partidas simuladas contra el bot, para calibrar sus niveles (JR-16, RF-34).
+/// Partidas simuladas contra el bot, para calibrar sus etapas (JR-16, RF-34).
 library;
 
 import 'dart:math';
 
 import 'package:motor/motor.dart';
 
-/// Un jugador simulado. Falla los turnos con las mismas reglas que el bot: la
-/// probabilidad crece en línea recta conforme el turno se acorta (JR-09). Son
-/// supuestos, no datos de jugadores reales.
+/// Un jugador simulado. Son supuestos, no datos de jugadores reales.
+///
+/// Falla más conforme el turno se acorta, en línea recta entre 20 y 8 s, y
+/// conforme conoce menos palabras con el inicio que se pide.
 enum Persona {
   novata(0.10, 0.30),
   promedio(0.05, 0.15),
-  experta(0.02, 0.06),
-  nuncaFalla(0, 0);
+  experta(0.02, 0.06);
 
-  final double falloConTurnoLargo;
-  final double falloConTurnoCorto;
+  final double falloEn20s;
+  final double falloEn8s;
 
-  const Persona(this.falloConTurnoLargo, this.falloConTurnoCorto);
+  const Persona(this.falloEn20s, this.falloEn8s);
 
-  double probabilidadDeFallo(Duration turno) => ConfiguracionBot(
-          falloConTurnoLargo: falloConTurnoLargo,
-          falloConTurnoCorto: falloConTurnoCorto)
-      .probabilidadDeFallo(turno, ConfiguracionPartida.contraBot);
+  /// Con una sola palabra conocida falla la mitad de las veces; con 10, el 9 %.
+  double probabilidadDeFallo(Duration turno, int conocidas) {
+    final avance = ((20000 - turno.inMilliseconds) / 12000).clamp(0.0, 1.0);
+    final porTiempo = falloEn20s + (falloEn8s - falloEn20s) * avance;
+    return porTiempo + (1 - porTiempo) / (1 + conocidas);
+  }
 }
 
-/// Lo que pasó en varias partidas de un nivel.
+/// Lo que pasó en una etapa.
+final class ResumenEtapa {
+  /// Turnos en que el bot tuvo que responder.
+  int turnos = 0;
+
+  /// Los que perdió por cualquier motivo.
+  int fallos = 0;
+
+  /// Los que perdió porque a la lista común no le quedaban palabras con ese
+  /// inicio.
+  int sinPalabras = 0;
+
+  /// Turnos de los dos jugadores según cuántas letras se pidieron.
+  final Map<int, int> porLetras = {};
+
+  /// Turnos de la persona, y palabras comunes sin usar que tenía en total.
+  int turnosDeLaPersona = 0;
+  int comunesParaLaPersona = 0;
+
+  double get tasaDeFallo => fallos / turnos;
+  double get tasaSinPalabras => sinPalabras / turnos;
+  double get comunesPorTurno => comunesParaLaPersona / turnosDeLaPersona;
+}
+
+/// Lo que pasó en varias partidas.
 final class ResumenBot {
   int partidas = 0;
 
   /// Partidas que ganó la persona.
   int ganadas = 0;
 
-  /// Veces que al bot no le quedaban palabras comunes para la letra.
-  int sinPalabras = 0;
-
   /// Palabras y minutos de cada partida, de menor a mayor.
   final List<int> palabras = [];
   final List<double> minutos = [];
 
-  /// Palabras sin usar de la letra que dejó al rival con cada palabra.
-  int sinUsarTrasPalabra = 0;
-  int letrasTrasPalabra = 0;
-
-  /// Lo mismo cuando eligió entre las 4 letras (JR-02).
-  int sinUsarAlElegir = 0;
-  int letrasElegidas = 0;
+  final List<ResumenEtapa> etapas = [
+    for (final _ in ConfiguracionPartida.contraBot.etapas) ResumenEtapa(),
+  ];
 
   double get tasaDeLaPersona => ganadas / partidas;
-  double get sinPalabrasPorPartida => sinPalabras / partidas;
   int get palabrasMediana => palabras[partidas ~/ 2];
   double get minutosMediana => minutos[partidas ~/ 2];
-  double get promedioTrasPalabra => sinUsarTrasPalabra / letrasTrasPalabra;
-  double get promedioAlElegir => sinUsarAlElegir / letrasElegidas;
 }
 
-/// Las palabras de [diccionario] que terminan en cada letra, por inicial: con
-/// ellas una persona intenta dejarle siempre la misma letra al bot.
-Map<String, Map<String, List<String>>> palabrasPorFinal(
-    DiccionarioCompacto diccionario) {
-  final porFinal = {
-    for (final ultima in alfabeto)
-      ultima: {for (final inicial in alfabeto) inicial: <String>[]},
-  };
+/// Las palabras de [diccionario] que empiezan con cada letra.
+Map<String, List<String>> palabrasPorInicial(DiccionarioCompacto diccionario) {
+  final porInicial = {for (final letra in alfabeto) letra: <String>[]};
   for (final palabra in diccionario.palabras) {
-    porFinal[palabra[palabra.length - 1]]![palabra[0]]!.add(palabra);
+    porInicial[palabra[0]]!.add(palabra);
   }
-  return porFinal;
+  return porInicial;
 }
 
 /// Juega [partidas] contra [persona], que tarda entre 2.5 s y el 75 % de su
-/// tiempo y juega al azar palabras de los rangos 1 y 2. [semilla] las hace
-/// repetibles.
+/// tiempo y juega al azar palabras comunes de los rangos 1 y 2; si no hay, del
+/// 3. [semilla] las hace repetibles.
 ///
-/// Con [truco], las palabras de una letra en [palabrasPorFinal], la persona
-/// siempre le deja esa letra al bot si puede. Conoce el diccionario completo,
-/// así que es el peor caso. [letraDelTruco] es la que elige cuando se la ofrecen.
+/// Con [truco], el resultado de [palabrasPorInicial], la persona conoce el
+/// diccionario completo y busca siempre una palabra que deje al bot sin palabras
+/// comunes. Es el peor caso: nadie juega así de bien.
 ///
 /// Lanza [StateError] si el bot hace algo que la partida no acepta.
 ResumenBot simularBot({
-  required NivelBot nivel,
   required ListaComun comunes,
   required DiccionarioCompacto diccionario,
   required int partidas,
   Persona persona = Persona.promedio,
-  ConfiguracionBot? configuracion,
+  ConfiguracionBot configuracion = const ConfiguracionBot(),
   Map<String, List<String>>? truco,
-  String? letraDelTruco,
   int semilla = 1,
 }) {
   const yo = Jugador.b;
+  const reglas = ConfiguracionPartida.contraBot;
   final azar = Random(semilla);
   final bot = Bot(
-      nivel: nivel,
       comunes: comunes,
       diccionario: diccionario,
       configuracion: configuracion,
       azar: azar);
-  final todas = {
-    for (final letra in alfabeto)
-      letra: [
-        for (var rango = 1; rango <= rangosDeFrecuencia; rango++)
-          ...comunes.palabrasCon(letra, rango: rango),
-      ],
-  };
-  final deLaPersona = {
-    for (final letra in alfabeto)
-      letra: [
-        for (final rango in [1, 2]) ...comunes.palabrasCon(letra, rango: rango),
-      ],
-  };
 
-  String? alAzar(List<String> lista, Set<String> usadas) {
-    for (var intento = 0; intento < 20 && lista.isNotEmpty; intento++) {
-      final palabra = lista[azar.nextInt(lista.length)];
-      if (!usadas.contains(palabra)) return palabra;
-    }
-    final libres = [
-      for (final palabra in lista)
-        if (!usadas.contains(palabra)) palabra,
+  final guardadas = <(String, int), List<String>>{};
+  List<String> libres(String inicio, int rango, Set<String> usadas) => [
+        for (final palabra in guardadas[(inicio, rango)] ??=
+            comunes.palabrasCon(inicio, rango: rango).toList())
+          if (!usadas.contains(palabra)) palabra,
+      ];
+  int comunesLibres(String inicio, Set<String> usadas) => [
+        for (var rango = 1; rango <= rangosDeFrecuencia; rango++)
+          libres(inicio, rango, usadas).length,
+      ].reduce((a, b) => a + b);
+
+  /// De 300 palabras al azar, la que deja al bot con menos palabras comunes.
+  String? conTruco(Partida partida, Set<String> usadas) {
+    final inicio = partida.inicioObjetivo!;
+    final posibles = [
+      for (final palabra in truco![inicio[0]]!)
+        if (palabra.startsWith(inicio) && !usadas.contains(palabra)) palabra,
     ];
-    return libres.isEmpty ? null : libres[azar.nextInt(libres.length)];
+    String? mejor;
+    var menos = 1 << 30;
+    for (var i = 0; i < 300 && posibles.isNotEmpty && menos > 0; i++) {
+      final palabra = posibles[azar.nextInt(posibles.length)];
+      final siguiente = siguienteInicio(
+        palabra: palabra,
+        letras: reglas.etapa(partida.palabras.length + 1).letras,
+        diccionario: diccionario,
+        usadas: usadas,
+        semilla: Semilla(
+            ultimaEscrituraMs: partida.ultimaEscrituraMs, seq: partida.seq),
+        minimoConVarias: reglas.minimoConVariasLetras,
+        umbral: reglas.umbralViable,
+      );
+      if (siguiente == null) continue;
+      final quedan = comunesLibres(siguiente, usadas);
+      if (quedan < menos) (mejor, menos) = (palabra, quedan);
+    }
+    return mejor;
   }
 
   DecisionBot decidirPersona(Partida partida, Set<String> usadas) {
     if (partida.estado == EstadoPartida.eligiendoLetra) {
       final opciones = partida.opciones;
-      return BotEligeLetra(
-          opciones.contains(letraDelTruco)
-              ? letraDelTruco!
-              : opciones[azar.nextInt(opciones.length)],
+      return BotEligeLetra(opciones[azar.nextInt(opciones.length)],
           espera: Duration(milliseconds: 1500 + azar.nextInt(3000)));
     }
+    final inicio = partida.inicioObjetivo!;
+    final conocidas = [
+      ...libres(inicio, 1, usadas),
+      ...libres(inicio, 2, usadas),
+    ];
+    if (conocidas.isEmpty) conocidas.addAll(libres(inicio, 3, usadas));
     final ms = partida.deadlineMs! - partida.ultimaEscrituraMs;
-    if (azar.nextDouble() <
-        persona.probabilidadDeFallo(Duration(milliseconds: ms))) {
-      return const BotSinRespuesta();
-    }
-    final letra = partida.letraObjetivo!;
-    final palabra = (truco == null ? null : alAzar(truco[letra]!, usadas)) ??
-        alAzar(deLaPersona[letra]!, usadas) ??
-        alAzar(todas[letra]!, usadas);
+    final fallo = persona.probabilidadDeFallo(
+        Duration(milliseconds: ms), truco == null ? conocidas.length : 1 << 30);
+    if (azar.nextDouble() < fallo) return const BotSinRespuesta();
+    final palabra = truco != null
+        ? conTruco(partida, usadas)
+        : conocidas[azar.nextInt(conocidas.length)];
     return palabra == null
         ? const BotSinRespuesta()
         : BotJuega(palabra,
@@ -155,7 +179,6 @@ ResumenBot simularBot({
       diccionario: diccionario,
       primerTurno: Jugador.values[numero % 2],
       ahoraMs: empieza,
-      configuracion: ConfiguracionPartida.contraBot,
     );
     while (partida.estado != EstadoPartida.terminada) {
       final eligiendo = partida.estado == EstadoPartida.eligiendoLetra;
@@ -165,32 +188,30 @@ ResumenBot simularBot({
       final decision = leTocaAlBot
           ? bot.decidir(partida, yo: yo)
           : decidirPersona(partida, usadas);
-      final inicio = partida.ultimaEscrituraMs;
-      switch (decision) {
-        case BotSinRespuesta():
-          if (leTocaAlBot &&
-              todas[partida.letraObjetivo]!.every(usadas.contains)) {
-            resumen.sinPalabras++;
-          }
-          partida = partida.vencerTiempo(ahoraMs: partida.deadlineMs!);
-        case BotEligeLetra(:final letra, :final espera):
-          partida = _aceptada(partida.elegirLetra(letra,
-              ahoraMs: inicio + espera.inMilliseconds));
-          if (leTocaAlBot) {
-            resumen.letrasElegidas++;
-            resumen.sinUsarAlElegir +=
-                palabrasSinUsar(letra, diccionario, usadas);
-          }
-        case BotJuega(:final palabra, :final espera):
-          partida = _aceptada(partida.jugar(palabra,
-              ahoraMs: inicio + espera.inMilliseconds));
-          final letra = partida.letraObjetivo;
-          if (leTocaAlBot && letra != null) {
-            resumen.letrasTrasPalabra++;
-            resumen.sinUsarTrasPalabra +=
-                palabrasSinUsar(letra, diccionario, {...usadas, palabra});
-          }
+      if (!eligiendo) {
+        final etapa =
+            resumen.etapas[reglas.indiceDeEtapa(partida.palabras.length)];
+        final inicio = partida.inicioObjetivo!;
+        etapa.porLetras.update(inicio.length, (n) => n + 1, ifAbsent: () => 1);
+        final quedan = comunesLibres(inicio, usadas);
+        if (leTocaAlBot) {
+          etapa.turnos++;
+          if (decision is BotSinRespuesta) etapa.fallos++;
+          if (quedan == 0) etapa.sinPalabras++;
+        } else {
+          etapa.turnosDeLaPersona++;
+          etapa.comunesParaLaPersona += quedan;
+        }
       }
+      final inicio = partida.ultimaEscrituraMs;
+      partida = switch (decision) {
+        BotSinRespuesta() =>
+          partida.vencerTiempo(ahoraMs: partida.deadlineMs!),
+        BotEligeLetra(:final letra, :final espera) => _aceptada(partida
+            .elegirLetra(letra, ahoraMs: inicio + espera.inMilliseconds)),
+        BotJuega(:final palabra, :final espera) => _aceptada(
+            partida.jugar(palabra, ahoraMs: inicio + espera.inMilliseconds)),
+      };
     }
     resumen.partidas++;
     if (partida.desenlace!.ganador == yo.rival) resumen.ganadas++;

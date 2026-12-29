@@ -166,7 +166,7 @@ void _informar(Union union, Set<String> quitadas, Map<String, Comunes> comunes,
   for (final letra in alfabeto) {
     print([
       letra,
-      diccionario.contarPorInicial(letra),
+      diccionario.contarPorInicio(letra),
       for (var rango = 1; rango <= rangosDeFrecuencia; rango++)
         lista.palabrasCon(letra, rango: rango).length,
     ].join('\t'));

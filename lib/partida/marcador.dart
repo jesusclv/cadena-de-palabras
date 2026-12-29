@@ -116,16 +116,104 @@ class CuentaRegresiva extends StatelessWidget {
   }
 }
 
-/// Una letra en mayúscula y minúscula: sola, la I se confunde con la l.
+/// Las letras con que debe empezar la palabra (JR-06). Una sola va en mayúscula y
+/// minúscula: sola, la I se confunde con la l.
 class LetraGrande extends StatelessWidget {
-  final String letra;
+  final String letras;
   final TextStyle? style;
 
-  const LetraGrande(this.letra, {super.key, this.style});
+  const LetraGrande(this.letras, {super.key, this.style});
 
   @override
   Widget build(BuildContext context) {
-    final mayuscula = letra.toUpperCase();
-    return Text('$mayuscula $letra', style: style, semanticsLabel: mayuscula);
+    final mayusculas = letras.toUpperCase();
+    return Text(
+      letras.length == 1 ? '$mayusculas $letras' : mayusculas,
+      style: style,
+      // TalkBack las dice una por una.
+      semanticsLabel: mayusculas.split('').join(' '),
+    );
+  }
+}
+
+/// Una [frase] que contiene la [palabra] anterior, con las letras que hay que
+/// usar resaltadas (JR-06).
+class PalabraAnterior extends StatelessWidget {
+  final String frase;
+  final String palabra;
+
+  /// Lo que se pide. Si salió del respaldo de JR-07 no está al final de la
+  /// palabra, y no se resalta nada.
+  final String inicio;
+
+  const PalabraAnterior({
+    super.key,
+    required this.frase,
+    required this.palabra,
+    required this.inicio,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final fin = frase.lastIndexOf(palabra) + palabra.length;
+    final desde = palabra.endsWith(inicio) ? fin - inicio.length : fin;
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: frase.substring(0, desde)),
+          TextSpan(
+            text: frase.substring(desde, fin),
+            style: TextStyle(
+              fontWeight: .bold,
+              color: tema.colorScheme.onPrimary,
+              backgroundColor: tema.colorScheme.primary,
+            ),
+          ),
+          TextSpan(text: frase.substring(fin)),
+        ],
+      ),
+      style: tema.textTheme.titleLarge,
+      textAlign: .center,
+    );
+  }
+}
+
+/// Aviso breve al subir de etapa (JR-09). No recibe toques ni mueve lo demás.
+class AvisoDeEtapa extends StatelessWidget {
+  /// `null` si no hay nada que avisar.
+  final String? texto;
+
+  const AvisoDeEtapa(this.texto, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final texto = this.texto;
+    return IgnorePointer(
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        child: texto == null
+            ? const SizedBox.shrink()
+            : Card(
+                key: ValueKey(texto),
+                color: tema.colorScheme.inverseSurface,
+                elevation: 6,
+                child: Padding(
+                  padding: const .symmetric(horizontal: 24, vertical: 16),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      texto,
+                      style: tema.textTheme.titleLarge?.copyWith(
+                        color: tema.colorScheme.onInverseSurface,
+                      ),
+                      textAlign: .center,
+                    ),
+                  ),
+                ),
+              ),
+      ),
+    );
   }
 }

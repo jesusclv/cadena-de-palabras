@@ -2,6 +2,7 @@
 library;
 
 export 'src/bot.dart';
+export 'src/configuracion.dart';
 export 'src/diccionario.dart';
 export 'src/diccionario_compacto.dart';
 export 'src/jr18.dart';

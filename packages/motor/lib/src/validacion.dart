@@ -2,7 +2,6 @@
 library;
 
 import 'diccionario.dart';
-import 'jr18.dart';
 import 'normalizacion.dart';
 
 /// Por qué se rechaza una palabra (JR-08). El texto que ve el jugador sale de
@@ -14,8 +13,8 @@ enum MotivoRechazo {
   /// Está vacía o tiene menos de [longitudMinima] letras (JR-04 a).
   muyCorta,
 
-  /// No empieza con la letra objetivo (JR-04 c).
-  letraIncorrecta,
+  /// No empieza con las letras que se piden (JR-04 c).
+  inicioIncorrecto,
 
   /// No está en el diccionario (JR-04 d).
   noEstaEnDiccionario,
@@ -51,17 +50,17 @@ final class PalabraRechazada extends ResultadoValidacion {
 /// palabra de los dos idiomas cuenta como la misma (JR-05).
 ///
 /// Si fallan varias condiciones, informa la primera en el orden de
-/// [MotivoRechazo]. Lanza [ArgumentError] si [letraObjetivo] no es una de las
-/// 27 letras.
+/// [MotivoRechazo]. Lanza [ArgumentError] si [inicioObjetivo] no son letras
+/// normalizadas (JR-03).
 ResultadoValidacion validarPalabra({
   required String entrada,
-  required String letraObjetivo,
+  required String inicioObjetivo,
   required Diccionario diccionario,
   required Set<String> usadas,
 }) {
-  if (!alfabeto.contains(letraObjetivo)) {
+  if (normalizar(inicioObjetivo) != inicioObjetivo) {
     throw ArgumentError.value(
-        letraObjetivo, 'letraObjetivo', 'no es una de las 27 letras');
+        inicioObjetivo, 'inicioObjetivo', 'no son letras normalizadas');
   }
 
   final palabra = normalizar(entrada);
@@ -74,8 +73,8 @@ ResultadoValidacion validarPalabra({
   if (palabra.length < longitudMinima) {
     return const PalabraRechazada(MotivoRechazo.muyCorta);
   }
-  if (!palabra.startsWith(letraObjetivo)) {
-    return const PalabraRechazada(MotivoRechazo.letraIncorrecta);
+  if (!palabra.startsWith(inicioObjetivo)) {
+    return const PalabraRechazada(MotivoRechazo.inicioIncorrecto);
   }
   if (!diccionario.contiene(palabra)) {
     return const PalabraRechazada(MotivoRechazo.noEstaEnDiccionario);

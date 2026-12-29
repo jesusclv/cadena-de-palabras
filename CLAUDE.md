@@ -7,7 +7,7 @@ El nombre es definitivo. Identificador en Android e iOS: `com.jesuscalva.cadenad
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.14) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.15) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -62,8 +62,8 @@ flutter pub get && flutter analyze && flutter test
 # Resumir de nuevo Google Books Ngram (solo si cambia esa descarga) y listar palabras candidatas para revisión
 (cd tools/diccionario && dart run bin/ngram.dart && dart run bin/candidatas.dart)
 
-# Simular partidas contra el bot, y el truco de dejarle siempre la misma letra (solo si cambian sus tasas de fallo o la lista común)
-(cd tools/diccionario && dart run bin/simular_bot.dart && dart run bin/simular_bot.dart truco 400)
+# Simular partidas contra el bot, y el truco de dejarle inicios sin palabras comunes (solo si cambian la configuración o la lista común)
+(cd tools/diccionario && dart run bin/simular_bot.dart)
 
 # Regenerar vectores de JR-18 (solo si cambia el algoritmo, en Dart y TS a la vez)
 (cd functions && npm run build) && node tools/generar_vectores_jr18.mjs
@@ -80,6 +80,8 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
   revisada por el desarrollador. El bot y las pistas usan palabras de `longitudMinimaComun` letras o más: 3.
 - **Bot y pistas (JR-15, JR-16):** solo usan la lista común, nunca el diccionario completo. Ninguna palabra nueva entra a la lista común sin
   revisar que no le moleste a un niño (`exclusiones/infantiles.txt`), y cada letra conserva 60 o más, salvo la ñ.
+- **Dificultad (JR-07, JR-09, JR-16):** todos los valores (etapas, tiempos, mínimo de palabras y tasas del bot) viven solo en
+  `packages/motor/lib/src/configuracion.dart`. No los escribas en otra parte.
 - **JR-18:** `packages/motor/lib/src/jr18.dart` y `functions/src/shared/jr18.ts` deben dar resultados
   idénticos. Si cambias uno, cambias el otro y regeneras `test_vectors/jr18.json`. Nunca edites ese JSON a mano.
 - **Formato del diccionario (RNF-19):** `packages/motor/lib/src/diccionario_compacto.dart` y `functions/src/shared/diccionario.ts` deben leer
@@ -122,9 +124,11 @@ Hecho:
   sección 5 bis (Caribe y Centroamérica) no entra al diccionario hasta que la confirmen testers de esas regiones.
 - Partida local (JR-09 a JR-12, JR-14, RF-14) en `packages/motor/lib/src/partida.dart`: `Partida` es inmutable y recibe la hora en cada
   acción; el motor nunca lee el reloj. El margen de JR-10 es configurable (0 s contra el bot).
-- Bot con 3 niveles (JR-16, RF-14) en `packages/motor/lib/src/bot.dart`: decide la jugada y cuánto esperar; la app pone el
-  temporizador. Sus tasas de fallo están en `ConfiguracionBot` (RF-34) y se comprueban con `tools/diccionario/bin/simular_bot.dart`:
-  un jugador promedio le gana el 71, 51 y 27 % de las veces, y la partida dura de 34 a 51 palabras (5 a 6.5 minutos).
+- Dificultad progresiva (JR-06, JR-07, JR-09): 1, 2 o hasta 3 letras y menos tiempo según las palabras de la partida. No hay niveles ni
+  pantalla para elegirlos: el botón de inicio abre la partida.
+- Bot (JR-16, RF-14) en `packages/motor/lib/src/bot.dart`: decide la jugada y cuánto esperar; la app pone el temporizador. Mejora en
+  cada etapa. Según `tools/diccionario/bin/simular_bot.dart`, un jugador promedio le gana el 52 % de las veces, y la partida mediana
+  dura 20 palabras (3.3 minutos).
 - Base de la app: idioma según el teléfono (RF-28, RF-30) en `lib/idioma.dart`, textos en ARB (RNF-15) y Android 8.0 como mínimo (RNF-16).
 - Carga del diccionario (RF-25) en `lib/diccionario/carga_diccionario.dart`, después del primer cuadro y con reintento. El APK guarda
   los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms.
@@ -132,14 +136,13 @@ Hecho:
 - Partida contra el bot (RF-14, RF-15, RF-16, RF-10, JR-16) en `lib/partida/`: `ControladorPartida` une el motor y el bot con el
   reloj. Al pasar a segundo plano o apagar la pantalla se detiene `RelojPartida`, y la partida sigue con «Continuar»; en línea no
   habrá pausa (JR-12). El teclado se queda abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
-- El último nivel elegido se guarda con `shared_preferences` (`NivelGuardado`, en `lib/partida/nivel.dart`).
 - H0 en un teléfono real, el 28 de diciembre de 2026: Samsung Galaxy A17 (SM-A175F, Android 16, 4 GB de RAM), versión final. Dos
   partidas completas contra el bot fácil. Arranque en frío: 0.5 a 0.8 s, y 1.5 s el primero tras instalar (RNF-01: 3 s). Carga del
   diccionario: 0.9 ms en 5 de 6 arranques y 71 ms en el otro (RNF-02: 2 s). Memoria que suma: 6 MB en 5 de 6 y 36 MB en el otro
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 156 de 156 (cobertura: 100 %), herramienta 81 de 81, `npm test` 24 de 24 y app 66 de 66.
+  motor 164 de 164 (cobertura: 100 %), herramienta 81 de 81, `npm test` 24 de 24 y app 69 de 69.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

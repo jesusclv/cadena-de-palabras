@@ -3,24 +3,16 @@ import 'package:cadena_de_palabras/l10n/textos.dart';
 import 'package:cadena_de_palabras/partida/controlador_partida.dart';
 import 'package:cadena_de_palabras/partida/marcador.dart';
 import 'package:cadena_de_palabras/partida/pantalla_partida.dart';
-import 'package:cadena_de_palabras/partida/pantalla_preparacion.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
-import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
-import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 import 'apoyo/diccionarios.dart';
 
 const _segundo = Duration(seconds: 1);
 
 void main() {
-  setUp(() {
-    SharedPreferencesAsyncPlatform.instance =
-        InMemorySharedPreferencesAsync.empty();
-  });
-
   Future<void> abrir(
     WidgetTester tester, {
     Jugador primerTurno = jugadorBot,
@@ -78,10 +70,10 @@ void main() {
     tester,
   ) async {
     await abrir(tester);
-    // Leo siempre aparece como jugador automático, con su nivel (JR-16).
+    // Leo siempre aparece como jugador automático (JR-16).
     expect(find.bySemanticsLabel(RegExp('Jugador automático')), findsOneWidget);
     expect(find.byType(Icon), findsNothing, reason: 'todos de Hugeicons');
-    expect(find.text('Leo (Fácil)'), findsOneWidget);
+    expect(find.text('Leo'), findsOneWidget);
     expect(find.text('Elige la letra para Leo'), findsOneWidget);
     expect(find.text('8 s'), findsOneWidget);
     for (final letra in ['A a', 'C c', 'E e', 'N n']) {
@@ -93,7 +85,7 @@ void main() {
     expect(find.text('Turno de Leo'), findsOneWidget);
     expect(find.text('Leo está pensando…'), findsOneWidget);
     expect(find.text('C c'), findsOneWidget);
-    expect(find.text('20 s'), findsOneWidget);
+    expect(find.text('15 s'), findsOneWidget);
     expect(find.byType(TextField), findsNothing);
 
     await esperar(tester, find.text('Tu turno'));
@@ -437,41 +429,147 @@ void main() {
     });
   });
 
-  group('nivel (RF-14)', () {
-    NivelBot? elegido(WidgetTester tester) => tester
-        .widget<RadioGroup<NivelBot>>(find.byType(RadioGroup<NivelBot>))
-        .groupValue;
-
-    Future<void> preparar(WidgetTester tester) async {
+  group('etapas (JR-06, JR-09)', () {
+    /// Desde la palabra 2 se piden 2 letras.
+    Future<void> abrirConDosLetras(WidgetTester tester) async {
+      final diccionario = DiccionarioCompacto(
+        codificarDiccionario(palabrasDeVariasLetras, version: 1),
+      );
       await tester.pumpWidget(
         MaterialApp(
-          key: UniqueKey(), // Como abrir la app otra vez.
           locale: const Locale('es', 'MX'),
           localizationsDelegates: Textos.localizationsDelegates,
           supportedLocales: Textos.supportedLocales,
-          home: PantallaPreparacion(diccionarios: diccionariosDePrueba()),
+          home: PantallaPartida(
+            diccionario: diccionario,
+            bot: Bot(
+              comunes: ListaComun(
+                codificarListaComun({
+                  for (final p in palabrasDeVariasLetras) p: 1,
+                }, version: 1),
+              ),
+              diccionario: diccionario,
+              configuracion: const ConfiguracionBot(
+                etapas: [EtapaBot(fallo: 0, rango: 1, candidatas: 1)],
+              ),
+            ),
+            primerTurno: jugadorBot,
+            configuracion: const ConfiguracionPartida(
+              minimoConVariasLetras: 1,
+              etapas: [
+                Etapa(desde: 1, letras: 1, tiempo: Duration(seconds: 15)),
+                Etapa(desde: 2, letras: 2, tiempo: Duration(seconds: 15)),
+                Etapa(desde: 3, letras: 2, tiempo: Duration(seconds: 12)),
+              ],
+            ),
+          ),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'C c'));
+      await esperar(tester, find.text('Tu turno'));
     }
 
-    testWidgets('la primera vez es fácil y después el último elegido', (
+    testWidgets('avisa, resalta las letras que hay que usar y las exige', (
       tester,
     ) async {
-      await preparar(tester);
-      expect(elegido(tester), NivelBot.facil);
-      await tester.tap(find.text('Medio'));
-      await tester.tap(find.text('Difícil'));
-      await tester.pumpAndSettle();
-      await preparar(tester);
-      expect(elegido(tester), NivelBot.dificil);
+      await abrirConDosLetras(tester);
+      expect(find.text('¡Ahora con 2 letras!'), findsOneWidget);
+      final palabra = tester
+          .widget<PalabraAnterior>(find.byType(PalabraAnterior))
+          .palabra;
+      final inicio = palabra.substring(2);
+      expect(
+        find.descendant(
+          of: find.byType(LetraGrande),
+          matching: find.text(inicio.toUpperCase()),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Palabra con ${inicio.toUpperCase()}'), findsOneWidget);
+
+      // Resalta esas letras y ninguna más.
+      final texto = tester.widget<Text>(find.text('Leo jugó «$palabra».'));
+      final resaltados = [
+        for (final parte in (texto.textSpan! as TextSpan).children!)
+          if (parte.style?.backgroundColor != null) (parte as TextSpan).text,
+      ];
+      expect(resaltados, [inicio]);
+
+      final otra = inicio[1] == 'a' ? 'c' : 'a';
+      await enviar(tester, '${inicio[0]}${otra}aa');
+      expect(
+        find.text('Debe empezar con ${inicio.toUpperCase()}.'),
+        findsOneWidget,
+      );
+
+      // El aviso se quita solo.
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pump(_segundo);
+      expect(find.text('¡Ahora con 2 letras!'), findsNothing);
     });
 
-    testWidgets('si no se puede leer, se juega en fácil', (tester) async {
-      SharedPreferencesAsyncPlatform.instance = null;
-      await preparar(tester);
-      expect(tester.takeException(), isNotNull);
-      expect(elegido(tester), NivelBot.facil);
+    testWidgets('si solo baja el tiempo, avisa los segundos', (tester) async {
+      await abrirConDosLetras(tester);
+      final palabra = tester
+          .widget<PalabraAnterior>(find.byType(PalabraAnterior))
+          .palabra;
+      final inicio = palabra.substring(2);
+      final jugada = palabrasDeVariasLetras.firstWhere(
+        (p) => p.startsWith(inicio) && p != palabra,
+      );
+      await enviar(tester, jugada);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.text('¡Ahora tienes 12 segundos!'), findsOneWidget);
+    });
+
+    testWidgets('no resalta si la letra no es el final de la palabra (JR-07)', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: PalabraAnterior(
+            frase: 'Leo jugó «sol».',
+            palabra: 'sol',
+            inicio: 'b',
+          ),
+        ),
+      );
+      final texto = tester.widget<Text>(find.text('Leo jugó «sol».'));
+      final partes = (texto.textSpan! as TextSpan).children!;
+      expect((partes[1] as TextSpan).text, isEmpty);
+    });
+
+    testWidgets('3 letras caben con la letra al 200 % (RNF-14)', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(720, 1280);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (context, hijo) => MediaQuery.withClampedTextScaling(
+            minScaleFactor: 2,
+            maxScaleFactor: 2,
+            child: hijo!,
+          ),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Column(
+                children: [
+                  LetraGrande(
+                    'ñom',
+                    style: Theme.of(context).textTheme.displayLarge,
+                  ),
+                  const AvisoDeEtapa('¡Ahora con hasta 3 letras!'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.bySemanticsLabel('Ñ O M'), findsOneWidget);
     });
   });
 
@@ -484,38 +582,24 @@ void main() {
     await tester.pumpAndSettle();
     // Los iconos son de Hugeicons, también la flecha para volver.
     expect(find.byType(HugeIcon), findsOneWidget);
-    await tester.tap(find.text('Jugar contra Leo'));
-    await tester.pumpAndSettle();
-    expect(
-      find.descendant(
-        of: find.byType(BackButton),
-        matching: find.byType(HugeIcon),
-      ),
-      findsOneWidget,
-    );
     expect(find.byType(Icon), findsNothing);
-    for (final nivel in ['Fácil', 'Medio', 'Difícil']) {
-      expect(find.text(nivel), findsOneWidget);
+
+    // Empieza la partida sin pasar por otra pantalla. El diccionario de esta
+    // prueba tiene dos palabras, así que basta con rendirse.
+    await tester.tap(find.text('Jugar contra Leo'));
+    for (var vez = 0; vez < 2; vez++) {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(PantallaPartida), findsOneWidget);
+      expect(find.byType(LetraGrande), findsWidgets);
+      expect(find.text('Leo'), findsOneWidget);
+      await tester.tap(find.byTooltip('Rendirse'));
+      await tester.pump(_segundo);
+      await tester.tap(find.widgetWithText(FilledButton, 'Rendirse'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ganó Leo'), findsOneWidget);
+      if (vez == 0) await tester.tap(find.text('Jugar otra vez'));
     }
-    await tester.tap(find.text('Difícil'));
-    await tester.pump();
-    expect(
-      find.textContaining(RegExp('eliges? la primera letra|elige la primera')),
-      findsOneWidget,
-    );
-
-    // El diccionario de esta prueba no tiene letras viables: termina enseguida.
-    await tester.tap(find.text('Empezar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Empate'), findsOneWidget);
-    expect(find.text('Leo (Difícil)'), findsOneWidget);
-
-    // Conserva el nivel.
-    await tester.tap(find.text('Jugar otra vez'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Empezar'));
-    await tester.pumpAndSettle();
-    expect(find.text('Leo (Difícil)'), findsOneWidget);
     await tester.tap(find.text('Volver al inicio'));
     await tester.pumpAndSettle();
     expect(find.text('Licencias'), findsOneWidget);
