@@ -1,4 +1,4 @@
-/// Partida entre dos jugadores: tiempo, vidas, puntos y final (JR-09 a JR-14).
+/// Partida entre dos jugadores: tiempo, vidas y final (JR-09 a JR-14).
 ///
 /// Sigue la máquina de estados de la sección 3.4, desde la elección de letra.
 /// El motor no lee el reloj: cada acción recibe la hora (`ahoraMs`), en
@@ -40,9 +40,6 @@ enum MotivoFin {
   /// Un jugador se rindió (JR-12, RF-10).
   rendicion,
 
-  /// Se llegó al límite de palabras (JR-14).
-  limiteDePalabras,
-
   /// No quedan letras viables (JR-07, JR-14).
   sinLetrasViables,
 }
@@ -63,14 +60,7 @@ final class Jugada {
   /// Ya normalizada (JR-03).
   final String palabra;
 
-  /// Tantos como letras (JR-13).
-  final int puntos;
-
-  const Jugada({
-    required this.jugador,
-    required this.palabra,
-    required this.puntos,
-  });
+  const Jugada({required this.jugador, required this.palabra});
 }
 
 /// Valores de la partida. Los predeterminados son los de la sección 3.3.
@@ -91,7 +81,6 @@ final class ConfiguracionPartida {
   final Duration margen;
 
   final int vidasIniciales;
-  final int limiteDePalabras;
 
   /// Palabras sin usar que necesita una letra para ser viable (JR-07).
   final int umbralViable;
@@ -103,11 +92,9 @@ final class ConfiguracionPartida {
     this.tiempoParaElegir = const Duration(seconds: 8),
     this.margen = Duration.zero,
     this.vidasIniciales = 3,
-    this.limiteDePalabras = 60,
     this.umbralViable = umbralViablePredeterminado,
   })  : assert(palabrasPorBaja > 0),
         assert(vidasIniciales > 0),
-        assert(limiteDePalabras > 0),
         assert(umbralViable > 0);
 
   /// Una persona contra el bot (RF-14), sin servidor y por eso sin margen
@@ -186,7 +173,6 @@ final class Partida {
   final int? pickDeadlineMs;
 
   final Map<Jugador, int> vidas;
-  final Map<Jugador, int> puntos;
 
   /// Las palabras aceptadas, en orden.
   final List<Jugada> palabras;
@@ -203,7 +189,6 @@ final class Partida {
     required this.semilla,
     required this.turnoDe,
     required Map<Jugador, int> vidas,
-    required Map<Jugador, int> puntos,
     required List<Jugada> palabras,
     this.letraObjetivo,
     this.deadlineMs,
@@ -212,7 +197,6 @@ final class Partida {
     this.desenlace,
   })  : _diccionario = diccionario,
         vidas = Map.unmodifiable(vidas),
-        puntos = Map.unmodifiable(puntos),
         palabras = List.unmodifiable(palabras),
         opciones = List.unmodifiable(opciones);
 
@@ -237,7 +221,6 @@ final class Partida {
         semilla: Semilla(ultimaEscrituraMs: ahoraMs, seq: 0),
         turnoDe: primerTurno,
         vidas: {for (final j in Jugador.values) j: configuracion.vidasIniciales},
-        puntos: {for (final j in Jugador.values) j: 0},
         palabras: const [],
       )._reiniciarCadena(ahoraMs, turnoDe: primerTurno);
 
@@ -256,7 +239,7 @@ final class Partida {
     return AccionAceptada(_empezarTurno(letra, ahoraMs));
   }
 
-  /// Registra lo que escribió [turnoDe] (JR-04 a JR-08, JR-13).
+  /// Registra lo que escribió [turnoDe] (JR-04 a JR-08).
   ResultadoAccion jugar(String entrada, {required int ahoraMs}) {
     _exigir(EstadoPartida.jugando, ahoraMs);
     if (_vencido(ahoraMs)) return const AccionFueraDeTiempo();
@@ -305,15 +288,7 @@ final class Partida {
   }
 
   Partida _aceptar(String palabra, Set<String> usadas, int ahoraMs) {
-    final jugada =
-        Jugada(jugador: turnoDe, palabra: palabra, puntos: palabra.length);
-    final jugadas = [...palabras, jugada];
-    final marcador = {...puntos, turnoDe: puntos[turnoDe]! + jugada.puntos};
-    if (jugadas.length >= configuracion.limiteDePalabras) {
-      return _terminarPorPuntos(ahoraMs, MotivoFin.limiteDePalabras,
-          puntos: marcador, palabras: jugadas);
-    }
-
+    final jugadas = [...palabras, Jugada(jugador: turnoDe, palabra: palabra)];
     final semillaNueva = _semillaSiguiente;
     final letra = siguienteLetra(
       palabra: palabra,
@@ -322,10 +297,7 @@ final class Partida {
       semilla: semillaNueva,
       umbral: configuracion.umbralViable,
     );
-    if (letra == null) {
-      return _terminarPorPuntos(ahoraMs, MotivoFin.sinLetrasViables,
-          puntos: marcador, palabras: jugadas);
-    }
+    if (letra == null) return _terminarSinLetras(ahoraMs, palabras: jugadas);
     return _cambiar(
       ahoraMs,
       estado: EstadoPartida.jugando,
@@ -333,7 +305,6 @@ final class Partida {
       letraObjetivo: letra,
       // Solo cambia si hizo falta la letra de respaldo (JR-07).
       semilla: palabra.endsWith(letra) ? semilla : semillaNueva,
-      puntos: marcador,
       palabras: jugadas,
     );
   }
@@ -356,10 +327,7 @@ final class Partida {
         umbral: configuracion.umbralViable,
       ),
     );
-    if (letras.isEmpty) {
-      return _terminarPorPuntos(ahoraMs, MotivoFin.sinLetrasViables,
-          vidas: vidas);
-    }
+    if (letras.isEmpty) return _terminarSinLetras(ahoraMs, vidas: vidas);
     return _cambiar(
       ahoraMs,
       estado: EstadoPartida.eligiendoLetra,
@@ -370,21 +338,17 @@ final class Partida {
     );
   }
 
-  /// JR-14: gana quien tenga más puntos; si empatan, quien tenga más vidas.
-  Partida _terminarPorPuntos(int ahoraMs, MotivoFin motivo,
-      {Map<Jugador, int>? puntos,
-      Map<Jugador, int>? vidas,
-      List<Jugada>? palabras}) {
-    Jugador? mayor(Map<Jugador, int> valores) =>
-        switch (valores[Jugador.a]!.compareTo(valores[Jugador.b]!)) {
+  /// JR-14: sin letras viables gana quien tenga más vidas; si empatan, nadie.
+  Partida _terminarSinLetras(int ahoraMs,
+      {Map<Jugador, int>? vidas, List<Jugada>? palabras}) {
+    final finales = vidas ?? this.vidas;
+    return _terminar(ahoraMs,
+        motivo: MotivoFin.sinLetrasViables,
+        ganador: switch (finales[Jugador.a]!.compareTo(finales[Jugador.b]!)) {
           > 0 => Jugador.a,
           < 0 => Jugador.b,
           _ => null,
-        };
-    return _terminar(ahoraMs,
-        motivo: motivo,
-        ganador: mayor(puntos ?? this.puntos) ?? mayor(vidas ?? this.vidas),
-        puntos: puntos,
+        },
         vidas: vidas,
         palabras: palabras);
   }
@@ -392,14 +356,12 @@ final class Partida {
   Partida _terminar(int ahoraMs,
           {required MotivoFin motivo,
           required Jugador? ganador,
-          Map<Jugador, int>? puntos,
           Map<Jugador, int>? vidas,
           List<Jugada>? palabras}) =>
       _cambiar(
         ahoraMs,
         estado: EstadoPartida.terminada,
         desenlace: Desenlace(ganador: ganador, motivo: motivo),
-        puntos: puntos,
         vidas: vidas,
         palabras: palabras,
       );
@@ -414,7 +376,6 @@ final class Partida {
     String? letraObjetivo,
     List<String> opciones = const [],
     Map<Jugador, int>? vidas,
-    Map<Jugador, int>? puntos,
     List<Jugada>? palabras,
     Desenlace? desenlace,
   }) {
@@ -436,7 +397,6 @@ final class Partida {
           ? ahoraMs + configuracion.tiempoParaElegir.inMilliseconds
           : null,
       vidas: vidas ?? this.vidas,
-      puntos: puntos ?? this.puntos,
       palabras: jugadas,
       desenlace: desenlace,
     );

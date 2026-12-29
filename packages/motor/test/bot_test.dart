@@ -15,20 +15,18 @@ void main() {
     'cobre': 3, 'cartel': 3, 'cantar': 3,
   };
 
-  /// Las que solo están en el diccionario completo, con su nivel.
-  const otras = {
-    'cateto': 90, 'cofia': 40, 'cagar': nivelReservado, //
-    'ala': 9, 'alba': 9, 'amor': 9, 'arco': 9, 'asno': 9, 'aro': 9, 'ave': 9,
-    'eco': 9, 'era': 9, 'eje': 9, 'eso': 9, 'este': 9, 'ella': 9,
-    'oso': 9, 'ola': 9, 'ojo': 9, 'oro': 9, 'once': 9, 'olmo': 9, 'ocho': 9,
-    'oca': 9,
-    'lado': 9, 'luna': 9, 'lento': 9, 'libro': 9, 'lomo': 9,
-    'rana': 9, 'remo': 9, 'rio': 9,
-  };
+  /// Las que solo están en el diccionario completo: el bot no las juega.
+  const otras = [
+    'cateto', 'cofia', 'cagar', //
+    'ala', 'alba', 'amor', 'arco', 'asno', 'aro', 'ave',
+    'eco', 'era', 'eje', 'eso', 'este', 'ella',
+    'oso', 'ola', 'ojo', 'oro', 'once', 'olmo', 'ocho', 'oca',
+    'lado', 'luna', 'lento', 'libro', 'lomo',
+    'rana', 'remo', 'rio',
+  ];
   final comunes = ListaComun(codificarListaComun(rangos, version: 1));
-  final diccionario = DiccionarioCompacto(codificarDiccionario(
-      {for (final p in rangos.keys) p: 100, ...otras},
-      version: 1));
+  final diccionario = DiccionarioCompacto(
+      codificarDiccionario([...rangos.keys, ...otras], version: 1));
   const nuncaFalla =
       ConfiguracionBot(falloConTurnoLargo: 0, falloConTurnoCorto: 0);
 
@@ -82,10 +80,11 @@ void main() {
   }
 
   group('palabra', () {
-    test('fácil juega la más corta de 3 de su rango', () {
-      // De 4 palabras salen 3: siempre entra alguna de las dos de 4 letras.
+    test('fácil deja la letra con más palabras sin usar', () {
+      // Quedan 8 con o (cocinero, camino) y 7 con a (casa, copa). De 4 palabras
+      // salen 3: siempre entra alguna de las dos primeras.
       expect(jugadas(NivelBot.facil, turnoConC()).keys.toSet(),
-          {'casa', 'copa'});
+          {'camino', 'cocinero'});
     });
 
     test('medio juega cualquiera de su rango, sin preferencia', () {
@@ -113,7 +112,7 @@ void main() {
       expect(elegidas.map(quedan), everyElement(minimo));
     });
 
-    test('difícil desempata con la más larga', () {
+    test('los empates se resuelven al azar', () {
       final comunesConEmpate = ListaComun(codificarListaComun(
           {'casa': 3, 'carretera': 3, 'cuna': 3}, version: 1));
       final bot = Bot(
@@ -122,25 +121,17 @@ void main() {
           diccionario: diccionario,
           configuracion: nuncaFalla,
           azar: Random(3));
-      for (var i = 0; i < 20; i++) {
-        final decision = bot.decidir(turnoConC(), yo: yo) as BotJuega;
-        expect(decision.palabra, 'carretera');
-      }
-    });
-
-    test('difícil juega la más larga si con ella termina la partida (JR-14)',
-        () {
-      final partida = turnoConC(
-          configuracion: const ConfiguracionPartida(limiteDePalabras: 1));
-      expect(jugadas(NivelBot.dificil, partida, veces: 30).keys.toSet(),
-          {'cartel', 'cantar'});
+      expect({
+        for (var i = 0; i < 60; i++)
+          (bot.decidir(turnoConC(), yo: yo) as BotJuega).palabra,
+      }, {'casa', 'carretera', 'cuna'});
     });
 
     test('difícil acepta la palabra que deja la partida sin letras viables',
         () {
       // Hay 10 palabras con c y ninguna otra letra: al usar una, no alcanzan.
-      final pequeno = DiccionarioCompacto(codificarDiccionario(
-          {for (final p in rangos.keys) p: 100}, version: 1));
+      final pequeno = DiccionarioCompacto(
+          codificarDiccionario(rangos.keys, version: 1));
       final partida = aceptada(Partida.iniciar(
               diccionario: pequeno,
               primerTurno: yo,
@@ -158,20 +149,17 @@ void main() {
       expect(fin.desenlace!.motivo, MotivoFin.sinLetrasViables);
     });
 
-    test('agota su rango, los otros del más frecuente al menos y el respaldo',
+    test('agota su rango y los otros, del más frecuente al menos, y no responde',
         () {
       // Todas empiezan y terminan con c, así que la letra nunca cambia.
       const comunesConC = {
         'comic': 1, 'cinc': 1, 'civic': 2, 'critic': 2, 'cubic': 3, 'clic': 3, //
       };
-      // La persona solo juega reservadas, que el bot nunca toca (3.3).
-      final reservadas = [for (final l in alfabeto.take(12)) 'c${l}c'];
-      final conC = DiccionarioCompacto(codificarDiccionario({
-        for (final p in comunesConC.keys) p: 100,
-        'cosmic': 90,
-        'classic': 40,
-        for (final p in reservadas) p: nivelReservado,
-      }, version: 1));
+      // Solo las juega la persona: están en el diccionario completo.
+      final deLaPersona = [for (final l in alfabeto.take(12)) 'c${l}c'];
+      final conC = DiccionarioCompacto(codificarDiccionario(
+          [...comunesConC.keys, ...deLaPersona],
+          version: 1));
       final bot = Bot(
           nivel: NivelBot.medio,
           comunes: ListaComun(codificarListaComun(comunesConC, version: 1)),
@@ -186,16 +174,15 @@ void main() {
       partida = aceptada(partida.elegirLetra('c', ahoraMs: inicio));
 
       final delBot = <String>[];
-      for (final reservada in reservadas.take(8)) {
+      for (final palabra in deLaPersona.take(6)) {
         final decision = bot.decidir(partida, yo: yo) as BotJuega;
         delBot.add(decision.palabra);
         partida = aceptada(partida.jugar(decision.palabra, ahoraMs: inicio));
-        partida = aceptada(partida.jugar(reservada, ahoraMs: inicio));
+        partida = aceptada(partida.jugar(palabra, ahoraMs: inicio));
       }
-      expect([for (final p in delBot.take(6)) comunesConC[p]],
-          [2, 2, 1, 1, 3, 3]);
-      expect(delBot.skip(6), ['cosmic', 'classic']);
-      // Solo quedan reservadas: el bot prefiere no responder.
+      expect([for (final p in delBot) comunesConC[p]], [2, 2, 1, 1, 3, 3]);
+      // La c sigue siendo viable, pero al bot no le quedan palabras comunes.
+      expect(partida.letraObjetivo, 'c');
       expect(bot.decidir(partida, yo: yo), isA<BotSinRespuesta>());
     });
   });

@@ -6,7 +6,7 @@ import 'apoyo/diccionario_en_memoria.dart';
 /// JR-04 y JR-05: validación de una palabra.
 void main() {
   final diccionario = DiccionarioEnMemoria([
-    'Lupita', 'apple', 'español', 'animal', 'año', 'ano', 'sol', 'ñandú', //
+    'Lupita', 'apple', 'español', 'animal', 'año', 'ano', 'sol', 'ñandú', 'a', 'no', //
   ]);
 
   ResultadoValidacion validar(String entrada, String letra,
@@ -24,7 +24,7 @@ void main() {
       isA<PalabraRechazada>().having((r) => r.motivo, 'motivo', motivo);
 
   test('JR-04 a: la longitud mínima es la decisión de la sección 3.3', () {
-    expect(longitudMinima, 3);
+    expect(longitudMinima, 1);
   });
 
   group('acepta', () {
@@ -34,7 +34,8 @@ void main() {
     });
 
     test('una palabra de exactamente la longitud mínima (JR-04 a)', () {
-      expect(validar('sol', 's'), acepta('sol'));
+      expect(validar('A', 'a'), acepta('a'));
+      expect(validar('no', 'n'), acepta('no'));
     });
 
     test('año aunque ya se haya usado ano: son distintas', () {
@@ -43,15 +44,9 @@ void main() {
   });
 
   group('rechaza', () {
-    test('JR-04 a: palabras cortas y entradas vacías', () {
-      expect(validar('so', 's'), rechaza(MotivoRechazo.muyCorta));
+    test('JR-04 a: entradas vacías', () {
       expect(validar('', 's'), rechaza(MotivoRechazo.muyCorta));
       expect(validar('   ', 's'), rechaza(MotivoRechazo.muyCorta));
-    });
-
-    test('JR-04 a: cuenta las letras después de normalizar', () {
-      // "so" con acento combinable: 3 caracteres, pero 2 letras.
-      expect(validar('so\u0301', 's'), rechaza(MotivoRechazo.muyCorta));
     });
 
     test('JR-04 b: caracteres fuera de a–z y ñ', () {
@@ -80,7 +75,6 @@ void main() {
 
   test('si fallan varias condiciones, informa la primera', () {
     expect(validar('x1', 's'), rechaza(MotivoRechazo.caracteresInvalidos));
-    expect(validar('xy', 's'), rechaza(MotivoRechazo.muyCorta));
     expect(validar('xyz', 's'), rechaza(MotivoRechazo.letraIncorrecta));
     expect(validar('sol', 'a', {'sol'}), rechaza(MotivoRechazo.letraIncorrecta));
   });

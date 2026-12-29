@@ -6,3 +6,27 @@
 # Letra ñ, que no tenía ninguna (28 de diciembre de 2026). «ñandúes» no está en
 # el diccionario; «ñandús», sí.
 ñandú ñandús ñoño ñoña ñoños ñoñas ñame ñames
+
+# Mínimo de 60 palabras por letra (28 de diciembre de 2026). Con menos, basta
+# con dejarle siempre esa letra al bot para que se quede sin palabras. La ñ no
+# lo necesita: ninguna palabra termina en ñ. La herramienta comprueba el mínimo.
+
+# Letra x, que no tenía ninguna
+xilófono xilófonos xilofonista xilografía xilografías xilógrafo xenón xilema
+xerografía xerocopia xerocopias xerófito xoconostle xoconostles xoloitzcuintle
+xoloitzcuintles xolo xolos Xóchitl xylophone
+Ximena Xime Ximenita Xavier Xavi Xander Xabier Xiomara Xenia Xena Xitlali
+Xiadani Xochilt Xochiquetzal Xicoténcatl
+xocoyote xocoyotes xocoatole xhosa xinca xincas
+xilofón xilofones xilofonistas xylophones xylophonist xylophonists
+xilógrafa xilógrafos xilográfico xilográfica
+xerocopiar xerocopiado xerografías xerográfico xerográfica xerox
+xilemas xylem xerófitos xerófita xerófitas xerófilo xilófago xilófagos
+
+# Letra y, que tenía 55
+yates yogurt yogures yoyo yoyos yarda yeti yernos
+
+# Letra z, que tenía 41
+zapatería zapatilla zapateros zancada zodiaco zurdo zurda zurdos zoología
+zoológicos zafiros zarpa zarpazo zambullirse zigzaguear zancudo zapote
+zarzamora zarzamoras zarigüeya zorrillo zopilote zurcir zuecos

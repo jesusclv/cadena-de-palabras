@@ -8,8 +8,8 @@ interface Vectores {
   version: number;
   cantidad: number;
   porInicial: Record<string, number>;
-  /** Nivel de frecuencia de cada palabra, o null si no está. */
-  palabras: Record<string, number | null>;
+  /** Si cada palabra está en el diccionario. */
+  palabras: Record<string, boolean>;
 }
 
 // dist/test → raíz del repositorio
@@ -28,9 +28,8 @@ test("RNF-19: lee el diccionario versionado igual que Dart", () => {
     assert.equal(diccionario.contarPorInicial(letra), cuantas, letra);
   }
   assert.ok(Object.keys(vectores.palabras).length >= 100);
-  for (const [palabra, nivel] of Object.entries(vectores.palabras)) {
-    assert.equal(diccionario.nivelDe(palabra), nivel, palabra);
-    assert.equal(diccionario.contiene(palabra), nivel !== null, palabra);
+  for (const [palabra, esta] of Object.entries(vectores.palabras)) {
+    assert.equal(diccionario.contiene(palabra), esta, palabra);
   }
 });
 

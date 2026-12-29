@@ -6,7 +6,7 @@ library;
 /// Es la única definición del valor: la usan la validación y la herramienta
 /// que prepara el diccionario (RF-38). Si cambia la decisión de la sección 3.3
 /// de la especificación, hay que regenerar el diccionario.
-const int longitudMinima = 3;
+const int longitudMinima = 1;
 
 /// La unión de las palabras en español, en inglés y de nombres propios.
 ///

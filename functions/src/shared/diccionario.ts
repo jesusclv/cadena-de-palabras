@@ -8,7 +8,7 @@
  */
 
 /** Versión del formato que lee este archivo. Es la misma que en Dart. */
-export const FORMATO_COMPACTO = 2;
+export const FORMATO_COMPACTO = 3;
 
 const FIRMA = "CDPD";
 const TAMANO_CABECERA = 16;
@@ -22,7 +22,6 @@ export class DiccionarioCompacto {
 
   private readonly datos: DataView;
   private readonly inicioLetras: number;
-  private readonly finLetras: number;
 
   /** Lee el diccionario sin copiar `bytes`. Lanza un error si están dañados. */
   constructor(private readonly bytes: Uint8Array) {
@@ -43,24 +42,16 @@ export class DiccionarioCompacto {
     if (this.inicioLetras > bytes.length) {
       throw new Error("El archivo está incompleto");
     }
-    this.finLetras = this.posicion(this.cantidad);
-    if (this.finLetras + this.cantidad !== bytes.length) {
+    if (this.posicion(this.cantidad) !== bytes.length) {
       throw new Error("El tamaño del archivo no coincide");
     }
   }
 
   /** Indica si `palabra`, ya normalizada (JR-03), está en el diccionario. */
   contiene(palabra: string): boolean {
-    return this.nivelDe(palabra) !== null;
-  }
-
-  /** El nivel de frecuencia de `palabra`, de 0 a 255, o null si no está. */
-  nivelDe(palabra: string): number | null {
     const codigos = codigosDe(palabra);
     const indice = this.primeraDesde(codigos);
-    return indice < this.cantidad && this.comparar(indice, codigos) === 0
-      ? this.bytes[this.finLetras + indice]!
-      : null;
+    return indice < this.cantidad && this.comparar(indice, codigos) === 0;
   }
 
   /** Cuántas palabras empiezan con `letra`: dos búsquedas binarias (JR-07). */

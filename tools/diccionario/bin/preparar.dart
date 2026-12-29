@@ -54,7 +54,8 @@ Future<void> main(List<String> argumentos) async {
   }
   Iterable<String> lista(String ruta) => leerLista(File(ruta).readAsStringSync());
 
-  final union = Union();
+  final union =
+      Union(cortas: normalizarLista(lista('propias/cortas.txt')));
   final wikidata = File(rutas['wikidata']!).openRead().transform(gzip.decoder);
   final participios = <String>{};
   await for (final forma in leerWikidata(wikidata, participios: participios)) {
@@ -91,7 +92,8 @@ Future<void> main(List<String> argumentos) async {
 
   final odio =
       conInfinitivosEnSe(normalizarLista(lista('exclusiones/odio.txt')));
-  final reservadas = conInfinitivosEnSe({
+  final excluidas = conInfinitivosEnSe({
+    ...odio,
     ...normalizarLista(lista('exclusiones/groserias.txt')),
     ...lista('exclusiones/groserias_verbos.txt').expand(conjugarRegular),
     ...normalizarLista(lista('exclusiones/sexual.txt')),
@@ -102,7 +104,6 @@ Future<void> main(List<String> argumentos) async {
   });
   final quitadas = union.excluir(odio);
 
-  final excluidas = {...odio, ...reservadas};
   final comunes = {
     'espanol': clasificar(
       resumen
@@ -118,8 +119,12 @@ Future<void> main(List<String> argumentos) async {
       excluidas: excluidas,
     ),
   };
+  // Se quitan al final para que la lista solo pierda esas palabras. Si se
+  // excluyeran antes, entrarían otras sin revisar en su lugar.
+  final infantiles = normalizarLista(lista('exclusiones/infantiles.txt'));
   final rangos = unirRangos([
-    ...comunes.values.map((c) => c.rangos),
+    for (final c in comunes.values)
+      {...c.rangos}..removeWhere((palabra, _) => infantiles.contains(palabra)),
     {
       for (final palabra in normalizarLista(lista('propias/comunes.txt')))
         palabra: rangosDeFrecuencia,
@@ -131,17 +136,19 @@ Future<void> main(List<String> argumentos) async {
   if (fueraDelDiccionario.isNotEmpty) {
     throw StateError('La lista común no es un subconjunto: $fueraDelDiccionario');
   }
+  final escasas = letrasEscasas(rangos.keys, diccionario: union.palabras);
+  if (escasas.isNotEmpty) {
+    throw StateError('Faltan palabras en propias/comunes.txt: cada letra '
+        'necesita $minimoDeComunes y hay $escasas');
+  }
 
   final version = registro.versionDiccionario;
-  final niveles = nivelesDeFrecuencia(union.palabras,
-      apariciones: {for (final f in resumen) f.palabra: f.minusculas},
-      reservadas: reservadas);
-  final diccionario = codificarDiccionario(niveles, version: version);
+  final diccionario = codificarDiccionario(union.palabras, version: version);
   final listaComun = codificarListaComun(rangos, version: version);
   Directory(_salida).createSync(recursive: true);
   File('$_salida/diccionario.bin').writeAsBytesSync(diccionario);
   File('$_salida/comunes.bin').writeAsBytesSync(listaComun);
-  File(_vectores).writeAsStringSync(vectoresDelDiccionario(niveles,
+  File(_vectores).writeAsStringSync(vectoresDelDiccionario(union.palabras,
       version: version, probadas: lista('test/vectores.txt')));
 
   _informar(union, quitadas, comunes, DiccionarioCompacto(diccionario),

@@ -17,6 +17,7 @@ void main() {
       'propias/verbos.txt',
       'propias/ingles.txt',
       'propias/comunes.txt',
+      'propias/cortas.txt',
       'exclusiones/groserias.txt',
       'exclusiones/groserias_verbos.txt',
       'exclusiones/sexual.txt',
@@ -24,6 +25,7 @@ void main() {
       'exclusiones/sensibles.txt',
       'exclusiones/sensibles_verbos.txt',
       'exclusiones/raras.txt',
+      'exclusiones/infantiles.txt',
       'exclusiones/odio.txt',
     ])
       ruta: entradas(ruta),

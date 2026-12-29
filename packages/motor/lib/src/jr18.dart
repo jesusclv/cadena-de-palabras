@@ -85,8 +85,8 @@ List<String> ordenarViables(Iterable<String> viables) {
 /// Fisher–Yates parcial sobre las letras viables ordenadas: en el paso i
 /// (de 0 a 3) se intercambia la posición i con la i + (r mod (n − i)), donde r
 /// es la siguiente salida del generador. Si hay menos de 4 viables se ofrecen
-/// todas; si no hay ninguna, devuelve una lista vacía y la partida termina por
-/// puntos (JR-14).
+/// todas; si no hay ninguna, devuelve una lista vacía y la partida termina
+/// (JR-14).
 List<String> opcionesDeLetra(Semilla semilla, Iterable<String> viables) {
   final lista = ordenarViables(viables);
   final n = lista.length;
@@ -104,7 +104,7 @@ List<String> opcionesDeLetra(Semilla semilla, Iterable<String> viables) {
 
 /// JR-18, paso 6: la letra de respaldo de JR-07, en la posición r mod n de las
 /// viables ordenadas, con la primera salida del generador. Devuelve `null` si
-/// no hay letras viables (la partida termina por puntos, JR-14).
+/// no hay letras viables (la partida termina, JR-14).
 String? letraDeRespaldo(Semilla semilla, Iterable<String> viables) {
   final lista = ordenarViables(viables);
   if (lista.isEmpty) return null;

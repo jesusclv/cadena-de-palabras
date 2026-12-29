@@ -1,4 +1,3 @@
-import 'package:motor/motor.dart';
 import 'package:preparar_diccionario/ngram.dart';
 import 'package:preparar_diccionario/preparacion.dart';
 import 'package:test/test.dart';
@@ -7,12 +6,21 @@ import 'package:test/test.dart';
 void main() {
   test('la unión normaliza, quita repetidas y cuenta los rechazos', () {
     final union = Union()
-      ..agregar('uno', ['Árbol', 'arbol', 'yo', 'a priori', 'ÑANDÚ'])
+      ..agregar('uno', ['Árbol', 'arbol', 'a priori', 'ÑANDÚ'])
       ..agregar('dos', ['árbol', 'sol']);
     expect(union.palabras, {'arbol', 'ñandu', 'sol'});
     expect(union.aportes, {'uno': 2, 'dos': 1});
     expect(union.rechazos, {
-      'uno': {'muy corta': 1, 'caracteres inválidos': 1},
+      'uno': {'caracteres inválidos': 1},
+    });
+  });
+
+  test('JR-04 a: de 1 y 2 letras solo entran las revisadas', () {
+    final union = Union(cortas: {'y', 'yo'})
+      ..agregar('uno', ['Yo', 'y', 'kg', 'b', 'sol']);
+    expect(union.palabras, {'yo', 'y', 'sol'});
+    expect(union.rechazos, {
+      'uno': {'corta sin revisar': 2},
     });
   });
 
@@ -25,7 +33,7 @@ void main() {
   test('las listas escritas a mano no admiten errores', () {
     expect(normalizarLista(['Xóchitl', 'jitomate']), {'xochitl', 'jitomate'});
     expect(() => normalizarLista(['dos palabras']), throwsFormatException);
-    expect(() => normalizarLista(['yo']), throwsFormatException);
+    expect(() => normalizarLista(['']), throwsFormatException);
   });
 
   test('los nombres suman las fuentes antes de aplicar el mínimo', () {
@@ -39,11 +47,11 @@ void main() {
   });
 
   group('JR-16: rangos de frecuencia', () {
-    final frecuencias = ['Que', 'de', 'casa', 'mala', 'perro', 'gato', 'casa', //
+    final frecuencias = ['Que', 'no', 'casa', 'mala', 'perro', 'gato', 'casa', //
       'rareza', 'mesa', 'silla'];
     final comunes = clasificar(
       frecuencias,
-      diccionario: {'que', 'casa', 'mala', 'perro', 'gato', 'mesa', 'silla'},
+      diccionario: {'que', 'no', 'casa', 'mala', 'perro', 'gato', 'mesa', 'silla'},
       excluidas: {'mala'},
     );
 
@@ -99,16 +107,14 @@ void main() {
         {'suicidar', 'suicidarse', 'suicida'});
   });
 
-  test('JR-15, JR-16: niveles por frecuencia, con las groserías reservadas', () {
-    final niveles = nivelesDeFrecuencia(
-        {'casa', 'zona', 'xifoides', 'xilema', 'mierda'},
-        apariciones: {'casa': 1000000, 'zona': 5000, 'xilema': 1, 'mierda': 900, 'fuera': 9000000},
-        reservadas: {'mierda'});
-    expect(niveles['casa'], nivelMaximo);
-    expect(niveles['zona'], inExclusiveRange(niveles['xilema']!, nivelMaximo));
-    expect(niveles['xilema'], greaterThan(nivelMinimo));
-    expect(niveles['xifoides'], nivelMinimo);
-    expect(niveles['mierda'], nivelReservado);
-    expect(niveles, hasLength(5));
+  test('JR-16: informa las letras con pocas palabras comunes', () {
+    final comunes = {
+      for (var i = 0; i < minimoDeComunes; i++) 'a${'b' * i}a',
+      'xilofono', 'ñandu', //
+    };
+    expect(
+        letrasEscasas(comunes, diccionario: {...comunes, 'relax', 'bebe'}),
+        // En la a hay suficientes, y ninguna palabra termina en ñ.
+        {'e': 0, 'o': 0, 'u': 0, 'x': 1});
   });
 }

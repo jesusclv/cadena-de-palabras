@@ -64,7 +64,6 @@ void main() {
       expect(c.jugar(palabra), isTrue);
       expect(c.activo, jugadorBot);
       expect(c.palabraDelBot, isNull);
-      expect(c.partida.puntos[persona], 4);
     });
   });
 
@@ -281,7 +280,7 @@ void main() {
           if (c.respondeLaPersona) {
             final usadas = {for (final j in c.partida.palabras) j.palabra};
             final letra = c.partida.letraObjetivo!;
-            expect(c.jugar(diccionario.masFrecuente(letra, usadas)!), isTrue);
+            expect(c.jugar(sinUsar(diccionario, letra, usadas)), isTrue);
           }
         }
         expect(c.terminada, isTrue);
@@ -324,7 +323,7 @@ void main() {
       );
       esperar(tiempo, () => c.respondeLaPersona);
       final letra = c.partida.letraObjetivo!;
-      final palabra = diccionario.masFrecuente(letra, const {})!;
+      final palabra = sinUsar(diccionario, letra, const {});
       final reloj = Stopwatch()..start();
       expect(c.jugar('${letra}zzzz'), isFalse);
       expect(c.jugar(palabra), isTrue);
@@ -333,6 +332,15 @@ void main() {
     });
   });
 }
+
+/// Cualquier palabra del [diccionario] con [letra] que no esté en [usadas].
+String sinUsar(
+  DiccionarioCompacto diccionario,
+  String letra,
+  Set<String> usadas,
+) => diccionario.palabras.firstWhere(
+  (palabra) => palabra.startsWith(letra) && !usadas.contains(palabra),
+);
 
 /// Un cronómetro que avanza a mano.
 class _Cronometro extends Fake implements Stopwatch {

@@ -302,9 +302,6 @@ class _PantallaPartidaState extends State<PantallaPartida> {
         MotivoFin.sinVidas when ganador == persona => textos.finBotSinVidas,
         MotivoFin.sinVidas => textos.finSinVidas,
         MotivoFin.rendicion => textos.finRendicion,
-        MotivoFin.limiteDePalabras => textos.finLimite(
-          partida.configuracion.limiteDePalabras,
-        ),
         MotivoFin.sinLetrasViables => textos.finSinLetras,
       }, textAlign: .center),
       const SizedBox(height: 24),
@@ -325,10 +322,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
     final partida = _controlador.partida;
     return [
       Text(
-        textos.palabrasUsadas(
-          partida.palabras.length,
-          partida.configuracion.limiteDePalabras,
-        ),
+        textos.palabrasUsadas(partida.palabras.length),
         style: Theme.of(context).textTheme.titleSmall,
       ),
       const SizedBox(height: 8),

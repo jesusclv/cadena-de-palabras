@@ -3,6 +3,6 @@
 # Son válidas y los jugadores sí pueden usarlas, pero en el bot parecen un
 # error. Lo que sigue a "#" es un comentario.
 
-# Decidido el 28 de diciembre de 2026. «ño» también se pidió, pero no hace falta:
-# tiene 2 letras y nadie puede jugarla (JR-04 a).
+# Decidido el 28 de diciembre de 2026. «ño» no hace falta aquí: tiene 2 letras y
+# el bot solo usa palabras de 3 o más (JR-16).
 ños ñor ñas

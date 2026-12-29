@@ -80,7 +80,6 @@ void main() {
       expect(partida.deadlineMs, isNull);
       expect(partida.letraObjetivo, isNull);
       expect(partida.vidas, {a: 3, b: 3});
-      expect(partida.puntos, {a: 0, b: 0});
     });
 
     test('las opciones salen de JR-18 con la hora del teléfono y seq 0', () {
@@ -200,7 +199,7 @@ void main() {
     });
   });
 
-  group('jugadas (JR-04 a JR-08, JR-13)', () {
+  group('jugadas (JR-04 a JR-08)', () {
     test('ejemplo de la sección 3.2', () {
       final diccionario = DiccionarioEnMemoria([
         'Lupita', 'apple', 'español', //
@@ -210,14 +209,14 @@ void main() {
       var partida =
           aceptada(eleccion.elegirLetra('l', ahoraMs: inicio));
       partida = jugar(partida, 'Lupita');
-      expect((partida.puntos[a], partida.letraObjetivo), (6, 'a'));
+      expect(partida.letraObjetivo, 'a');
       partida = jugar(partida, 'apple');
-      expect((partida.puntos[b], partida.letraObjetivo), (5, 'e'));
+      expect(partida.letraObjetivo, 'e');
       partida = jugar(partida, 'español');
-      expect((partida.puntos[a], partida.letraObjetivo), (13, 'l'));
+      expect(partida.letraObjetivo, 'l');
       expect(partida.turnoDe, b);
-      expect([for (final j in partida.palabras) (j.jugador, j.palabra, j.puntos)],
-          [(a, 'lupita', 6), (b, 'apple', 5), (a, 'español', 7)]);
+      expect([for (final j in partida.palabras) (j.jugador, j.palabra)],
+          [(a, 'lupita'), (b, 'apple'), (a, 'español')]);
 
       final repetida = partida.jugar('lupita', ahoraMs: partida.ultimaEscrituraMs);
       expect((repetida as JugadaRechazada).motivo, MotivoRechazo.repetida);
@@ -310,53 +309,31 @@ void main() {
     }
   });
 
-  group('final por puntos (JR-14)', () {
-    test('termina en la palabra 60, no antes', () {
-      final casi = jugarVarias(elegir(iniciar()), 59);
-      expect(casi.estado, EstadoPartida.jugando);
-      final fin = jugarAlgo(casi);
-      expect(fin.estado, EstadoPartida.terminada);
-      expect(fin.palabras, hasLength(60));
-      expect(fin.desenlace!.motivo, MotivoFin.limiteDePalabras);
-      // Todas valen 3 puntos y nadie perdió vidas.
-      expect(fin.puntos, {a: 90, b: 90});
-      expect(fin.desenlace!.ganador, isNull);
+  group('final sin letras viables (JR-14)', () {
+    test('no hay límite de palabras', () {
+      final partida = jugarVarias(elegir(iniciar()), 200);
+      expect(partida.estado, EstadoPartida.jugando);
+      expect(partida.palabras, hasLength(200));
     });
 
-    test('gana quien tenga más puntos, aunque tenga menos vidas', () {
-      final diccionario = DiccionarioEnMemoria([
-        'aaaaab', ...palabrasCon('a', 'b', 6), ...palabrasCon('b', 'a', 6), //
-      ]);
-      const configuracion = ConfiguracionPartida(limiteDePalabras: 2);
-      // a pierde una vida y elige; le toca a b.
-      final reinicio = aceptada(iniciar(
-              diccionario: diccionario, configuracion: configuracion)
-          .elegirLetra('b', ahoraMs: inicio)).vencerTiempo(
-        ahoraMs: inicio + 20000,
-      );
-      final turnoDeB =
-          aceptada(reinicio.elegirLetra('b', ahoraMs: inicio + 20000));
-      final fin = jugar(jugar(turnoDeB, 'baa'), 'aaaaab');
-      expect(fin.vidas, {a: 2, b: 3});
-      expect(fin.puntos, {a: 6, b: 3});
-      expect(fin.desenlace!.ganador, a);
-    });
-
-    test('con empate en puntos gana quien tenga más vidas', () {
-      const configuracion = ConfiguracionPartida(limiteDePalabras: 2);
-      final partida = perderVida(elegir(iniciar(configuracion: configuracion)));
-      final fin = jugarVarias(partida, 2);
-      expect(fin.puntos, {a: 3, b: 3});
-      expect(fin.desenlace!.ganador, b);
-    });
-
-    test('sin letras viables termina por puntos', () {
+    test('con las mismas vidas es empate', () {
       final turno = elegir(iniciar(
           diccionario: DiccionarioEnMemoria(palabrasCon('a', 'b', 5))));
       final fin = jugar(turno, 'aab');
+      expect(fin.estado, EstadoPartida.terminada);
       expect(fin.desenlace!.motivo, MotivoFin.sinLetrasViables);
-      expect(fin.desenlace!.ganador, a);
+      expect(fin.desenlace!.ganador, isNull);
       expect(fin.palabras, hasLength(1));
+    });
+
+    test('gana quien tenga más vidas, aunque el rival jugara la última', () {
+      final partida = perderVida(elegir(iniciar(
+          diccionario: DiccionarioEnMemoria(palabrasCon('a', 'b', 5)))));
+      expect(partida.vidas, {a: 2, b: 3});
+      final fin = jugar(partida, 'aab');
+      expect(fin.palabras.single.jugador, b);
+      expect(fin.desenlace!.motivo, MotivoFin.sinLetrasViables);
+      expect(fin.desenlace!.ganador, b);
     });
 
     test('un diccionario sin letras viables termina en empate al iniciar', () {
@@ -386,7 +363,6 @@ void main() {
       final turno = elegir(iniciar());
       jugarAlgo(turno);
       expect(turno.palabras, isEmpty);
-      expect(turno.puntos, {a: 0, b: 0});
       expect(() => turno.vidas[a] = 9, throwsUnsupportedError);
       expect(() => turno.palabras.clear(), throwsUnsupportedError);
     });
@@ -412,11 +388,10 @@ void main() {
   });
 
   test('200 partidas simuladas terminan y cumplen las reglas en cada paso', () {
-    final motivos = <MotivoFin>{};
     for (var numero = 0; numero < 200; numero++) {
       final azar = Mulberry32(numero);
-      // De nunca a casi la mitad de los turnos perdidos por tiempo.
-      final porcentajeDeFallos = numero % 5 * 12;
+      // Del 6 % a casi la mitad de los turnos perdidos por tiempo.
+      final porcentajeDeFallos = 6 + numero % 5 * 10;
       var partida = iniciar(primerTurno: Jugador.values[numero % 2]);
       while (partida.estado != EstadoPartida.terminada) {
         final anterior = partida;
@@ -438,21 +413,11 @@ void main() {
           expect(partida.palabras.last.jugador, anterior.turnoDe);
         }
         expect(partida.seq, anterior.seq + 1);
-        for (final jugador in Jugador.values) {
-          expect(
-              partida.puntos[jugador],
-              partida.palabras
-                  .where((jugada) => jugada.jugador == jugador)
-                  .fold(0, (suma, jugada) => suma + jugada.palabra.length));
-        }
       }
       expect({for (final j in partida.palabras) j.palabra},
           hasLength(partida.palabras.length));
-      expect(partida.palabras.length, lessThanOrEqualTo(60));
-      expect(partida.desenlace!.motivo == MotivoFin.sinVidas,
-          partida.vidas.containsValue(0));
-      motivos.add(partida.desenlace!.motivo);
+      expect(partida.desenlace!.motivo, MotivoFin.sinVidas);
+      expect(partida.vidas[partida.desenlace!.ganador!.rival], 0);
     }
-    expect(motivos, {MotivoFin.sinVidas, MotivoFin.limiteDePalabras});
   });
 }

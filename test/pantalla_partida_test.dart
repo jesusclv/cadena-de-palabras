@@ -95,9 +95,8 @@ void main() {
 
     await esperar(tester, find.text('Tu turno'));
     expect(find.textContaining('El bot jugó «c'), findsOneWidget);
-    expect(find.text('4 puntos'), findsOneWidget);
     expect(find.byType(Chip), findsOneWidget);
-    expect(find.text('Palabras usadas: 1 de 60'), findsOneWidget);
+    expect(find.text('Palabras usadas: 1'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
   });
 
@@ -126,7 +125,7 @@ void main() {
         .data!;
     for (final (palabra, motivo) in [
       ('${letra}4sa', 'Usa solo letras, sin espacios ni signos.'),
-      ('${letra}a', 'Debe tener 3 letras o más.'),
+      ('   ', 'Escribe una palabra.'),
       ('${otra}baa', 'Debe empezar con ${letra.toUpperCase()}.'),
       ('${letra}xyz', 'No está en el diccionario.'),
       if (usada.startsWith(letra)) (usada, 'Ya se usó en esta partida.'),

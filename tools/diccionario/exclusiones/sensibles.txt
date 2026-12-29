@@ -165,8 +165,8 @@ anorexic anorexics bulimic bulimics
 
 # Drogas y sobredosis (decidido el 27 de diciembre de 2026)
 # Fuera a propósito: droguería y drugstore (tiendas), estupefacto (asombrado),
-# éxtasis y ecstasy (emoción), adicto y adicción (también a otras cosas) y
-# narcolepsia (enfermedad del sueño).
+# ecstasy (emoción) y narcolepsia (enfermedad del sueño). Éxtasis, adicto y
+# adicción están en infantiles.txt.
 droga drogas drogata drogatas drogota drogotas
 drogadicto drogadicta drogadictos drogadictas drogadicción drogadicciones
 drogodependencia drogodependencias drogodependiente drogodependientes
@@ -239,9 +239,7 @@ strangleholds strangulate strangulated strangulates strangulating strangulation
 strangulations
 balacera balaceras
 
-# Decidido el 27 de diciembre de 2026: el bot SÍ puede usar muerte, morir,
-# matar, cadáver, violencia, violento, guerra, kill, violence, adicto y adicción,
-# con sus formas.
-#
-# Decidido el 28 de diciembre de 2026: también SÍ puede usar éxtasis, ecstasy,
-# segregación, segregar, segregation, supremacía y supremacy, con sus formas.
+# Decidido el 28 de diciembre de 2026: el bot SÍ puede usar segregación,
+# segregar, segregation, supremacía y supremacy, con sus formas. Muerte, matar,
+# guerra, violencia, adicto, éxtasis y otras están en infantiles.txt: tampoco
+# las usa.
