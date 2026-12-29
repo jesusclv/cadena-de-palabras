@@ -62,14 +62,12 @@ class DiccionarioCompacto implements Diccionario {
   bool contiene(String palabra) => _bloque.indiceDe(palabra) != null;
 
   @override
-  int contarPorInicio(String inicio) {
-    final (desde, hasta) = _bloque.rangoDeInicio(inicio);
-    return hasta - desde;
-  }
+  int contarPorInicio(String inicio) => _bloque.contarPorInicio(inicio);
 }
 
-/// Lista de palabras comunes para el bot y las pistas (JR-15, JR-16).
-class ListaComun {
+/// Lista de palabras comunes para el bot y las pistas (JR-15, JR-16), y para saber
+/// si un inicio de 2 o 3 letras se puede pedir (JR-07).
+class ListaComun implements ConjuntoDePalabras {
   final _Bloque _bloque;
 
   /// Lee la lista sin copiar [bytes]. Lanza [FormatException] si no tienen el
@@ -85,6 +83,12 @@ class ListaComun {
 
   /// Todas las palabras, en el orden del archivo.
   Iterable<String> get palabras => _bloque.palabrasEntre(0, cantidad);
+
+  @override
+  bool contiene(String palabra) => _bloque.indiceDe(palabra) != null;
+
+  @override
+  int contarPorInicio(String inicio) => _bloque.contarPorInicio(inicio);
 
   /// El rango de frecuencia de [palabra], de 1 a [rangosDeFrecuencia], o `null`
   /// si no está en la lista.
@@ -223,6 +227,11 @@ class _Bloque {
     final codigos = inicio.codeUnits;
     final siguiente = [...codigos]..last += 1;
     return (_primeraDesde(codigos), _primeraDesde(siguiente));
+  }
+
+  int contarPorInicio(String inicio) {
+    final (desde, hasta) = rangoDeInicio(inicio);
+    return hasta - desde;
   }
 
   /// Búsqueda binaria: índice de la primera palabra mayor o igual a [codigos].

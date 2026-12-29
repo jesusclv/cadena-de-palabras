@@ -36,6 +36,7 @@ void main() {
   }) =>
       Partida.iniciar(
         diccionario: diccionario ?? amplio,
+        comunes: diccionario ?? amplio,
         primerTurno: primerTurno,
         ahoraMs: inicio,
         configuracion: configuracion,
@@ -204,17 +205,22 @@ void main() {
       expect(partida.configuracion.etapa(30).letras, 3);
       // Con cada inicio de 3 letras hay 7 palabras como máximo.
       expect(partida.inicioObjetivo, hasLength(2));
-      final larga = Partida.iniciar(
-        diccionario: DiccionarioEnMemoria([
-          'aaa', for (final l in alfabeto) 'aaa$l', //
-        ]),
-        primerTurno: a,
-        ahoraMs: inicio,
-        configuracion: const ConfiguracionPartida(etapas: [
-          Etapa(desde: 1, letras: 3, tiempo: Duration(seconds: 12)),
-        ]),
-      );
-      expect(jugar(elegir(larga), 'aaa').inicioObjetivo, 'aaa');
+      final palabras =
+          DiccionarioEnMemoria(['aaa', for (final l in alfabeto) 'aaa$l']);
+      Partida larga(ConjuntoDePalabras comunes) => Partida.iniciar(
+            diccionario: palabras,
+            comunes: comunes,
+            primerTurno: a,
+            ahoraMs: inicio,
+            configuracion: const ConfiguracionPartida(etapas: [
+              Etapa(desde: 1, letras: 3, tiempo: Duration(seconds: 12)),
+            ]),
+          );
+      expect(jugar(elegir(larga(palabras)), 'aaa').inicioObjetivo, 'aaa');
+      // Si no son comunes, no cuentan (JR-07).
+      expect(
+          jugar(elegir(larga(DiccionarioEnMemoria([]))), 'aaa').inicioObjetivo,
+          'a');
     });
   });
 

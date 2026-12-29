@@ -133,6 +133,7 @@ ResumenBot simularBot({
         palabra: palabra,
         letras: reglas.etapa(partida.palabras.length + 1).letras,
         diccionario: diccionario,
+        comunes: comunes,
         usadas: usadas,
         semilla: Semilla(
             ultimaEscrituraMs: partida.ultimaEscrituraMs, seq: partida.seq),
@@ -177,6 +178,7 @@ ResumenBot simularBot({
     final empieza = 1800000000000 + azar.nextInt(1 << 31);
     var partida = Partida.iniciar(
       diccionario: diccionario,
+      comunes: comunes,
       primerTurno: Jugador.values[numero % 2],
       ahoraMs: empieza,
     );

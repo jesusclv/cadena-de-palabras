@@ -97,6 +97,7 @@ final class AccionFueraDeTiempo extends ResultadoAccion {
 /// [ArgumentError] si la hora es anterior a [ultimaEscrituraMs].
 final class Partida {
   final Diccionario _diccionario;
+  final ConjuntoDePalabras _comunes;
   final ConfiguracionPartida configuracion;
   final EstadoPartida estado;
 
@@ -138,6 +139,7 @@ final class Partida {
 
   Partida._({
     required Diccionario diccionario,
+    required ConjuntoDePalabras comunes,
     required this.configuracion,
     required this.estado,
     required this.seq,
@@ -152,23 +154,27 @@ final class Partida {
     this.pickDeadlineMs,
     this.desenlace,
   })  : _diccionario = diccionario,
+        _comunes = comunes,
         vidas = Map.unmodifiable(vidas),
         palabras = List.unmodifiable(palabras),
         opciones = List.unmodifiable(opciones);
 
   /// Empieza una partida: el rival de [primerTurno] elige la primera letra
-  /// (JR-02). Quien llama sortea [primerTurno] (JR-01).
+  /// (JR-02). Quien llama sortea [primerTurno] (JR-01). [comunes] decide cuándo
+  /// se piden 2 o 3 letras (JR-07).
   ///
   /// No hay un cambio de estado anterior, así que la semilla usa [ahoraMs] y
   /// `seq` 0.
   factory Partida.iniciar({
     required Diccionario diccionario,
+    required ConjuntoDePalabras comunes,
     required Jugador primerTurno,
     required int ahoraMs,
     ConfiguracionPartida configuracion = ConfiguracionPartida.contraBot,
   }) =>
       Partida._(
         diccionario: diccionario,
+        comunes: comunes,
         configuracion: configuracion,
         // Estado provisional: _reiniciarCadena devuelve el definitivo.
         estado: EstadoPartida.eligiendoLetra,
@@ -250,6 +256,7 @@ final class Partida {
       palabra: palabra,
       letras: configuracion.etapa(jugadas.length).letras,
       diccionario: _diccionario,
+      comunes: _comunes,
       usadas: usadas,
       semilla: semillaNueva,
       minimoConVarias: configuracion.minimoConVariasLetras,
@@ -340,6 +347,7 @@ final class Partida {
     final jugadas = palabras ?? this.palabras;
     return Partida._(
       diccionario: _diccionario,
+      comunes: _comunes,
       configuracion: configuracion,
       estado: estado,
       seq: seq + 1,

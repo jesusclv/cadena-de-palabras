@@ -49,6 +49,7 @@ void main() {
               ConfiguracionPartida.contraBot}) =>
       Partida.iniciar(
           diccionario: diccionario,
+          comunes: comunes,
           primerTurno: primerTurno,
           ahoraMs: inicio,
           configuracion: configuracion);
@@ -59,6 +60,7 @@ void main() {
     for (var ms = 0;; ms++) {
       final partida = Partida.iniciar(
           diccionario: diccionario,
+          comunes: comunes,
           primerTurno: yo,
           ahoraMs: inicio + ms,
           configuracion: configuracion);
@@ -102,6 +104,11 @@ void main() {
         for (final l in alfabeto) 'a$l',
       ];
       final d = DiccionarioCompacto(codificarDiccionario(palabras, version: 1));
+      // En su rango, el bot solo tiene cata y cama.
+      final lista = ListaComun(codificarListaComun({
+        for (final p in palabras)
+          if (p.length > 2) p: p.startsWith('c') ? 1 : 2,
+      }, version: 1));
       const configuracion = ConfiguracionPartida(etapas: [
         Etapa(desde: 1, letras: 1, tiempo: Duration(seconds: 15)),
         Etapa(desde: 2, letras: 2, tiempo: Duration(seconds: 15)),
@@ -111,14 +118,14 @@ void main() {
       do {
         partida = Partida.iniciar(
             diccionario: d,
+            comunes: lista,
             primerTurno: yo,
             ahoraMs: ms++,
             configuracion: configuracion);
       } while (!partida.opciones.contains('c'));
       partida = aceptada(partida.elegirLetra('c', ahoraMs: ms));
       final bot = Bot(
-          comunes: ListaComun(
-              codificarListaComun({'cata': 1, 'cama': 1}, version: 1)),
+          comunes: lista,
           diccionario: d,
           configuracion: fija(candidatas: 2),
           azar: Random(1));
@@ -162,6 +169,7 @@ void main() {
           codificarDiccionario(rangos.keys, version: 1));
       final partida = aceptada(Partida.iniciar(
               diccionario: pequeno,
+              comunes: comunes,
               primerTurno: yo,
               ahoraMs: inicio,
               configuracion: const ConfiguracionPartida(umbralViable: 10))
@@ -194,6 +202,7 @@ void main() {
           azar: Random(1));
       var partida = Partida.iniciar(
           diccionario: conC,
+          comunes: conC,
           primerTurno: yo,
           ahoraMs: inicio,
           configuracion: const ConfiguracionPartida(umbralViable: 1));

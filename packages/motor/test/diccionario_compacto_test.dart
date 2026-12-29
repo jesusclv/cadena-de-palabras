@@ -116,6 +116,15 @@ void main() {
       expect(lista.rangoDe('perro'), isNull);
     });
 
+    test('JR-07: busca y cuenta por inicio, sin importar el rango', () {
+      expect(lista.contiene('cofre'), isTrue);
+      expect(lista.contiene('perro'), isFalse);
+      expect(lista.contarPorInicio('c'), 3);
+      expect(lista.contarPorInicio('ca'), 2);
+      expect(lista.contarPorInicio('ña'), 1);
+      expect(lista.contarPorInicio('na'), 0);
+    });
+
     test('JR-16: filtra por letra y rango', () {
       expect(lista.palabrasCon('c', rango: 1), ['cama', 'casa']);
       expect(lista.palabrasCon('c', rango: 3), ['cofre']);

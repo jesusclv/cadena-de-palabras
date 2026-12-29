@@ -45,19 +45,20 @@ final class BotSinRespuesta extends DecisionBot {
 /// bot (JR-16).
 final class Bot {
   final ConfiguracionBot configuracion;
-  final ListaComun _comunes;
+
+  /// Las palabras que puede jugar. La partida debe usar la misma lista (JR-07).
+  final ListaComun comunes;
   final DiccionarioCompacto _diccionario;
   final Random _azar;
 
   /// [azar] permite repetir una partida en las pruebas. Nada de lo que decide
   /// el bot tiene que coincidir con el servidor, así que no usa JR-18.
   Bot({
-    required ListaComun comunes,
+    required this.comunes,
     required DiccionarioCompacto diccionario,
     this.configuracion = const ConfiguracionBot(),
     Random? azar,
-  })  : _comunes = comunes,
-        _diccionario = diccionario,
+  })  : _diccionario = diccionario,
         _azar = azar ?? Random();
 
   /// Qué hace el bot, que juega como [yo], en el estado actual de [partida].
@@ -132,7 +133,7 @@ final class Bot {
         if (r != etapa.rango) r,
     ]) {
       final libres = [
-        for (final palabra in _comunes.palabrasCon(inicio, rango: rango))
+        for (final palabra in comunes.palabrasCon(inicio, rango: rango))
           if (!usadas.contains(palabra)) palabra,
       ];
       if (libres.isEmpty) continue;
@@ -154,6 +155,7 @@ final class Bot {
       palabra: palabra,
       letras: configuracion.etapa(partida.palabras.length + 1).letras,
       diccionario: _diccionario,
+      comunes: comunes,
       usadas: usadas,
       semilla: Semilla(
           ultimaEscrituraMs: partida.ultimaEscrituraMs, seq: partida.seq),

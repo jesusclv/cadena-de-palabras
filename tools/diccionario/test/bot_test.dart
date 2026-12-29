@@ -54,6 +54,17 @@ void main() {
     expect(etapas[3].porLetras.keys, unorderedEquals([1, 2, 3]));
   });
 
+  test('solo pide 2 o 3 letras que el bot pueda responder (JR-07)', () {
+    for (final MapEntry(key: persona, value: r) in resumenes.entries) {
+      for (final etapa in r.etapas) {
+        expect(etapa.sinPalabras, 0, reason: persona.name);
+      }
+    }
+    // «ia» tiene 24 palabras en el diccionario y ninguna común.
+    expect(diccionario.contarPorInicio('ia'), greaterThan(15));
+    expect(comunes.contarPorInicio('ia'), 0);
+  });
+
   test('sin palabras comunes para el inicio, no responde (JR-16)', () {
     final sinX = ListaComun(codificarListaComun({
       for (final palabra in comunes.palabras)
@@ -64,7 +75,10 @@ void main() {
     Partida partida;
     do {
       partida = Partida.iniciar(
-          diccionario: diccionario, primerTurno: Jugador.b, ahoraMs: ms++);
+          diccionario: diccionario,
+          comunes: sinX,
+          primerTurno: Jugador.b,
+          ahoraMs: ms++);
     } while (!partida.opciones.contains('x'));
     partida = (partida.elegirLetra('x', ahoraMs: ms) as AccionAceptada).partida;
     expect(bot.decidir(partida, yo: Jugador.b), isA<BotSinRespuesta>());

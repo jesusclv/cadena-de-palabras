@@ -8,6 +8,17 @@ library;
 /// de la especificación, hay que regenerar el diccionario.
 const int longitudMinima = 1;
 
+/// Un conjunto de palabras normalizadas en el que se busca y se cuenta: el
+/// [Diccionario] completo o la lista común.
+abstract interface class ConjuntoDePalabras {
+  /// Indica si [palabra], ya normalizada, está en el conjunto.
+  bool contiene(String palabra);
+
+  /// Cuántas palabras empiezan con [inicio], que tiene una letra o más, usadas o
+  /// no.
+  int contarPorInicio(String inicio);
+}
+
 /// La unión de las palabras en español, en inglés y de nombres propios.
 ///
 /// Toda implementación debe cumplir:
@@ -17,11 +28,4 @@ const int longitudMinima = 1;
 ///   [contarPorInicio] cuente únicamente palabras que se pueden jugar (JR-07).
 /// - No tiene repetidas: una palabra que existe en los dos idiomas aparece una
 ///   sola vez (JR-05).
-abstract interface class Diccionario {
-  /// Indica si [palabra], ya normalizada, está en el diccionario.
-  bool contiene(String palabra);
-
-  /// Cuántas palabras empiezan con [inicio], que tiene una letra o más, usadas o
-  /// no.
-  int contarPorInicio(String inicio);
-}
+abstract interface class Diccionario implements ConjuntoDePalabras {}

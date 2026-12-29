@@ -48,6 +48,7 @@ void main() {
           palabra: palabra,
           letras: 1,
           diccionario: diccionario,
+          comunes: diccionario,
           usadas: usadas,
           semilla: semilla,
           minimoConVarias: 15,
@@ -114,6 +115,7 @@ void main() {
           palabra: 'sol',
           letras: 1,
           diccionario: diccionario,
+          comunes: diccionario,
           usadas: {},
           semilla: semilla,
           minimoConVarias: 15,
@@ -136,11 +138,12 @@ void main() {
         [for (var i = 0; i < cantidad; i++) '$inicio${alfabeto[i]}z'];
 
     String? siguiente(String palabra, int letras, List<String> palabras,
-            {Set<String> usadas = const {}}) =>
+            {Set<String> usadas = const {}, List<String>? comunes}) =>
         siguienteInicio(
           palabra: palabra,
           letras: letras,
           diccionario: DiccionarioEnMemoria(palabras),
+          comunes: DiccionarioEnMemoria(comunes ?? palabras),
           usadas: usadas,
           semilla: semilla,
           minimoConVarias: 15,
@@ -166,6 +169,20 @@ void main() {
       expect(siguiente('casa', 2, palabras, usadas: {palabras.first}), 'a');
       // «sasa» empieza y termina con sa: al jugarla quedan 14.
       expect(siguiente('sasa', 2, [...con('sa', 14), 'sasa', 'ala']), 'a');
+    });
+
+    test('solo cuentan las comunes, y solo las comunes se descuentan', () {
+      final comunes = con('sa', 15);
+      final palabras = [...comunes, ...con('asa', 20), 'sapito', 'ala'];
+      expect(siguiente('casa', 3, palabras, comunes: comunes), 'sa');
+      expect(
+          siguiente('casa', 3, palabras, comunes: comunes, usadas: {'sapito'}),
+          'sa');
+      expect(
+          siguiente('casa', 3, palabras,
+              comunes: comunes, usadas: {comunes.first}),
+          'a');
+      expect(siguiente('casa', 3, palabras, comunes: []), 'a');
     });
 
     test('con 1 letra basta una palabra', () {
