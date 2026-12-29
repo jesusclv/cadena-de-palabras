@@ -12,6 +12,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  hugeicons: ^4.5.0
   intl: any # La versión la fija flutter_localizations.
   material_ui: ^1.1.0
   motor:
@@ -23,9 +24,9 @@ dev_dependencies:
   analyzer: ^14.8.0
   crypto: ^3.0.0
   fake_async: ^1.3.0
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
   shared_preferences_platform_interface: ^2.4.2
 
 flutter:

@@ -158,11 +158,11 @@
   "@volverInicio": {
     "description": "Botón del resultado."
   },
-  "jugarContraBot": "Jugar contra el bot",
+  "jugarContraBot": "Jugar contra Leo",
   "@jugarContraBot": {
     "description": "Botón de la pantalla de inicio y título de la preparación (RF-14)."
   },
-  "nivelDelBot": "Nivel del bot",
+  "nivelDelBot": "Nivel de Leo",
   "@nivelDelBot": {
     "description": "Preparación: elección del nivel (RF-14)."
   },
@@ -178,11 +178,11 @@
   "@nivelDificil": {
     "description": "Nivel del bot."
   },
-  "primeraLetraPersona": "Tú eliges la primera letra y el bot responde. Tienes 8 segundos para elegirla.",
+  "primeraLetraPersona": "Tú eliges la primera letra y Leo responde. Tienes 8 segundos para elegirla.",
   "@primeraLetraPersona": {
     "description": "Preparación, si la persona elige la primera letra (JR-01, JR-02)."
   },
-  "primeraLetraBot": "El bot elige la primera letra y tú respondes.",
+  "primeraLetraBot": "Leo elige la primera letra y tú respondes.",
   "@primeraLetraBot": {
     "description": "Preparación, si el bot elige la primera letra (JR-01, JR-02)."
   },
@@ -190,20 +190,24 @@
   "@tu": {
     "description": "Nombre de la persona en el marcador."
   },
-  "bot": "Bot ({nivel})",
+  "bot": "Leo ({nivel})",
   "@bot": {
-    "description": "Nombre del bot en el marcador. Siempre debe decir que es un bot (JR-16).",
+    "description": "Nombre del bot en el marcador. Se llama Leo, por «leer»; la app no usa la palabra «bot» (JR-16).",
     "placeholders": {
       "nivel": {
         "type": "String"
       }
     }
   },
+  "jugadorAutomatico": "Jugador automático",
+  "@jugadorAutomatico": {
+    "description": "Lo que TalkBack dice del icono de robot junto al nombre de Leo (JR-16, RNF-14)."
+  },
   "tuTurno": "Tu turno",
   "@tuTurno": {
     "description": "Título cuando la persona elige letra o responde."
   },
-  "turnoDelBot": "Turno del bot",
+  "turnoDelBot": "Turno de Leo",
   "@turnoDelBot": {
     "description": "Título cuando el bot elige letra o responde."
   },
@@ -211,11 +215,11 @@
   "@partidaTerminada": {
     "description": "Título del resultado."
   },
-  "eligeLetra": "Elige la letra para el bot",
+  "eligeLetra": "Elige la letra para Leo",
   "@eligeLetra": {
     "description": "Elección entre 4 letras (JR-02)."
   },
-  "botEligeLetra": "El bot está eligiendo tu letra…",
+  "botEligeLetra": "Leo está eligiendo tu letra…",
   "@botEligeLetra": {
     "description": "Elección entre 4 letras (JR-02)."
   },
@@ -223,15 +227,15 @@
   "@perdisteVida": {
     "description": "Aviso antes de elegir letra (JR-11)."
   },
-  "botPerdioVida": "Al bot se le acabó el tiempo y pierde una vida.",
+  "botPerdioVida": "A Leo se le acabó el tiempo y pierde una vida.",
   "@botPerdioVida": {
     "description": "Aviso mientras el bot elige letra (JR-11)."
   },
-  "botPiensa": "El bot está pensando…",
+  "botPiensa": "Leo está pensando…",
   "@botPiensa": {
     "description": "Durante el turno del bot."
   },
-  "botJugo": "El bot jugó «{palabra}».",
+  "botJugo": "Leo jugó «{palabra}».",
   "@botJugo": {
     "description": "Durante el turno de la persona.",
     "placeholders": {
@@ -244,11 +248,11 @@
   "@rendirsePregunta": {
     "description": "Confirmación antes de rendirse (RF-10)."
   },
-  "rendirseDetalle": "El bot gana la partida. El reloj sigue corriendo mientras decides.",
+  "rendirseDetalle": "Leo gana la partida. El reloj sigue corriendo mientras decides.",
   "@rendirseDetalle": {
     "description": "Confirmación antes de rendirse."
   },
-  "rendirseDetallePausa": "El bot gana la partida.",
+  "rendirseDetallePausa": "Leo gana la partida.",
   "@rendirseDetallePausa": {
     "description": "Confirmación antes de rendirse, con la partida en pausa."
   },
@@ -268,7 +272,7 @@
   "@ganaste": {
     "description": "Resultado."
   },
-  "ganoElBot": "Ganó el bot",
+  "ganoElBot": "Ganó Leo",
   "@ganoElBot": {
     "description": "Resultado."
   },
@@ -276,7 +280,7 @@
   "@finSinVidas": {
     "description": "Por qué terminó (JR-12)."
   },
-  "finBotSinVidas": "El bot se quedó sin vidas.",
+  "finBotSinVidas": "Leo se quedó sin vidas.",
   "@finBotSinVidas": {
     "description": "Por qué terminó (JR-12)."
   },

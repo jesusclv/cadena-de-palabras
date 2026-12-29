@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
@@ -134,7 +135,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
               if (!terminada)
                 IconButton(
                   onPressed: _confirmarRendicion,
-                  icon: const Icon(Icons.flag_outlined),
+                  icon: const HugeIcon(icon: HugeIcons.strokeRoundedFlag01),
                   tooltip: textos.rendirse,
                 ),
             ],
@@ -150,6 +151,7 @@ class _PantallaPartidaState extends State<PantallaPartida> {
                     persona: textos.tu,
                     jugadorBot: textos.bot(widget.bot.nivel.nombre(textos)),
                   },
+                  automatico: jugadorBot,
                   activo: terminada ? null : _controlador.activo,
                 ),
                 const SizedBox(height: 16),

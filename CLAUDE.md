@@ -7,7 +7,7 @@ El nombre es definitivo. Identificador en Android e iOS: `com.jesuscalva.cadenad
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.13) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.14) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -95,7 +95,8 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 - **Diccionario en memoria:** nunca como `Set<String>`; lista ordenada en un bloque de bytes con búsqueda binaria (RNF-03).
 - **Licencias:** no agregues una lista de palabras o de frecuencias sin que el usuario confirme su licencia (R-03, RNF-12).
 - **Secretos:** no los leas, no los escribas en el código y no los subas al repositorio.
-- **El bot** siempre aparece identificado como bot (JR-16).
+- **El bot se llama Leo** en los textos que ve el jugador; nunca «bot». Siempre aparece identificado como jugador automático, con el icono de robot
+  junto a su nombre (JR-16). En el código y los documentos sigue siendo «bot».
 
 ## Convenciones
 
@@ -104,6 +105,7 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 - Ramas cortas por tarea; `main` siempre debe pasar la integración continua.
 - Cada función nueva del motor llega con pruebas. Cobertura del motor: 80 % o más (RNF-18).
 - En la app, Material se importa con package:material_ui/material_ui.dart; package:flutter/material.dart está obsoleto desde Flutter 3.47.
+- Los iconos son de Hugeicons, versión gratuita (paquete `hugeicons`, licencia MIT): `HugeIcon(icon: HugeIcons.strokeRounded…)`. No uses `Icons` de Material.
 
 ## Estado actual (incremento I0)
 
