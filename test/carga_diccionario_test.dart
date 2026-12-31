@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'apoyo/diccionarios.dart';
+import 'apoyo/sesiones.dart';
 
 const _cargando = 'Preparando el diccionario…';
 const _error = 'No se pudo abrir el diccionario.';
@@ -47,7 +48,9 @@ void main() {
     Future<void> abrir(WidgetTester tester, CargaDiccionario carga) async {
       tester.platformDispatcher.localesTestValue = const [Locale('es', 'MX')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-      await tester.pumpWidget(CadenaDePalabras(carga: carga));
+      await tester.pumpWidget(
+        CadenaDePalabras(carga: carga, sesion: sesionDePrueba()),
+      );
       await tester.pump();
     }
 

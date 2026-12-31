@@ -4,6 +4,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Los datos del proyecto de Firebase (RF-03). El archivo no está en el repositorio: sin él la app compila,
+// pero no se puede iniciar sesión.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+} else {
+    logger.warn("Falta android/app/google-services.json: la app no podrá iniciar sesión.")
+}
+
 android {
     namespace = "com.jesuscalva.cadenadepalabras"
     compileSdk = flutter.compileSdkVersion

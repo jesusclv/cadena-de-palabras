@@ -56,5 +56,22 @@
   "ganoElBot": "Leo wins",
   "finSinVidas": "You ran out of lives.",
   "finBotSinVidas": "Leo ran out of lives.",
-  "finRendicion": "You gave up."
+  "finRendicion": "You gave up.",
+  "retarAmigo": "Challenge a friend",
+  "rivalAlAzar": "Random opponent",
+  "cuenta": "Account",
+  "tuCuenta": "Your account",
+  "entraParaJugar": "Sign in to play online",
+  "leoSinCuenta": "You can play against Leo without an account.",
+  "continuarConGoogle": "Continue with Google",
+  "privacidadGoogle": "Other players won't see your Google name, email, or photo.",
+  "conGoogle": "You signed in with Google.",
+  "sesionNoDisponible": "Sign-in isn't available in this version.",
+  "errorSesion": "That didn't work. Check your connection and try again.",
+  "cerrarSesion": "Sign out",
+  "ahoraNo": "Not now",
+  "cerrar": "Close",
+  "proximamente": "Coming soon",
+  "proximamenteDetalle": "Playing against other people is coming in a future version.",
+  "entendido": "Got it"
 }

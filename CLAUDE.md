@@ -108,6 +108,7 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
 - Cada función nueva del motor llega con pruebas. Cobertura del motor: 80 % o más (RNF-18).
 - En la app, Material se importa con package:material_ui/material_ui.dart; package:flutter/material.dart está obsoleto desde Flutter 3.47.
 - Los iconos son de Hugeicons, versión gratuita (paquete `hugeicons`, licencia MIT): `HugeIcon(icon: HugeIcons.strokeRounded…)`. No uses `Icons` de Material.
+  La única excepción es el logotipo del botón de Google (`lib/cuenta/boton_google.dart`), que exige su guía de marca.
 
 ## Estado actual (incremento I0)
 
@@ -134,6 +135,9 @@ Hecho:
 - Carga del diccionario (RF-25) en `lib/diccionario/carga_diccionario.dart`, después del primer cuadro y con reintento. El APK guarda
   los `.bin` sin comprimir (`noCompress`): en el emulador, la pausa de la interfaz bajó de 127 a 35 ms.
 - Licencias (RNF-12) en `lib/licencias/licencias.dart`, con `LicenseRegistry`; se abren desde la pantalla de inicio.
+- Inicio de sesión con Google (RF-01, RF-03, RF-08) en `lib/cuenta/`: `Sesion` no conoce Firebase; `AutenticacionFirebase` sí. Las
+  pruebas usan `AutenticacionFalsa`. Los datos del proyecto están en `android/app/google-services.json`, que git ignora: sin ese archivo
+  la app compila y se juega contra el bot, pero no se puede iniciar sesión. Falta probarlo en un teléfono.
 - Partida contra el bot (RF-14, RF-15, RF-16, RF-10, JR-16) en `lib/partida/`: `ControladorPartida` une el motor y el bot con el
   reloj. Al pasar a segundo plano o apagar la pantalla se detiene `RelojPartida`, y la partida sigue con «Continuar»; en línea no
   habrá pausa (JR-12). El teclado se queda abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
@@ -143,7 +147,7 @@ Hecho:
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 166 de 166 (cobertura: 100 %), herramienta 82 de 82, `npm test` 24 de 24 y app 69 de 69.
+  motor 166 de 166 (cobertura: 100 %), herramienta 82 de 82, `npm test` 24 de 24 y app 80 de 80.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

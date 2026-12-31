@@ -2,13 +2,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app.dart';
+import 'cuenta/autenticacion_firebase.dart';
+import 'cuenta/sesion.dart';
 import 'diccionario/carga_diccionario.dart';
 import 'licencias/licencias.dart';
 
 void main() {
   final carga = CargaDiccionario(() => leerDiccionarios(rootBundle));
+  final sesion = Sesion(AutenticacionFirebase());
   registrarLicencias(rootBundle);
-  runApp(CadenaDePalabras(carga: carga));
-  // Primero se ve la app y después se carga el diccionario (RF-25, RNF-01).
-  WidgetsBinding.instance.addPostFrameCallback((_) => carga.iniciar());
+  runApp(CadenaDePalabras(carga: carga, sesion: sesion));
+  // Primero se ve la app, después se carga el diccionario (RF-25, RNF-01) y al
+  // final se busca la sesión: contra el bot no hace falta (RF-01).
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    await carga.iniciar();
+    await sesion.iniciar();
+  });
 }

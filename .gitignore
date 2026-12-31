@@ -60,3 +60,6 @@ tools/diccionario/fuentes/
 
 # Textos generados por `flutter pub get` a partir de los ARB (RNF-15)
 lib/l10n/*.dart
+
+# Datos del proyecto de Firebase: se descargan de su consola (RF-03)
+android/app/google-services.json

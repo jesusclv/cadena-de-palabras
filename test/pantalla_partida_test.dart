@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
 import 'apoyo/diccionarios.dart';
+import 'apoyo/sesiones.dart';
 
 const _segundo = Duration(seconds: 1);
 
@@ -578,10 +579,12 @@ void main() {
   ) async {
     tester.platformDispatcher.localesTestValue = const [Locale('es', 'MX')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    await tester.pumpWidget(CadenaDePalabras(carga: await cargaLista()));
+    await tester.pumpWidget(
+      CadenaDePalabras(carga: await cargaLista(), sesion: sesionDePrueba()),
+    );
     await tester.pumpAndSettle();
     // Los iconos son de Hugeicons, también la flecha para volver.
-    expect(find.byType(HugeIcon), findsOneWidget);
+    expect(find.byType(HugeIcon), findsWidgets);
     expect(find.byType(Icon), findsNothing);
 
     // Empieza la partida sin pasar por otra pantalla. El diccionario de esta

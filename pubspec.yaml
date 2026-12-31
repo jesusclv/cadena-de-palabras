@@ -8,10 +8,14 @@ environment:
 
 dependencies:
   clock: ^1.1.0
+  firebase_auth: ^7.2.0
+  firebase_core: ^5.3.0
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  flutter_svg: ^2.6.0
+  google_sign_in: ^7.2.0
   hugeicons: ^4.5.0
   intl: any # La versión la fija flutter_localizations.
   material_ui: ^1.1.0

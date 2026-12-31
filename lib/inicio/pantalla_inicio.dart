@@ -5,15 +5,18 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
+import '../cuenta/hoja_cuenta.dart';
+import '../cuenta/sesion.dart';
 import '../diccionario/carga_diccionario.dart';
 import '../l10n/textos.dart';
 import '../partida/pantalla_partida.dart';
 
-/// Primera pantalla. Los retos y el rival al azar llegan con RF-08.
+/// Primera pantalla: jugar contra el bot, un amigo o un rival al azar (RF-08).
 class PantallaInicio extends StatelessWidget {
   final CargaDiccionario carga;
+  final Sesion sesion;
 
-  const PantallaInicio({super.key, required this.carga});
+  const PantallaInicio({super.key, required this.carga, required this.sesion});
 
   /// Empieza una partida contra el bot y, si la persona lo pide al terminar,
   /// otra (RF-14).
@@ -41,11 +44,45 @@ class PantallaInicio extends StatelessWidget {
     } while ((otraVez ?? false) && navegador.mounted);
   }
 
+  /// Las partidas contra otras personas piden iniciar sesión (RF-01). Todavía no
+  /// existen: llegan con RF-06 y RF-13.
+  Future<void> _jugarEnLinea(BuildContext context) async {
+    if (sesion.estado is! ConSesion) {
+      await mostrarCuenta(context, sesion);
+      if (sesion.estado is! ConSesion || !context.mounted) return;
+    }
+    await showDialog<void>(
+      context: context,
+      builder: (context) {
+        final textos = Textos.of(context);
+        return AlertDialog(
+          title: Text(textos.proximamente),
+          content: Text(textos.proximamenteDetalle),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(textos.entendido),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
     final estilos = Theme.of(context).textTheme;
     return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            onPressed: () => unawaited(mostrarCuenta(context, sesion)),
+            tooltip: textos.cuenta,
+            icon: const HugeIcon(icon: HugeIcons.strokeRoundedUserCircle),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           // Con letra muy grande el contenido puede no caber (RNF-14).
@@ -66,17 +103,43 @@ class PantallaInicio extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 _AvisoDeCarga(carga),
-                ListenableBuilder(
-                  listenable: carga,
-                  builder: (context, _) => FilledButton.icon(
-                    onPressed: switch (carga.estado) {
-                      CargaLista(:final diccionarios) => () => unawaited(
-                        _jugar(Navigator.of(context), diccionarios),
+                // Los tres botones, del ancho del más largo.
+                IntrinsicWidth(
+                  child: Column(
+                    crossAxisAlignment: .stretch,
+                    children: [
+                      ListenableBuilder(
+                        listenable: carga,
+                        builder: (context, _) => FilledButton.icon(
+                          onPressed: switch (carga.estado) {
+                            CargaLista(:final diccionarios) => () => unawaited(
+                              _jugar(Navigator.of(context), diccionarios),
+                            ),
+                            _ => null,
+                          },
+                          icon: const HugeIcon(
+                            icon: HugeIcons.strokeRoundedRobot01,
+                          ),
+                          label: Text(textos.jugarContraBot),
+                        ),
                       ),
-                      _ => null,
-                    },
-                    icon: const HugeIcon(icon: HugeIcons.strokeRoundedRobot01),
-                    label: Text(textos.jugarContraBot),
+                      const SizedBox(height: 8),
+                      FilledButton.tonalIcon(
+                        onPressed: () => unawaited(_jugarEnLinea(context)),
+                        icon: const HugeIcon(
+                          icon: HugeIcons.strokeRoundedUserMultiple,
+                        ),
+                        label: Text(textos.retarAmigo),
+                      ),
+                      const SizedBox(height: 8),
+                      FilledButton.tonalIcon(
+                        onPressed: () => unawaited(_jugarEnLinea(context)),
+                        icon: const HugeIcon(
+                          icon: HugeIcons.strokeRoundedShuffle,
+                        ),
+                        label: Text(textos.rivalAlAzar),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 8),
