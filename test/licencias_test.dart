@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'apoyo/diccionarios.dart';
+import 'apoyo/sesiones.dart';
 
 void main() {
   final enlace = TestWidgetsFlutterBinding.ensureInitialized();
@@ -95,7 +96,9 @@ void main() {
     registrarLicencias(rootBundle);
     tester.platformDispatcher.localesTestValue = const [Locale('es', 'MX')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    await tester.pumpWidget(CadenaDePalabras(carga: await cargaLista()));
+    await tester.pumpWidget(
+      CadenaDePalabras(carga: await cargaLista(), sesion: sesionDePrueba()),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Licencias'));
     await tester.runAsync(

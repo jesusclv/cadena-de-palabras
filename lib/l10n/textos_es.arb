@@ -272,5 +272,73 @@
   "finRendicion": "Te rendiste.",
   "@finRendicion": {
     "description": "Por qué terminó (JR-12)."
+  },
+  "retarAmigo": "Retar a un amigo",
+  "@retarAmigo": {
+    "description": "Botón de la pantalla de inicio. Pide iniciar sesión (RF-06, RF-08)."
+  },
+  "rivalAlAzar": "Rival al azar",
+  "@rivalAlAzar": {
+    "description": "Botón de la pantalla de inicio. Pide iniciar sesión (RF-08, RF-13)."
+  },
+  "cuenta": "Cuenta",
+  "@cuenta": {
+    "description": "Descripción del botón que abre la hoja de la cuenta (RF-03)."
+  },
+  "tuCuenta": "Tu cuenta",
+  "@tuCuenta": {
+    "description": "Título de la hoja, con la sesión iniciada (RF-03)."
+  },
+  "entraParaJugar": "Inicia sesión para jugar en línea",
+  "@entraParaJugar": {
+    "description": "Título de la hoja, sin sesión (RF-01)."
+  },
+  "leoSinCuenta": "Contra Leo puedes jugar sin cuenta.",
+  "@leoSinCuenta": {
+    "description": "Hoja de la cuenta, sin sesión (RF-01)."
+  },
+  "continuarConGoogle": "Continuar con Google",
+  "@continuarConGoogle": {
+    "description": "Botón para iniciar sesión (RF-03). Es el texto que pide la guía de marca de Google."
+  },
+  "privacidadGoogle": "Los demás jugadores no verán tu nombre, tu correo ni tu foto de Google.",
+  "@privacidadGoogle": {
+    "description": "Debajo del botón de Google (RNF-11)."
+  },
+  "conGoogle": "Entraste con Google.",
+  "@conGoogle": {
+    "description": "Hoja de la cuenta, si Google no dio el correo."
+  },
+  "sesionNoDisponible": "El inicio de sesión no está disponible en esta versión.",
+  "@sesionNoDisponible": {
+    "description": "Hoja de la cuenta, si falta configurar el servicio."
+  },
+  "errorSesion": "No se pudo completar. Revisa tu conexión e inténtalo de nuevo.",
+  "@errorSesion": {
+    "description": "Si falla iniciar o cerrar sesión (RF-03)."
+  },
+  "cerrarSesion": "Cerrar sesión",
+  "@cerrarSesion": {
+    "description": "Botón de la hoja de la cuenta (RF-03)."
+  },
+  "ahoraNo": "Ahora no",
+  "@ahoraNo": {
+    "description": "Cierra la hoja sin iniciar sesión (RF-01)."
+  },
+  "cerrar": "Cerrar",
+  "@cerrar": {
+    "description": "Cierra la hoja de la cuenta."
+  },
+  "proximamente": "Próximamente",
+  "@proximamente": {
+    "description": "Aviso mientras no exista el juego en línea."
+  },
+  "proximamenteDetalle": "Jugar contra otras personas llegará en una próxima versión.",
+  "@proximamenteDetalle": {
+    "description": "Aviso mientras no exista el juego en línea."
+  },
+  "entendido": "Entendido",
+  "@entendido": {
+    "description": "Cierra el aviso."
   }
 }

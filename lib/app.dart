@@ -1,6 +1,7 @@
 import 'package:hugeicons/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'cuenta/sesion.dart';
 import 'diccionario/carga_diccionario.dart';
 import 'idioma.dart';
 import 'inicio/pantalla_inicio.dart';
@@ -9,8 +10,13 @@ import 'l10n/textos.dart';
 /// La app: tema, idioma y primera pantalla.
 class CadenaDePalabras extends StatelessWidget {
   final CargaDiccionario carga;
+  final Sesion sesion;
 
-  const CadenaDePalabras({super.key, required this.carga});
+  const CadenaDePalabras({
+    super.key,
+    required this.carga,
+    required this.sesion,
+  });
 
   static const _color = Colors.teal;
 
@@ -34,6 +40,6 @@ class CadenaDePalabras extends StatelessWidget {
         idiomaDeInterfaz(preferidos),
     theme: _tema(.light),
     darkTheme: _tema(.dark),
-    home: PantallaInicio(carga: carga),
+    home: PantallaInicio(carga: carga, sesion: sesion),
   );
 }
