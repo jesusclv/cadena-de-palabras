@@ -137,7 +137,8 @@ Hecho:
 - Licencias (RNF-12) en `lib/licencias/licencias.dart`, con `LicenseRegistry`; se abren desde la pantalla de inicio.
 - Inicio de sesión con Google (RF-01, RF-03, RF-08) en `lib/cuenta/`: `Sesion` no conoce Firebase; `AutenticacionFirebase` sí. Las
   pruebas usan `AutenticacionFalsa`. Los datos del proyecto están en `android/app/google-services.json`, que git ignora: sin ese archivo
-  la app compila y se juega contra el bot, pero no se puede iniciar sesión. Falta probarlo en un teléfono.
+  la app compila y se juega contra el bot, pero no se puede iniciar sesión. Probado en un Galaxy A17 el
+  31 de diciembre de 2026: entrar, cancelar, cerrar sesión e intentarlo sin internet. Falta confirmar que la sesión siga al reabrir la app.
 - Partida contra el bot (RF-14, RF-15, RF-16, RF-10, JR-16) en `lib/partida/`: `ControladorPartida` une el motor y el bot con el
   reloj. Al pasar a segundo plano o apagar la pantalla se detiene `RelojPartida`, y la partida sigue con «Continuar»; en línea no
   habrá pausa (JR-12). El teclado se queda abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
@@ -147,7 +148,7 @@ Hecho:
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
 - Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 166 de 166 (cobertura: 100 %), herramienta 82 de 82, `npm test` 24 de 24 y app 80 de 80.
+  motor 166 de 166 (cobertura: 100 %), herramienta 82 de 82, `npm test` 24 de 24 y app 81 de 81.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

@@ -1,8 +1,10 @@
 import 'package:cadena_de_palabras/app.dart';
+import 'package:cadena_de_palabras/cuenta/autenticacion_firebase.dart';
 import 'package:cadena_de_palabras/cuenta/boton_google.dart';
 import 'package:cadena_de_palabras/cuenta/sesion.dart';
 import 'package:cadena_de_palabras/partida/pantalla_partida.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'apoyo/diccionarios.dart';
@@ -67,6 +69,21 @@ void main() {
       expect(await sesion.salir(), isTrue);
       expect(sesion.estado, isA<SinSesion>());
     });
+  });
+
+  test('distingue cancelar de un fallo que Android llama «cancelado»', () {
+    bool cancelo(GoogleSignInExceptionCode code, String? description) =>
+        canceloElJugador(
+          GoogleSignInException(code: code, description: description),
+        );
+    const cancelado = GoogleSignInExceptionCode.canceled;
+    // Los dos primeros se vieron en un Galaxy A17 con Android 16; el segundo,
+    // sin conexión a internet.
+    expect(cancelo(cancelado, '[16] Cancelled by user.'), isTrue);
+    expect(cancelo(cancelado, '[16] Account reauth failed.'), isFalse);
+    expect(cancelo(cancelado, 'activity is cancelled by the user.'), isTrue);
+    expect(cancelo(cancelado, null), isFalse);
+    expect(cancelo(GoogleSignInExceptionCode.unknownError, 'cancel'), isFalse);
   });
 
   Future<Sesion> abrir(WidgetTester tester, AutenticacionFalsa servicio) async {
