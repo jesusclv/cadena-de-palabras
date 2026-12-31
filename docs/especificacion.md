@@ -79,7 +79,7 @@ El producto es una app Flutter que valida las palabras en el propio teléfono y 
 - **Presupuesto:** USD 25 únicos (cuenta de Google Play) y MXN 350 al mes de la suscripción de Claude (sección 7.6). El resto del costo recurrente es cercano a cero hasta que haya ingresos.
 - **Equipo:** una sola persona, que también diseña, prueba y publica.
 - **Plataforma:** Flutter y Dart; todo paquete elegido debe funcionar en Android e iOS.
-- **Servidor:** Firebase. Cloud Functions exige el plan Blaze (pago por uso con cuota gratuita), así que se configura una alerta de presupuesto desde el primer día.
+- **Servidor:** Firebase. Cloud Functions exige el plan Blaze (pago por uso con cuota gratuita), así que se configuran una alerta de presupuesto y un tope de gasto para las funciones desde el primer día (R-10).
 - **Publicación:** la cuenta personal nueva de Google Play exige una prueba cerrada con al menos 12 testers durante 14 días seguidos antes de producción.
 - **Identificador:** `com.jesuscalva.cadenadepalabras`, el mismo en Android y en iOS. Google Play no permite cambiarlo después de publicar, y Firebase registra la app con él.
 - **Público:** general, 13 años o más. El juego no se dirige a niños, para no quedar sujeto a las reglas de anuncios de la categoría familiar.
@@ -189,17 +189,19 @@ La vuelta de `playing` a `picking_letter` ocurre solo si al jugador le quedan vi
 
 ## 4. Requerimientos funcionales
 
-Son 38 requerimientos vigentes: 27 Must, 9 Should y 2 Could. RF-12 y RF-07 se eliminaron en las versiones 0.9 y 0.16, y sus ID no se reutilizan. Los Must son el mínimo para publicar en Android, salvo RF-40, que solo aplica a iOS. Dos de ellos son Must por razones de negocio: la pista por anuncio (RF-20), que es la principal fuente de ingresos, y el bot (RF-14), que garantiza que siempre haya rival. La columna "Inc." indica el incremento de la sección 6 en que se entrega cada requerimiento (I0 a I5).
+Son 40 requerimientos vigentes: 29 Must, 9 Should y 2 Could. RF-12 y RF-07 se eliminaron en las versiones 0.9 y 0.16, y sus ID no se reutilizan. Los Must son el mínimo para publicar en Android, salvo RF-40, que solo aplica a iOS. Dos de ellos son Must por razones de negocio: la pista por anuncio (RF-20), que es la principal fuente de ingresos, y el bot (RF-14), que garantiza que siempre haya rival. La columna "Inc." indica el incremento de la sección 6 en que se entrega cada requerimiento (I0 a I5).
 
 ### 4.1 Cuenta y perfil
 
 | ID | Requerimiento | Prioridad | Inc. |
 | --- | --- | --- | --- |
 | RF-01 | El jugador puede jugar contra el bot como invitado: sin cuenta, sin dar ningún dato y sin internet. Para jugar contra otra persona, sea un amigo o un rival al azar, debe iniciar sesión (RF-03, RF-40). La app se lo pide al tocar una de esas opciones, no al abrirse. | Must | I1 |
-| RF-02 | Al iniciar sesión por primera vez, el jugador elige un apodo único de 3 a 16 caracteres, que pasa un filtro de groserías, y un avatar de una lista fija. | Must | I1 |
+| RF-02 | Al iniciar sesión por primera vez, y después de aceptar los términos de uso (RF-42), el jugador elige un apodo único y un avatar de una lista fija. El apodo tiene de 3 a 16 caracteres: letras de la a a la z, ñ, números y guion bajo, sin acentos. Las mayúsculas no lo hacen distinto: *Lupita22* y *lupita22* son el mismo. Pasa un filtro de groserías en el servidor. No se puede cambiar, así que la app pide confirmarlo antes de guardarlo. | Must | I1 |
 | RF-03 | El jugador inicia sesión con Google, y puede cerrarla. Al hacerlo en otro teléfono recupera su apodo y sus datos. Con la sesión iniciada también puede jugar contra el bot. | Must | I1 |
 | RF-04 | El jugador puede borrar su cuenta y todos sus datos desde la app, y pedirlo desde una página web, como exige Google Play. | Must | I1 |
 | RF-40 | En iOS, el jugador también puede iniciar sesión con Apple. Apple exige una opción así a las apps que ofrecen Google. | Must | I5 |
+| RF-41 | El jugador puede reportar a otro jugador y bloquearlo. Quien está bloqueado no puede retarlo (RF-06) ni ser su rival al azar (RF-13). Los reportes le llegan al administrador (RF-35). | Must | I1 |
+| RF-42 | Antes de elegir apodo, el jugador acepta los términos de uso y la política de privacidad, publicados en una página web. Se guardan la versión aceptada y la fecha; si cambian, se piden de nuevo. | Must | I1 |
 | RF-05 | El jugador ve sus estadísticas: partidas jugadas y ganadas, palabra más larga, racha. | Could | I4 |
 
 ### 4.2 Partidas
@@ -322,12 +324,14 @@ H3: app en producción en México, Latinoamérica y EE. UU.\
 I4 · Crecimiento · Estadísticas, modo asíncrono\
 I5 · iOS · Empieza cuando los ingresos cubran USD 99
 
+Dos condiciones de orden, por las políticas de Google Play: ninguna versión con inicio de sesión se publica ahí, ni en una prueba, antes de poder borrar la cuenta (RF-04); y el juego en línea no se abre a los jugadores sin términos aceptados, reportes y bloqueos (RF-41, RF-42).
+
 I0 va primero porque ahí se prueban los riesgos técnicos mayores: licencias de los diccionarios, memoria y tamaño (R-03, R-04, R-05). También se construye ahí el bot, que solo necesita el motor local y asegura rival desde el primer día (R-01). I3 no puede comprimirse: los 14 días de prueba cerrada son obligatorios.
 
 | Incremento | Requerimientos | Criterio de salida verificable |
 | --- | --- | --- |
 | I0 Fundamentos | RF-14, 15, 16, 25, 28, 30, 38; RNF-02, 03, 12, 15, 18, 20 | Partida contra el bot completa en un teléfono real; diccionario medido; licencias registradas; COCOMO recalibrado con horas reales |
-| I1 Multijugador en vivo | RF-01 a 04, 06, 08 a 10, 17, 19, 21 a 24, 26, 36, 37; RNF-04, 05, 07, 09 | Dos teléfonos, cada uno con su cuenta, juegan una partida en vivo completa desde un reto por apodo; el invitado solo puede jugar contra el bot; las reglas de tiempo y de turno rechazan jugadas tardías en pruebas; el aviso de reto llega |
+| I1 Multijugador en vivo | RF-01 a 04, 06, 08 a 10, 17, 19, 21 a 24, 26, 36, 37, 41, 42; RNF-04, 05, 07, 09 | Dos teléfonos, cada uno con su cuenta, juegan una partida en vivo completa desde un reto por apodo; el invitado solo puede jugar contra el bot; las reglas de tiempo y de turno rechazan jugadas tardías en pruebas; el aviso de reto llega |
 | I2 Monetización y pulido | RF-11, 13, 18, 20, 29, 31 a 35, 39; RNF-06, 10, 11, 13, 14, 19 | Anuncios de prueba, fichas de pista, compra en el entorno de pruebas y consentimiento funcionando; rival al azar con respaldo del bot; política de privacidad publicada |
 | I3 Prueba cerrada y lanzamiento | RNF-01, 08, 16; ficha de la tienda | 14 días seguidos con 12 testers o más (meta: 15 a 20); acceso a producción aprobado; publicada en México, Latinoamérica y EE. UU. |
 | I4 Crecimiento | RF-05, 27; modo asíncrono | Se define con las métricas de retención al día 1 y al día 7 |
@@ -516,11 +520,11 @@ Ordenado de mayor a menor exposición (Exp.). El responsable de todos los riesgo
 | R-15 | Llevar la app a iOS cuesta más de lo previsto | 3 | 3 | 9 | Solo paquetes multiplataforma; compilación iOS por incremento (RNF-17) | La compilación iOS falla → corregir en ese mismo incremento |
 | R-16 | Retenciones o problemas fiscales con los pagos | 3 | 3 | 9 | Formulario W-8BEN con tratado antes del primer pago; alta en el SAT con un contador | Retención en un pago → corregir el formulario y pedir el reembolso |
 | R-18 | La app, el diccionario y la Cloud Function normalizan o buscan distinto, y una palabra vale en un lado y no en otro | 3 | 3 | 9 | Una sola función de normalización en Dart para la app y la herramienta de preparación (JR-03, RF-38); casos de prueba compartidos entre Dart y TypeScript (RNF-19, RNF-20); un solo generador y una sola semilla guardada (JR-18) | Un caso compartido falla, o hay reportes de palabras válidas rechazadas → no publicar hasta corregir |
-| R-10 | Costo inesperado de Firebase | 2 | 4 | 8 | Límite de lecturas por jugada (RNF-07); App Check; una partida en vivo por jugador (RF-09) | Alerta de presupuesto de USD 10 → desactivar la función culpable con Remote Config |
+| R-10 | Costo inesperado de Firebase | 2 | 4 | 8 | Alerta de USD 10 para todo el proyecto; tope mensual de USD 3 para Cloud Functions, que las pausa al llegar (en vista previa y con minutos de retraso); máximo 2 instancias por función, 0 en espera y 30 s por llamada; límite de lecturas por jugada (RNF-07); reglas que limitan qué lee y escribe cada jugador, porque Firestore no tiene tope de gasto; App Check; una partida en vivo por jugador (RF-09) | Alerta de presupuesto de USD 10 → desactivar el juego en línea con Remote Config; contra el bot se sigue jugando |
 | R-14 | Cambios de plataforma (nivel de API, Flutter, paquetes) | 4 | 2 | 8 | Actualizar dependencias en cada incremento; integración continua | Aviso de Google Play → actualizar antes de su fecha límite |
 | R-05 | La descarga pasa de 30 MB | 2 | 3 | 6 | Diccionarios comprimidos; Android App Bundle | Medición mayor a 30 MB → descargar las listas en el primer inicio |
 | R-11 | Trampas con una app modificada (los buscadores de palabras externos no se pueden impedir) | 3 | 2 | 6 | Reglas de Firestore con hora del servidor; opciones de letra deterministas (JR-02); doble validación y arbitraje (RF-18, RF-39); App Check | Reportes de trampa → bloquear cuentas (RF-35) |
-| R-13 | Apodos ofensivos | 3 | 2 | 6 | Filtro de groserías en apodos (RF-02) | Reportes → bloquear el apodo (RF-35) |
+| R-13 | Apodos ofensivos o acoso con retos | 3 | 2 | 6 | Filtro de groserías en apodos (RF-02); reportar y bloquear (RF-41); términos de uso (RF-42) | Reportes → bloquear el apodo (RF-35) |
 
 ## 9. Próximos pasos y control de versiones
 
@@ -536,7 +540,7 @@ Lo siguiente es cerrar las decisiones abiertas y empezar I0 con el registro de h
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
-| 0.16 | 31 de diciembre de 2026 | Cuenta obligatoria para jugar en línea, con Google y, en iOS, Apple (RF-03, RF-40); el invitado juega solo contra el bot, sin cuenta anónima (RF-01, RF-08); retos por apodo en lugar de enlace (RF-06, RF-22, JR-19; RF-07 eliminado); borrar la cuenta pasa a I1 (RF-04); datos que entrega el inicio de sesión (RNF-11, RNF-13); los prefijos de 2 letras salen de I4, porque ya existen (JR-09) |
+| 0.16 | 31 de diciembre de 2026 | Cuenta obligatoria para jugar en línea, con Google y, en iOS, Apple (RF-03, RF-40); el invitado juega solo contra el bot, sin cuenta anónima (RF-01, RF-08); retos por apodo en lugar de enlace (RF-06, RF-22, JR-19; RF-07 eliminado); borrar la cuenta pasa a I1 (RF-04); reglas del apodo, que no se puede cambiar (RF-02); reportar y bloquear jugadores (RF-41, R-13); términos de uso (RF-42); orden de publicación (6.2); límites de gasto en Firebase (R-10); datos que entrega el inicio de sesión (RNF-11, RNF-13); los prefijos de 2 letras salen de I4, porque ya existen (JR-09) |
 | 0.15 | 28 de diciembre de 2026 | Dificultad progresiva: 1, 2 o hasta 3 letras y menos tiempo según las palabras jugadas (JR-04, JR-06, JR-07, JR-09, JR-15, 3.2 a 3.4); el bot ya no tiene niveles, mejora por etapas (JR-16, RF-14); letras resaltadas y aviso de etapa (RF-15); un solo archivo de configuración (RF-34) |
 | 0.14 | 28 de diciembre de 2026 | El bot se llama Leo en la app y se identifica con un icono de robot, sin la palabra "bot" (JR-16) |
 | 0.13 | 28 de diciembre de 2026 | Sin puntos ni límite de 60 palabras: gana quien conserve vidas (JR-13 eliminada, JR-14, JR-18, RF-15, 3.4); palabras de 1 y 2 letras, solo las revisadas (JR-04, 3.3); el bot y las pistas usan solo la lista común, sin las palabras que podrían molestarle a un niño y con 60 por letra como mínimo (JR-15, JR-16, 3.3); tasas de fallo del bot recalibradas; el diccionario ya no guarda la frecuencia (RF-38) |
