@@ -5,6 +5,16 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 import 'sesion.dart';
 
+/// Si el jugador cerró la ventana de Google.
+///
+/// Android también responde «cancelado» cuando no hay internet o falta registrar
+/// la huella SHA-1, con otra descripción: «Account reauth failed». Ante la duda
+/// no es una cancelación, para que la app avise en vez de quedarse callada.
+@visibleForTesting
+bool canceloElJugador(GoogleSignInException error) =>
+    error.code == GoogleSignInExceptionCode.canceled &&
+    (error.description ?? '').toLowerCase().contains('cancel'); // no-visible: descripción de Android
+
 /// Cuentas de Google con Firebase Authentication (RF-03).
 ///
 /// Los datos del proyecto salen de `android/app/google-services.json`, que no
@@ -34,9 +44,8 @@ class AutenticacionFirebase implements Autenticacion {
       );
       return _cuenta(entrada.user);
     } on GoogleSignInException catch (error) {
-      // Android también dice «cancelado» si falta registrar la huella SHA-1.
       debugPrint('$error');
-      if (error.code == GoogleSignInExceptionCode.canceled) return null;
+      if (canceloElJugador(error)) return null;
       rethrow;
     }
   }
