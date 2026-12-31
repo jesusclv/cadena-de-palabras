@@ -7,7 +7,7 @@ El nombre es definitivo. Identificador en Android e iOS: `com.jesuscalva.cadenad
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.15) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.16) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -153,9 +153,11 @@ Configuración inicial (hecha el 27 de diciembre de 2026):
 
 Siguiente, en este orden:
 1. Cerrar los pendientes del diccionario: candidatas y mexicanismos (sección 11 de `docs/fuentes_diccionario.md`).
-2. Planear I1, multijugador en vivo (sección 6.2). Al cerrarlo se vuelve a recalibrar COCOMO con las horas reales (sección 7.7).
+2. I1, multijugador en vivo (sección 6.2). Empieza por las cuentas (RF-01 a RF-04). Al cerrarlo se vuelve a recalibrar COCOMO con las horas reales (sección 7.7).
 
 No hay partida entre dos personas en un mismo teléfono: RF-12 se eliminó el 28 de diciembre de 2026. No la propongas de nuevo.
+Tampoco hay invitaciones por enlace, WhatsApp ni botón para compartir: RF-07 se eliminó el 31 de diciembre de 2026. El crecimiento es orgánico.
+El invitado juega solo contra el bot; para jugar en línea hay que iniciar sesión (RF-01).
 
 Criterio para cerrar I0 (hito H0): partida contra el bot completa en un teléfono real,
 diccionario medido (memoria y tiempo de carga), licencias registradas.
