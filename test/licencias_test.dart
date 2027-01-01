@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'apoyo/diccionarios.dart';
+import 'apoyo/perfiles.dart';
 import 'apoyo/sesiones.dart';
 
 void main() {
@@ -97,7 +98,11 @@ void main() {
     tester.platformDispatcher.localesTestValue = const [Locale('es', 'MX')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(
-      CadenaDePalabras(carga: await cargaLista(), sesion: sesionDePrueba()),
+      CadenaDePalabras(
+        carga: await cargaLista(),
+        sesion: sesionDePrueba(),
+        perfiles: PerfilesFalsos(),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Licencias'));

@@ -3,7 +3,14 @@ library;
 
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
+
+import 'memoria_edad.dart';
+
+/// Cuánto espera un teléfono para pedir otra cuenta después de que alguien no
+/// cumplió la edad mínima (RF-42).
+const esperaPorEdadMinima = Duration(hours: 24);
 
 /// Quién inició sesión. Son datos privados: solo los ve el propio jugador
 /// (RNF-11).
@@ -26,6 +33,9 @@ abstract interface class Autenticacion {
   Future<Cuenta?> entrarConGoogle();
 
   Future<void> salir();
+
+  /// Borra la cuenta actual del servicio y cierra la sesión.
+  Future<void> borrarCuenta();
 }
 
 sealed class EstadoSesion {
@@ -59,19 +69,48 @@ enum ResultadoEntrada { entro, cancelo, fallo }
 /// Sabe si hay sesión y avisa a la interfaz cuando cambia.
 class Sesion extends ChangeNotifier {
   final Autenticacion _autenticacion;
+  final MemoriaEdad? _memoria;
+  DateTime? _intentoSinEdad;
   EstadoSesion _estado = const SesionPorSaber();
   StreamSubscription<Cuenta?>? _cambios;
   bool _ocupada = false;
 
-  Sesion(this._autenticacion);
+  Sesion(this._autenticacion, {this._memoria});
 
   EstadoSesion get estado => _estado;
 
   /// Si está entrando o saliendo.
   bool get ocupada => _ocupada;
 
+  /// Si hace poco alguien no cumplió la edad mínima en este teléfono: no se puede
+  /// probar enseguida con otra fecha (RF-42). Cambiar la hora tampoco sirve.
+  bool get esperaPorEdad => switch (_intentoSinEdad) {
+    null => false,
+    final intento =>
+      clock.now().difference(intento).abs() < esperaPorEdadMinima,
+  };
+
+  /// Empieza la espera de [esperaPorEdad].
+  Future<void> recordarSinEdad() => _recordar(clock.now());
+
+  Future<void> _recordar(DateTime? intento) async {
+    _intentoSinEdad = intento;
+    notifyListeners();
+    try {
+      await _memoria?.guardar(intento);
+    } on Object catch (error) {
+      debugPrint('$error'); // Vale al menos hasta cerrar la app.
+    }
+  }
+
   /// Busca la sesión guardada en el teléfono. Se llama una sola vez.
   Future<void> iniciar() async {
+    try {
+      _intentoSinEdad = await _memoria?.leer();
+    } on Object catch (error) {
+      debugPrint('$error');
+    }
+    if (_intentoSinEdad != null && !esperaPorEdad) await _recordar(null);
     try {
       final cambios = await _autenticacion.preparar();
       _cambios = cambios.listen(_recibir);
@@ -83,7 +122,7 @@ class Sesion extends ChangeNotifier {
   }
 
   Future<ResultadoEntrada> entrarConGoogle() async {
-    if (_ocupada) return ResultadoEntrada.cancelo;
+    if (_ocupada || esperaPorEdad) return ResultadoEntrada.cancelo;
     _ocupar(true);
     try {
       final cuenta = await _autenticacion.entrarConGoogle();
@@ -104,6 +143,23 @@ class Sesion extends ChangeNotifier {
     _ocupar(true);
     try {
       await _autenticacion.salir();
+      _recibir(null);
+      return true;
+    } on Object catch (error) {
+      debugPrint('$error');
+      return false;
+    } finally {
+      _ocupar(false);
+    }
+  }
+
+  /// Borra la cuenta recién creada de quien no tiene la edad mínima (RF-42).
+  /// Todavía no tiene perfil ni otros datos. Devuelve si se pudo.
+  Future<bool> descartarCuentaNueva() async {
+    if (_ocupada) return false;
+    _ocupar(true);
+    try {
+      await _autenticacion.borrarCuenta();
       _recibir(null);
       return true;
     } on Object catch (error) {

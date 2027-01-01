@@ -63,3 +63,7 @@ lib/l10n/*.dart
 
 # Datos del proyecto de Firebase: se descargan de su consola (RF-03)
 android/app/google-services.json
+
+# Archivos locales de Firebase
+.firebase/
+.firebaserc

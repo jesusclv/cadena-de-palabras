@@ -340,5 +340,180 @@
   "entendido": "Entendido",
   "@entendido": {
     "description": "Cierra el aviso."
+  },
+  "fechaNacimientoTitulo": "¿Cuándo naciste?",
+  "@fechaNacimientoTitulo": {
+    "description": "Registro: se pide antes de crear la cuenta (RF-42). No debe decir qué edad hace falta, para no invitar a cambiarla."
+  },
+  "fechaNacimientoDetalle": "No guardamos tu fecha de nacimiento ni se la mostramos a nadie.",
+  "@fechaNacimientoDetalle": {
+    "description": "Registro, debajo de la pregunta (RNF-11)."
+  },
+  "elegirFecha": "Elegir fecha",
+  "@elegirFecha": {
+    "description": "Botón que abre el calendario."
+  },
+  "sinEdadTitulo": "No puedes crear una cuenta",
+  "@sinEdadTitulo": {
+    "description": "Registro, si no tiene la edad mínima (RF-42)."
+  },
+  "sinEdadDetalle": "Borramos la cuenta que acabas de crear. Puedes seguir jugando contra Leo.",
+  "@sinEdadDetalle": {
+    "description": "Registro, si no tiene la edad mínima y su cuenta ya se borró."
+  },
+  "terminosTitulo": "Antes de jugar en línea",
+  "@terminosTitulo": {
+    "description": "Registro: aceptar los términos (RF-42)."
+  },
+  "terminosResumen": "Juega limpio y trata bien a los demás. Tu apodo y tu avatar son públicos; tu nombre, tu correo y tu foto de Google, no.",
+  "@terminosResumen": {
+    "description": "Registro: resumen de los términos."
+  },
+  "verTerminos": "Términos de uso",
+  "@verTerminos": {
+    "description": "Abre la página en el navegador."
+  },
+  "verPrivacidad": "Política de privacidad",
+  "@verPrivacidad": {
+    "description": "Abre la página en el navegador."
+  },
+  "aceptarTerminos": "Acepto los términos y la política de privacidad",
+  "@aceptarTerminos": {
+    "description": "Botón que guarda la versión aceptada (RF-42)."
+  },
+  "errorPagina": "No se pudo abrir la página.",
+  "@errorPagina": {
+    "description": "Si no hay navegador."
+  },
+  "perfilTitulo": "Elige tu apodo y tu avatar",
+  "@perfilTitulo": {
+    "description": "Registro (RF-02)."
+  },
+  "apodo": "Apodo",
+  "@apodo": {
+    "description": "Etiqueta del campo (RF-02)."
+  },
+  "apodoAyuda": "De {minimo} a {maximo} letras, números o guion bajo, sin acentos.",
+  "@apodoAyuda": {
+    "description": "Debajo del campo del apodo (RF-02).",
+    "placeholders": {
+      "minimo": {
+        "type": "int"
+      },
+      "maximo": {
+        "type": "int"
+      }
+    }
+  },
+  "apodoCorto": "Debe tener {minimo} caracteres o más.",
+  "@apodoCorto": {
+    "description": "Por qué no se acepta el apodo.",
+    "placeholders": {
+      "minimo": {
+        "type": "int"
+      }
+    }
+  },
+  "apodoLargo": "Debe tener {maximo} caracteres o menos.",
+  "@apodoLargo": {
+    "description": "Por qué no se acepta el apodo.",
+    "placeholders": {
+      "maximo": {
+        "type": "int"
+      }
+    }
+  },
+  "apodoCaracteres": "Usa solo letras sin acento, números y guion bajo.",
+  "@apodoCaracteres": {
+    "description": "Por qué no se acepta el apodo."
+  },
+  "apodoNoPermitido": "Ese apodo no está permitido. Elige otro.",
+  "@apodoNoPermitido": {
+    "description": "Por qué no se acepta el apodo (R-13)."
+  },
+  "apodoOcupado": "Ese apodo ya está en uso. Elige otro.",
+  "@apodoOcupado": {
+    "description": "Por qué no se acepta el apodo."
+  },
+  "avatar": "Avatar",
+  "@avatar": {
+    "description": "Título de la lista de avatares."
+  },
+  "confirmarPerfilTitulo": "¿Te llamarás «{apodo}»?",
+  "@confirmarPerfilTitulo": {
+    "description": "Confirmación antes de guardar (RF-02).",
+    "placeholders": {
+      "apodo": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmarPerfilDetalle": "Después no podrás cambiar tu apodo ni tu avatar.",
+  "@confirmarPerfilDetalle": {
+    "description": "Confirmación antes de guardar (RF-02)."
+  },
+  "guardarPerfil": "Guardar",
+  "@guardarPerfil": {
+    "description": "Botón que confirma el apodo y el avatar."
+  },
+  "cambiarPerfil": "Cambiar",
+  "@cambiarPerfil": {
+    "description": "Botón que vuelve a la elección."
+  },
+  "errorPerfil": "No se pudo completar. Revisa tu conexión e inténtalo de nuevo.",
+  "@errorPerfil": {
+    "description": "Si falla la conexión durante el registro."
+  },
+  "avatarGato": "Gato",
+  "@avatarGato": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarConejo": "Conejo",
+  "@avatarConejo": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarPanda": "Panda",
+  "@avatarPanda": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarPajaro": "Pájaro",
+  "@avatarPajaro": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarPez": "Pez",
+  "@avatarPez": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarTortuga": "Tortuga",
+  "@avatarTortuga": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarPulpo": "Pulpo",
+  "@avatarPulpo": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarCaracol": "Caracol",
+  "@avatarCaracol": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarFantasma": "Fantasma",
+  "@avatarFantasma": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarCohete": "Cohete",
+  "@avatarCohete": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarPlaneta": "Planeta",
+  "@avatarPlaneta": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "avatarCactus": "Cactus",
+  "@avatarCactus": {
+    "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "esperaPorEdad": "Ahora no se puede iniciar sesión en este teléfono. Puedes seguir jugando contra Leo.",
+  "@esperaPorEdad": {
+    "description": "Hoja de la cuenta, durante 24 horas después de no cumplir la edad mínima (RF-42). No dice el motivo ni el plazo, para no invitar a cambiar la fecha."
   }
 }

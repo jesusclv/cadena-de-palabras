@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'apoyo/diccionarios.dart';
+import 'apoyo/perfiles.dart';
 import 'apoyo/sesiones.dart';
 
 const _cargando = 'Preparando el diccionario…';
@@ -49,7 +50,11 @@ void main() {
       tester.platformDispatcher.localesTestValue = const [Locale('es', 'MX')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       await tester.pumpWidget(
-        CadenaDePalabras(carga: carga, sesion: sesionDePrueba()),
+        CadenaDePalabras(
+          carga: carga,
+          sesion: sesionDePrueba(),
+          perfiles: PerfilesFalsos(),
+        ),
       );
       await tester.pump();
     }

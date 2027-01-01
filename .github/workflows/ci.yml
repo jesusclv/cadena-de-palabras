@@ -79,6 +79,25 @@ jobs:
       - run: npm install
       - run: npm test
 
+  reglas:
+    name: Reglas de Firestore (emulador)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # El emulador de Firestore necesita Java.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: npm install
+      - run: npm run test:reglas
+
   vectores:
     name: Vectores de JR-18 al día
     runs-on: ubuntu-latest

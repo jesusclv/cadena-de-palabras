@@ -1,0 +1,66 @@
+rules_version = '2';
+
+// Reglas de Firestore. Cada una tiene pruebas en functions/test/reglas/ (RNF-09).
+service cloud.firestore {
+  match /databases/{base}/documents {
+    // La versión vigente de los términos (RF-42). Es la misma que
+    // `versionTerminos` en lib/perfil/terminos.dart.
+    function versionTerminos() {
+      return '1';
+    }
+
+    function esSuya(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function documento(ruta) {
+      return path('/databases/' + base + '/documents/' + ruta);
+    }
+
+    // RF-02: letras de la a a la z, ñ, números y guion bajo. La app tiene el
+    // filtro completo; aquí solo van las raíces que nunca son parte de una
+    // palabra común, por si alguien usa una app modificada (R-13). Son las
+    // mismas que `raicesProhibidas` en lib/perfil/apodo.dart.
+    function apodoValido(apodo, clave) {
+      return apodo is string
+        && apodo.matches('[a-zA-ZñÑ0-9_]{3,16}')
+        // lower() no cambia la Ñ.
+        && clave == apodo.lower().replace('Ñ', 'ñ')
+        && !clave.matches('.*(mierda|pendej|cabron|maricon|chingad|culero|fuck|shit|bitch|cunt|nigg|faggot|whore|hitler|nazi|porn|violador).*');
+    }
+
+    // Qué versión de los términos aceptó cada jugador, y cuándo (RF-42). Son
+    // datos privados y no se modifican: cada versión tiene su documento.
+    match /cuentas/{uid}/aceptaciones/{version} {
+      allow get: if esSuya(uid);
+      allow create: if esSuya(uid)
+        && version == versionTerminos()
+        && request.resource.data.keys().hasOnly(['fecha'])
+        && request.resource.data.fecha == request.time;
+    }
+
+    // Lo público de cada jugador: apodo y avatar (RF-02, RNF-11). Se crea en la
+    // misma escritura que su apodo y no se puede cambiar. Nadie puede pedir la
+    // lista de jugadores.
+    match /jugadores/{uid} {
+      allow get: if request.auth != null;
+      allow create: if esSuya(uid)
+        && request.resource.data.keys().hasOnly(['apodo', 'clave', 'avatar', 'creado'])
+        && apodoValido(request.resource.data.apodo, request.resource.data.clave)
+        && request.resource.data.avatar in ['gato', 'conejo', 'panda', 'pajaro', 'pez', 'tortuga', 'pulpo', 'caracol', 'fantasma', 'cohete', 'planeta', 'cactus']
+        && request.resource.data.creado == request.time
+        && exists(documento('cuentas/' + uid + '/aceptaciones/' + versionTerminos()))
+        && getAfter(documento('apodos/' + request.resource.data.clave)).data.uid == uid;
+    }
+
+    // Reserva cada apodo, en minúsculas, para una sola cuenta (RF-02).
+    match /apodos/{clave} {
+      allow get: if request.auth != null;
+      allow create: if esSuya(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid'])
+        && getAfter(documento('jugadores/' + request.resource.data.uid)).data.clave == clave;
+    }
+
+    // Lo que no tiene regla está prohibido.
+  }
+}

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cadena_de_palabras/cuenta/memoria_edad.dart';
 import 'package:cadena_de_palabras/cuenta/sesion.dart';
 
 const cuentaDePrueba = Cuenta(id: 'uid', correo: 'lupita@example.com');
@@ -42,8 +43,32 @@ class AutenticacionFalsa implements Autenticacion {
     if (falla) throw StateError('sin conexión');
   }
 
+  int borradas = 0;
+
+  @override
+  Future<void> borrarCuenta() async {
+    if (falla) throw StateError('sin conexión');
+    borradas++;
+  }
+
   /// La sesión cambia por su cuenta: por ejemplo, si se borra desde otro lado.
   void cambiar(Cuenta? cuenta) => _cambios.add(cuenta);
+}
+
+/// Lo que recuerda el teléfono, en memoria.
+class MemoriaFalsa implements MemoriaEdad {
+  DateTime? intento;
+  bool falla = false;
+
+  @override
+  Future<DateTime?> leer() async =>
+      falla ? throw StateError('sin memoria') : intento;
+
+  @override
+  Future<void> guardar(DateTime? intento) async {
+    if (falla) throw StateError('sin memoria');
+    this.intento = intento;
+  }
 }
 
 /// Una sesión que todavía no se inicia, para lo que no depende de ella.
