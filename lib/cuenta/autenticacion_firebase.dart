@@ -34,13 +34,8 @@ class AutenticacionFirebase implements Autenticacion {
   @override
   Future<Cuenta?> entrarConGoogle() async {
     try {
-      await (_googleListo ??= GoogleSignIn.instance.initialize());
-      final deGoogle = await GoogleSignIn.instance.authenticate();
-      final credencial = GoogleAuthProvider.credential(
-        idToken: deGoogle.authentication.idToken,
-      );
       final entrada = await FirebaseAuth.instance.signInWithCredential(
-        credencial,
+        await _pedirCuentaDeGoogle(),
       );
       return _cuenta(entrada.user);
     } on GoogleSignInException catch (error) {
@@ -48,6 +43,14 @@ class AutenticacionFirebase implements Autenticacion {
       if (canceloElJugador(error)) return null;
       rethrow;
     }
+  }
+
+  Future<AuthCredential> _pedirCuentaDeGoogle() async {
+    await (_googleListo ??= GoogleSignIn.instance.initialize());
+    final deGoogle = await GoogleSignIn.instance.authenticate();
+    return GoogleAuthProvider.credential(
+      idToken: deGoogle.authentication.idToken,
+    );
   }
 
   @override
@@ -60,7 +63,15 @@ class AutenticacionFirebase implements Autenticacion {
 
   @override
   Future<void> borrarCuenta() async {
-    await FirebaseAuth.instance.currentUser?.delete();
+    final usuario = FirebaseAuth.instance.currentUser;
+    try {
+      await usuario?.delete();
+    } on FirebaseAuthException catch (error) {
+      if (error.code != 'requires-recent-login') rethrow; // no-visible: código
+      // Si entró hace rato, Firebase exige que confirme que es él.
+      await usuario?.reauthenticateWithCredential(await _pedirCuentaDeGoogle());
+      await usuario?.delete();
+    }
     await salir();
   }
 

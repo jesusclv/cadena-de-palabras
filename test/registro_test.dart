@@ -1,4 +1,5 @@
 import 'package:cadena_de_palabras/app.dart';
+import 'package:cadena_de_palabras/cuenta/boton_google.dart';
 import 'package:cadena_de_palabras/cuenta/sesion.dart';
 import 'package:cadena_de_palabras/perfil/avatar.dart';
 import 'package:cadena_de_palabras/perfil/pantalla_registro.dart';
@@ -21,11 +22,12 @@ void main() {
     WidgetTester tester,
     PerfilesFalsos perfiles, {
     Locale idioma = const Locale('es', 'MX'),
+    MemoriaFalsa? memoria,
   }) async {
     tester.platformDispatcher.localesTestValue = [idioma];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     final servicio = AutenticacionFalsa(guardada: cuentaDePrueba);
-    final sesion = Sesion(servicio);
+    final sesion = Sesion(servicio, memoria: memoria);
     addTearDown(sesion.dispose);
     await tester.pumpWidget(
       CadenaDePalabras(
@@ -98,25 +100,47 @@ void main() {
   );
 
   testWidgets(
-    'sin la edad mínima no hay cuenta, pero sí Leo',
+    'sin la edad mínima no hay cuenta ni otro intento, pero sí Leo',
     (tester) => withClock(Clock.fixed(DateTime(2027, 3)), () async {
       final perfiles = PerfilesFalsos();
-      final (sesion, servicio) = await abrir(tester, perfiles);
+      final memoria = MemoriaFalsa();
+      final (sesion, servicio) = await abrir(
+        tester,
+        perfiles,
+        memoria: memoria,
+      );
       servicio.falla = true;
       await nacer(tester, '02/03/2014');
-      // No dice que borró la cuenta si no pudo.
+      // No dice que borró la cuenta si no pudo, ni deja elegir otra fecha.
       expect(find.text(errorDeRed), findsOneWidget);
+      expect(find.text('Elegir fecha'), findsNothing);
       expect(sesion.estado, isA<ConSesion>());
+      await tester.tap(find.byTooltip('Atrás'));
+      await tester.pumpAndSettle();
+      await tocar(tester, 'Rival al azar');
+      expect(find.text(errorDeRed), findsOneWidget);
 
       servicio.falla = false;
-      await nacer(tester, '02/03/2014');
+      await tocar(tester, 'Reintentar');
       expect(find.text('No puedes crear una cuenta'), findsOneWidget);
       expect(servicio.borradas, 1);
       expect(sesion.estado, isA<SinSesion>());
+      expect(memoria.intento, DateTime(2027, 3));
       await tocar(tester, 'Volver al inicio');
       expect(find.text('Próximamente'), findsNothing);
       expect(find.text('Jugar contra Leo'), findsOneWidget);
       expect(perfiles.aceptaron, isEmpty);
+
+      // No ofrece entrar otra vez.
+      await tocar(tester, 'Retar a un amigo');
+      expect(
+        find.text(
+          'Ahora no se puede iniciar sesión en este teléfono. '
+          'Puedes seguir jugando contra Leo.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byType(BotonGoogle), findsNothing);
     }),
   );
 

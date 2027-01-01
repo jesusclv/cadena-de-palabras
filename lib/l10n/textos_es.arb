@@ -357,7 +357,7 @@
   "@sinEdadTitulo": {
     "description": "Registro, si no tiene la edad mínima (RF-42)."
   },
-  "sinEdadDetalle": "No guardamos tus datos. Puedes seguir jugando contra Leo.",
+  "sinEdadDetalle": "Borramos la cuenta que acabas de crear. Puedes seguir jugando contra Leo.",
   "@sinEdadDetalle": {
     "description": "Registro, si no tiene la edad mínima y su cuenta ya se borró."
   },
@@ -511,5 +511,9 @@
   "avatarCactus": "Cactus",
   "@avatarCactus": {
     "description": "Avatar, para TalkBack (RF-02, RNF-14)."
+  },
+  "esperaPorEdad": "Ahora no se puede iniciar sesión en este teléfono. Puedes seguir jugando contra Leo.",
+  "@esperaPorEdad": {
+    "description": "Hoja de la cuenta, durante 24 horas después de no cumplir la edad mínima (RF-42). No dice el motivo ni el plazo, para no invitar a cambiar la fecha."
   }
 }

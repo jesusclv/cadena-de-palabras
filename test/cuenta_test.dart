@@ -3,6 +3,7 @@ import 'package:cadena_de_palabras/cuenta/autenticacion_firebase.dart';
 import 'package:cadena_de_palabras/cuenta/boton_google.dart';
 import 'package:cadena_de_palabras/cuenta/sesion.dart';
 import 'package:cadena_de_palabras/partida/pantalla_partida.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
@@ -69,6 +70,45 @@ void main() {
       servicio.falla = false;
       expect(await sesion.salir(), isTrue);
       expect(sesion.estado, isA<SinSesion>());
+    });
+  });
+
+  group('después de no cumplir la edad mínima (RF-42)', () {
+    final intento = DateTime(2027, 3, 1, 12);
+    Future<Sesion> reabrir(MemoriaFalsa memoria) async {
+      final sesion = Sesion(AutenticacionFalsa(), memoria: memoria);
+      addTearDown(sesion.dispose);
+      await sesion.iniciar();
+      await pumpEventQueue();
+      return sesion;
+    }
+
+    for (final (caso, ahora, espera) in [
+      ('un minuto después', DateTime(2027, 3, 1, 12, 1), true),
+      ('casi un día después', DateTime(2027, 3, 2, 11, 59), true),
+      ('un día después', DateTime(2027, 3, 2, 12), false),
+      ('con el reloj atrasado unas horas', DateTime(2027, 3, 1, 6), true),
+    ]) {
+      test('al reabrir $caso, espera: $espera', () async {
+        final memoria = MemoriaFalsa()..intento = intento;
+        await withClock(Clock.fixed(ahora), () async {
+          final sesion = await reabrir(memoria);
+          expect(sesion.esperaPorEdad, espera);
+          expect(
+            await sesion.entrarConGoogle(),
+            espera ? ResultadoEntrada.cancelo : ResultadoEntrada.entro,
+          );
+        });
+        // Al vencer no deja nada guardado.
+        expect(memoria.intento, espera ? intento : null);
+      });
+    }
+
+    test('si el teléfono no puede guardar, vale hasta cerrar la app', () async {
+      final sesion = await reabrir(MemoriaFalsa()..falla = true);
+      expect(sesion.esperaPorEdad, isFalse);
+      await sesion.recordarSinEdad();
+      expect(sesion.esperaPorEdad, isTrue);
     });
   });
 

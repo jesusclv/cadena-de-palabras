@@ -75,6 +75,13 @@ class _PantallaRegistroState extends State<PantallaRegistro> {
       _filtro = filtro;
       if (perfil != null && acepto) return Navigator.of(context).pop(true);
       _conPerfil = perfil != null;
+      if (!acepto && !_conPerfil && widget.sesion.esperaPorEdad) {
+        if (!await widget.sesion.descartarCuentaNueva()) {
+          throw StateError('no se borró la cuenta'); // no-visible: registro
+        }
+        if (mounted) setState(() => _paso = .sinEdad);
+        return;
+      }
       // La edad solo se pregunta a las cuentas nuevas.
       setState(
         () => _paso = acepto ? .perfil : (_conPerfil ? .terminos : .edad),
@@ -117,12 +124,10 @@ class _PantallaRegistroState extends State<PantallaRegistro> {
     if (tieneEdadMinima(nacimiento, hoy: hoy)) {
       return setState(() => _paso = .terminos);
     }
-    await _intentar(() async {
-      if (!await widget.sesion.descartarCuentaNueva()) {
-        throw StateError('sin conexión'); // no-visible: registro
-      }
-      _paso = .sinEdad;
-    });
+    // Al cargar de nuevo se borra la cuenta. Si falla, solo puede reintentar eso,
+    // no elegir otra fecha.
+    await widget.sesion.recordarSinEdad();
+    if (mounted) await _cargar();
   }
 
   Future<void> _aceptar() => _intentar(() async {

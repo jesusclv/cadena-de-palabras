@@ -24,7 +24,8 @@ Todo vive en este repositorio. La raíz es la app Flutter.
   La app lo usa como dependencia local: `motor: { path: packages/motor }` en el `pubspec.yaml` de la raíz.
 - `functions/`: Cloud Functions en TypeScript. `src/shared/` contiene lógica que debe coincidir con el motor.
 - `firestore.rules`, `firebase.json`: reglas de Firestore y configuración de Firebase. Las pruebas de las reglas están en `functions/test/reglas/` (RNF-09).
-- `paginas/`: términos, privacidad y borrar la cuenta, en español e inglés, para Firebase Hosting. **No se publican hasta que el desarrollador apruebe los textos.**
+- `paginas/`: términos, privacidad y borrar la cuenta, en español e inglés, para Firebase Hosting. **No se publican hasta que el desarrollador apruebe los textos.** Describen lo que hace la app:
+  si cambia qué se guarda o por cuánto tiempo, cámbialas también.
 - `test_vectors/`: casos de prueba compartidos entre Dart y TypeScript (RNF-19, RNF-20).
 - `tools/`: herramientas de desarrollo (generador de vectores, borrado de reportes vencidos).
 - `tools/diccionario/`: preparación del diccionario (RF-38): la herramienta, las listas propias de palabras y nombres, las listas
@@ -154,7 +155,9 @@ Hecho:
   la app compila y se juega contra el bot, pero no se puede iniciar sesión. Probado en un Galaxy A17 el
   31 de diciembre de 2026: entrar, cancelar, cerrar sesión e intentarlo sin internet. La sesión sigue al reabrir la app.
 - Registro para jugar en línea (RF-02, RF-42) en `lib/perfil/`: edad, términos, apodo y avatar. `Perfiles` no conoce Firestore;
-  `PerfilesFirestore` sí. Falta crear la base de datos, subir las reglas, publicar las páginas y probarlo en el teléfono.
+  `PerfilesFirestore` sí. La base está en Querétaro (`northamerica-south1`), con las reglas subidas el
+  31 de diciembre de 2026. Falta probarlo en el teléfono y publicar las páginas; antes, el desarrollador define con un abogado el nombre y
+  el domicilio del responsable.
 - Partida contra el bot (RF-14, RF-15, RF-16, RF-10, JR-16) en `lib/partida/`: `ControladorPartida` une el motor y el bot con el
   reloj. Al pasar a segundo plano o apagar la pantalla se detiene `RelojPartida`, y la partida sigue con «Continuar»; en línea no
   habrá pausa (JR-12). El teclado se queda abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
@@ -164,7 +167,7 @@ Hecho:
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
 - Verificado el 31 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 166 de 166, herramienta 84 de 84, `npm test` 24 de 24, reglas 17 de 17 y app 96 de 96.
+  motor 166 de 166, herramienta 84 de 84, `npm test` 24 de 24, reglas 17 de 17 y app 101 de 101.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.
@@ -180,6 +183,7 @@ No hay partida entre dos personas en un mismo teléfono: RF-12 se eliminó el 28
 Tampoco hay invitaciones por enlace, WhatsApp ni botón para compartir: RF-07 se eliminó el 31 de diciembre de 2026. El crecimiento es orgánico.
 El invitado juega solo contra el bot; para jugar en línea hay que iniciar sesión (RF-01).
 No se publica en Google Play ninguna versión con inicio de sesión antes de RF-04, ni se abre el juego en línea antes de RF-41 y RF-42 (sección 6.2).
+**Antes de abrir el juego en línea hay que actualizar la política de privacidad** (`paginas/`) con las partidas, los retos y las notificaciones, y subir `versionTerminos`. También antes de incluir anuncios (I2).
 Antes de cualquier tarea que necesite el plan Blaze de Firebase, avísale al desarrollador y dile los límites de gasto (R-10).
 
 Criterio para cerrar I0 (hito H0): partida contra el bot completa en un teléfono real,

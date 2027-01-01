@@ -78,7 +78,7 @@
   "fechaNacimientoDetalle": "We don't save your date of birth or show it to anyone.",
   "elegirFecha": "Choose date",
   "sinEdadTitulo": "You can't create an account",
-  "sinEdadDetalle": "We didn't keep your data. You can keep playing against Leo.",
+  "sinEdadDetalle": "We deleted the account you just created. You can keep playing against Leo.",
   "terminosTitulo": "Before you play online",
   "terminosResumen": "Play fair and treat others well. Your nickname and avatar are public; your Google name, email, and photo aren't.",
   "verTerminos": "Terms of use",
@@ -110,5 +110,6 @@
   "avatarFantasma": "Ghost",
   "avatarCohete": "Rocket",
   "avatarPlaneta": "Planet",
-  "avatarCactus": "Cactus"
+  "avatarCactus": "Cactus",
+  "esperaPorEdad": "You can't sign in on this phone right now. You can keep playing against Leo."
 }

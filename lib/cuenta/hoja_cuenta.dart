@@ -75,6 +75,7 @@ class _HojaCuentaState extends State<HojaCuenta> {
             Text(switch (estado) {
               ConSesion(:final cuenta) => cuenta.correo ?? textos.conGoogle,
               SesionNoDisponible() => textos.sesionNoDisponible,
+              _ when widget.sesion.esperaPorEdad => textos.esperaPorEdad,
               _ => textos.leoSinCuenta,
             }, textAlign: .center),
             const SizedBox(height: 24),
@@ -92,7 +93,7 @@ class _HojaCuentaState extends State<HojaCuenta> {
             if (ocupada || estado is SesionPorSaber)
               const Center(child: CircularProgressIndicator())
             else ...[
-              if (estado is SinSesion) ...[
+              if (estado is SinSesion && !widget.sesion.esperaPorEdad) ...[
                 BotonGoogle(onPressed: _entrar),
                 const SizedBox(height: 16),
                 Text(
