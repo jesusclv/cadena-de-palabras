@@ -8,6 +8,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'apoyo/diccionarios.dart';
+import 'apoyo/perfiles.dart';
 import 'apoyo/sesiones.dart';
 
 /// RF-01, RF-03 y RF-08: el invitado juega contra el bot, y para jugar en línea
@@ -86,13 +87,21 @@ void main() {
     expect(cancelo(GoogleSignInExceptionCode.unknownError, 'cancel'), isFalse);
   });
 
-  Future<Sesion> abrir(WidgetTester tester, AutenticacionFalsa servicio) async {
+  Future<Sesion> abrir(
+    WidgetTester tester,
+    AutenticacionFalsa servicio, {
+    PerfilesFalsos? perfiles,
+  }) async {
     tester.platformDispatcher.localesTestValue = const [Locale('es', 'MX')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     final sesion = Sesion(servicio);
     addTearDown(sesion.dispose);
     await tester.pumpWidget(
-      CadenaDePalabras(carga: await cargaLista(), sesion: sesion),
+      CadenaDePalabras(
+        carga: await cargaLista(),
+        sesion: sesion,
+        perfiles: perfiles ?? PerfilesFalsos.listos(),
+      ),
     );
     await sesion.iniciar();
     await tester.pumpAndSettle();
@@ -167,6 +176,8 @@ void main() {
     await tester.tap(find.byTooltip('Cuenta'));
     await tester.pumpAndSettle();
     expect(find.text('lupita@example.com'), findsOneWidget);
+    expect(find.text('Lupita22'), findsOneWidget);
+    expect(find.bySemanticsLabel('Tortuga'), findsOneWidget);
     await tester.tap(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
     expect(sesion.estado, isA<SinSesion>());

@@ -58,6 +58,12 @@ class AutenticacionFirebase implements Autenticacion {
     await GoogleSignIn.instance.signOut();
   }
 
+  @override
+  Future<void> borrarCuenta() async {
+    await FirebaseAuth.instance.currentUser?.delete();
+    await salir();
+  }
+
   static Cuenta? _cuenta(User? usuario) =>
       usuario == null ? null : Cuenta(id: usuario.uid, correo: usuario.email);
 }

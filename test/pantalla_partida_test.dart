@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
 import 'apoyo/diccionarios.dart';
+import 'apoyo/perfiles.dart';
 import 'apoyo/sesiones.dart';
 
 const _segundo = Duration(seconds: 1);
@@ -580,7 +581,11 @@ void main() {
     tester.platformDispatcher.localesTestValue = const [Locale('es', 'MX')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(
-      CadenaDePalabras(carga: await cargaLista(), sesion: sesionDePrueba()),
+      CadenaDePalabras(
+        carga: await cargaLista(),
+        sesion: sesionDePrueba(),
+        perfiles: PerfilesFalsos(),
+      ),
     );
     await tester.pumpAndSettle();
     // Los iconos son de Hugeicons, también la flecha para volver.

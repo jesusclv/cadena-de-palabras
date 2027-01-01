@@ -26,6 +26,9 @@ abstract interface class Autenticacion {
   Future<Cuenta?> entrarConGoogle();
 
   Future<void> salir();
+
+  /// Borra la cuenta actual del servicio y cierra la sesión.
+  Future<void> borrarCuenta();
 }
 
 sealed class EstadoSesion {
@@ -104,6 +107,23 @@ class Sesion extends ChangeNotifier {
     _ocupar(true);
     try {
       await _autenticacion.salir();
+      _recibir(null);
+      return true;
+    } on Object catch (error) {
+      debugPrint('$error');
+      return false;
+    } finally {
+      _ocupar(false);
+    }
+  }
+
+  /// Borra la cuenta recién creada de quien no tiene la edad mínima (RF-42).
+  /// Todavía no tiene perfil ni otros datos. Devuelve si se pudo.
+  Future<bool> descartarCuentaNueva() async {
+    if (_ocupada) return false;
+    _ocupar(true);
+    try {
+      await _autenticacion.borrarCuenta();
       _recibir(null);
       return true;
     } on Object catch (error) {

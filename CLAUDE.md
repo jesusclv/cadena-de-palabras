@@ -7,7 +7,7 @@ El nombre es definitivo. Identificador en Android e iOS: `com.jesuscalva.cadenad
 
 ## Fuente de verdad
 
-`docs/especificacion.md` (versión 0.16) define reglas, requerimientos, ciclo de vida y
+`docs/especificacion.md` (versión 0.17) define reglas, requerimientos, ciclo de vida y
 riesgos. Antes de implementar algo, lee la sección que le toca. Cada regla y requerimiento
 tiene un ID (JR-xx reglas del juego, RF-xx funcionales, RNF-xx no funcionales, R-xx riesgos):
 cítalo en el código, en las pruebas y en los mensajes de commit.
@@ -23,8 +23,10 @@ Todo vive en este repositorio. La raíz es la app Flutter.
 - `packages/motor/`: motor del juego en **Dart puro** (RNF-18). Prohibido importar Flutter o Firebase aquí.
   La app lo usa como dependencia local: `motor: { path: packages/motor }` en el `pubspec.yaml` de la raíz.
 - `functions/`: Cloud Functions en TypeScript. `src/shared/` contiene lógica que debe coincidir con el motor.
+- `firestore.rules`, `firebase.json`: reglas de Firestore y configuración de Firebase. Las pruebas de las reglas están en `functions/test/reglas/` (RNF-09).
+- `paginas/`: términos, privacidad y borrar la cuenta, en español e inglés, para Firebase Hosting. **No se publican hasta que el desarrollador apruebe los textos.**
 - `test_vectors/`: casos de prueba compartidos entre Dart y TypeScript (RNF-19, RNF-20).
-- `tools/`: herramientas de desarrollo (generador de vectores).
+- `tools/`: herramientas de desarrollo (generador de vectores, borrado de reportes vencidos).
 - `tools/diccionario/`: preparación del diccionario (RF-38): la herramienta, las listas propias de palabras y nombres, las listas
   de exclusión y `fuentes.json`, con la versión y la suma de verificación de cada descarga.
 - `tools/diccionario/fuentes/`: descargas originales. Git la ignora; solo se versiona el resultado final.
@@ -50,6 +52,10 @@ cd packages/motor && dart pub get && dart analyze --fatal-infos && dart test
 # Código compartido (TypeScript)
 cd functions && npm install && npm test
 
+# Reglas de Firestore, en el emulador. Necesita Java: en la Mac del desarrollador, el de Android Studio
+export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home" PATH="/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin:$PATH"
+cd functions && npm run test:reglas
+
 # Herramienta del diccionario (Dart)
 cd tools/diccionario && dart pub get && dart analyze --fatal-infos && dart test
 
@@ -58,6 +64,12 @@ flutter pub get && flutter analyze && flutter test
 
 # Regenerar el diccionario (si cambian las listas o las fuentes; necesita las descargas de tools/diccionario/fuentes/)
 (cd tools/diccionario && dart run bin/preparar.dart)
+
+# Regenerar el filtro de apodos (si cambian las listas de exclusión; no necesita descargas)
+(cd tools/diccionario && dart run bin/apodos.dart)
+
+# Contar los reportes vencidos; con --borrar, los borra (RF-41). Una vez por semana
+(cd functions && npm run build) && node tools/borrar_reportes_vencidos.mjs
 
 # Resumir de nuevo Google Books Ngram (solo si cambia esa descarga) y listar palabras candidatas para revisión
 (cd tools/diccionario && dart run bin/ngram.dart && dart run bin/candidatas.dart)
@@ -92,6 +104,8 @@ Una tarea no está terminada hasta que estos comandos pasan sin errores ni adver
   Límites de tiempo sin traslape: acción si `request.time < límite + margen`, vencimiento si `>=` (JR-10, JR-02, JR-19).
   Cada jugada: máximo 1 escritura y 2 lecturas (RNF-07).
 - **Cada regla de Firestore** tiene pruebas en el emulador, incluidas las que deben rechazar (RNF-09).
+- **Apodos (RF-02):** la lista básica, los avatares y la versión de los términos están en `lib/perfil/` y en `firestore.rules`. Si cambias unos, cambia los otros;
+  `test/apodo_test.dart` lo comprueba. Los casos compartidos están en `test_vectors/apodos.json`.
 - **Textos visibles:** siempre en archivos ARB, en español e inglés. Nada de cadenas escritas en el código (RNF-15).
   `test/textos_test.dart` lo comprueba; un texto que el jugador nunca ve lleva `// no-visible: motivo` en su misma línea.
 - **Diccionario en memoria:** nunca como `Set<String>`; lista ordenada en un bloque de bytes con búsqueda binaria (RNF-03).
@@ -138,7 +152,9 @@ Hecho:
 - Inicio de sesión con Google (RF-01, RF-03, RF-08) en `lib/cuenta/`: `Sesion` no conoce Firebase; `AutenticacionFirebase` sí. Las
   pruebas usan `AutenticacionFalsa`. Los datos del proyecto están en `android/app/google-services.json`, que git ignora: sin ese archivo
   la app compila y se juega contra el bot, pero no se puede iniciar sesión. Probado en un Galaxy A17 el
-  31 de diciembre de 2026: entrar, cancelar, cerrar sesión e intentarlo sin internet. Falta confirmar que la sesión siga al reabrir la app.
+  31 de diciembre de 2026: entrar, cancelar, cerrar sesión e intentarlo sin internet. La sesión sigue al reabrir la app.
+- Registro para jugar en línea (RF-02, RF-42) en `lib/perfil/`: edad, términos, apodo y avatar. `Perfiles` no conoce Firestore;
+  `PerfilesFirestore` sí. Falta crear la base de datos, subir las reglas, publicar las páginas y probarlo en el teléfono.
 - Partida contra el bot (RF-14, RF-15, RF-16, RF-10, JR-16) en `lib/partida/`: `ControladorPartida` une el motor y el bot con el
   reloj. Al pasar a segundo plano o apagar la pantalla se detiene `RelojPartida`, y la partida sigue con «Continuar»; en línea no
   habrá pausa (JR-12). El teclado se queda abierto durante el turno del bot, sin aceptar texto. Las pruebas usan `package:clock`.
@@ -147,8 +163,8 @@ Hecho:
   diccionario: 0.9 ms en 5 de 6 arranques y 71 ms en el otro (RNF-02: 2 s). Memoria que suma: 6 MB en 5 de 6 y 36 MB en el otro
   (RNF-03: 40 MB), medida con la memoria residente del proceso, no con DevTools. App completa: 130 a 160 MB (PSS).
 - COCOMO recalibrado al cerrar I0 (sección 7.7): 9 horas reales del desarrollador, de revisión y decisión, y 3,150 líneas de producción.
-- Verificado el 28 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
-  motor 166 de 166 (cobertura: 100 %), herramienta 82 de 82, `npm test` 24 de 24 y app 81 de 81.
+- Verificado el 31 de diciembre de 2026 en la computadora del desarrollador (Dart 3.14.4, Node 26):
+  motor 166 de 166, herramienta 84 de 84, `npm test` 24 de 24, reglas 17 de 17 y app 96 de 96.
 
 Configuración inicial (hecha el 27 de diciembre de 2026):
 - `.gitignore` de la raíz: ignora `functions/node_modules/`, `functions/dist/`, `.claude/settings.local.json` y `CLAUDE.local.md`.

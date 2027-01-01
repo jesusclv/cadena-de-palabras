@@ -1,25 +1,31 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/textos.dart';
+import '../perfil/avatar.dart';
+import '../perfil/perfil.dart';
 import 'boton_google.dart';
 import 'sesion.dart';
 
 /// Pide iniciar sesión, o muestra la cuenta si ya hay una (RF-01, RF-03). Se
 /// cierra sola al entrar.
-Future<void> mostrarCuenta(BuildContext context, Sesion sesion) =>
-    showModalBottomSheet<void>(
-      context: context,
-      useSafeArea: true,
-      // Con letra muy grande necesita más de media pantalla (RNF-14).
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => HojaCuenta(sesion),
-    );
+Future<void> mostrarCuenta(
+  BuildContext context, {
+  required Sesion sesion,
+  required Perfiles perfiles,
+}) => showModalBottomSheet<void>(
+  context: context,
+  useSafeArea: true,
+  // Con letra muy grande necesita más de media pantalla (RNF-14).
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (_) => HojaCuenta(sesion, perfiles),
+);
 
 class HojaCuenta extends StatefulWidget {
   final Sesion sesion;
+  final Perfiles perfiles;
 
-  const HojaCuenta(this.sesion, {super.key});
+  const HojaCuenta(this.sesion, this.perfiles, {super.key});
 
   @override
   State<HojaCuenta> createState() => _HojaCuentaState();
@@ -64,6 +70,8 @@ class _HojaCuentaState extends State<HojaCuenta> {
               textAlign: .center,
             ),
             const SizedBox(height: 8),
+            if (estado case ConSesion(:final cuenta))
+              _MiPerfil(cuenta.id, widget.perfiles, key: ValueKey(cuenta.id)),
             Text(switch (estado) {
               ConSesion(:final cuenta) => cuenta.correo ?? textos.conGoogle,
               SesionNoDisponible() => textos.sesionNoDisponible,
@@ -109,6 +117,44 @@ class _HojaCuentaState extends State<HojaCuenta> {
           ],
         ),
       );
+    },
+  );
+}
+
+/// El apodo y el avatar del jugador (RF-02). No muestra nada si todavía no los
+/// elige o no hay conexión.
+class _MiPerfil extends StatefulWidget {
+  final String uid;
+  final Perfiles perfiles;
+
+  const _MiPerfil(this.uid, this.perfiles, {super.key});
+
+  @override
+  State<_MiPerfil> createState() => _MiPerfilState();
+}
+
+class _MiPerfilState extends State<_MiPerfil> {
+  late final _perfil = widget.perfiles.leer(widget.uid);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _perfil,
+    builder: (context, resultado) => switch (resultado.data) {
+      null => const SizedBox.shrink(),
+      final perfil => Padding(
+        padding: const .only(bottom: 8),
+        child: Column(
+          children: [
+            DibujoAvatar(perfil.avatar),
+            const SizedBox(height: 8),
+            Text(
+              perfil.apodo,
+              style: Theme.of(context).textTheme.titleMedium,
+              textAlign: .center,
+            ),
+          ],
+        ),
+      ),
     },
   );
 }

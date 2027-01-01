@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; --fondo: #f4fbf8; --texto: #161d1b; --enlace: #006b5f; }
+@media (prefers-color-scheme: dark) { :root { --fondo: #0e1513; --texto: #dde4e1; --enlace: #83d5c6; } }
+body { margin: 0 auto; max-width: 42rem; padding: 1rem; background: var(--fondo); color: var(--texto); font: 1.0625rem/1.6 system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; gap: 1rem; }
+a { color: var(--enlace); }
+h1 { line-height: 1.2; }
+h2 { margin-top: 2rem; line-height: 1.3; }

@@ -42,6 +42,14 @@ class AutenticacionFalsa implements Autenticacion {
     if (falla) throw StateError('sin conexión');
   }
 
+  int borradas = 0;
+
+  @override
+  Future<void> borrarCuenta() async {
+    if (falla) throw StateError('sin conexión');
+    borradas++;
+  }
+
   /// La sesión cambia por su cuenta: por ejemplo, si se borra desde otro lado.
   void cambiar(Cuenta? cuenta) => _cambios.add(cuenta);
 }

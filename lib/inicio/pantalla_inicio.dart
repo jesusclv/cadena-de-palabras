@@ -10,13 +10,22 @@ import '../cuenta/sesion.dart';
 import '../diccionario/carga_diccionario.dart';
 import '../l10n/textos.dart';
 import '../partida/pantalla_partida.dart';
+import '../perfil/filtro_apodos.dart';
+import '../perfil/pantalla_registro.dart';
+import '../perfil/perfil.dart';
 
 /// Primera pantalla: jugar contra el bot, un amigo o un rival al azar (RF-08).
 class PantallaInicio extends StatelessWidget {
   final CargaDiccionario carga;
   final Sesion sesion;
+  final Perfiles perfiles;
 
-  const PantallaInicio({super.key, required this.carga, required this.sesion});
+  const PantallaInicio({
+    super.key,
+    required this.carga,
+    required this.sesion,
+    required this.perfiles,
+  });
 
   /// Empieza una partida contra el bot y, si la persona lo pide al terminar,
   /// otra (RF-14).
@@ -44,13 +53,32 @@ class PantallaInicio extends StatelessWidget {
     } while ((otraVez ?? false) && navegador.mounted);
   }
 
-  /// Las partidas contra otras personas piden iniciar sesión (RF-01). Todavía no
-  /// existen: llegan con RF-06 y RF-13.
+  /// Las partidas contra otras personas piden iniciar sesión (RF-01), aceptar
+  /// los términos (RF-42) y elegir un apodo (RF-02). Todavía no existen: llegan
+  /// con RF-06 y RF-13.
   Future<void> _jugarEnLinea(BuildContext context) async {
-    if (sesion.estado is! ConSesion) {
-      await mostrarCuenta(context, sesion);
-      if (sesion.estado is! ConSesion || !context.mounted) return;
-    }
+    if (sesion.estado is! ConSesion) await _mostrarCuenta(context);
+    if (!context.mounted) return;
+    final estado = sesion.estado;
+    if (estado is! ConSesion) return;
+    final paquete = DefaultAssetBundle.of(context);
+    final listo = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => PantallaRegistro(
+          sesion: sesion,
+          cuenta: estado.cuenta,
+          perfiles: perfiles,
+          leerFiltro: () => leerFiltroApodos(
+            paquete,
+            diccionario: switch (carga.estado) {
+              CargaLista(:final diccionarios) => diccionarios.completo,
+              _ => null,
+            },
+          ),
+        ),
+      ),
+    );
+    if (!(listo ?? false) || !context.mounted) return;
     await showDialog<void>(
       context: context,
       builder: (context) {
@@ -69,6 +97,9 @@ class PantallaInicio extends StatelessWidget {
     );
   }
 
+  Future<void> _mostrarCuenta(BuildContext context) =>
+      mostrarCuenta(context, sesion: sesion, perfiles: perfiles);
+
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
@@ -77,7 +108,7 @@ class PantallaInicio extends StatelessWidget {
       appBar: AppBar(
         actions: [
           IconButton(
-            onPressed: () => unawaited(mostrarCuenta(context, sesion)),
+            onPressed: () => unawaited(_mostrarCuenta(context)),
             tooltip: textos.cuenta,
             icon: const HugeIcon(icon: HugeIcons.strokeRoundedUserCircle),
           ),
